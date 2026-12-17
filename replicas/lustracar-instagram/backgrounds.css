@@ -1,0 +1,131 @@
+/* Photographs from the Lustracar catalog, with independent dark overlays. */
+.ad-banner{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:10px 18px;background:#d1a52a;color:#111;text-align:center;font-size:.86rem;font-weight:600;line-height:1.25;border:2px solid #684900;box-shadow:0 2px 7px rgba(0,0,0,.35)}
+.ad-banner strong{font-weight:850}
+.ad-banner-cursor{width:21px;height:21px;flex:0 0 21px;fill:#111;stroke:#111;stroke-width:.7}
+.ad-banner:hover{background:#e2b63a}
+@media(max-width:480px){.ad-banner{padding:9px 12px;font-size:.76rem;gap:7px}.ad-banner-cursor{width:18px;height:18px;flex-basis:18px}}
+.ad-banner{padding:14px 22px;background:#a52b31;color:#fff;border-color:#e39195;font-size:.98rem;line-height:1.3;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.ad-banner-cursor{fill:#fff;stroke:#fff}
+.ad-banner:hover{background:#8b2429}
+#inicio .hero-copy{padding-block:6px;margin-bottom:20px}
+#inicio .title-with-logo{gap:10px}
+#inicio .title-with-logo>img{width:78px;height:78px;flex-basis:78px}
+#inicio .title-with-logo h1{font-size:2.35rem}
+#inicio .hero-social{flex-basis:52px;gap:10px}
+#inicio .hero-social a{width:52px;min-height:58px}
+@media(max-width:699px){.ad-banner{padding:12px 15px;font-size:.84rem}.ad-banner-cursor{width:19px;height:19px;flex-basis:19px}#inicio .title-with-logo{gap:8px}#inicio .title-with-logo>img{width:58px;height:58px;flex-basis:58px}#inicio .title-with-logo h1{font-size:clamp(1.15rem,5.5vw,2rem);padding-left:8px}#inicio .hero-copy{margin-bottom:20px}.hero-social{flex-basis:44px}.hero-social a{width:44px;min-height:52px}}
+@media(max-width:360px){.ad-banner{padding:11px 10px;font-size:.78rem}#inicio .title-with-logo>img{width:50px;height:50px;flex-basis:50px}#inicio .title-with-logo h1{font-size:1.2rem}}
+/* Match the services button and add a small photographic holiday hat. */
+#inicio .actions>a[href="productos.html"]{background:rgba(22,24,26,.94)!important;border-color:#fff}
+#inicio .actions>a[href="productos.html"]{background:#222325!important}
+#inicio .actions>a.temu-action{background:#222325!important}
+#inicio .actions>a[href="productos.html"]:hover{background:#303234!important}
+#inicio .actions>a.temu-action:hover{background:#303234!important}
+#inicio .actions .cart-icon{position:relative;overflow:visible}
+#inicio .actions .cart-icon::after{content:"";position:absolute;pointer-events:none;width:88%;height:59%;left:-2%;top:-34%;background:url("assets/santa-hat.png") center/contain no-repeat;transform:rotate(-9deg);transform-origin:70% 90%;z-index:1}
+.button-logo{width:54px;height:54px;flex:0 0 54px;border-radius:50%;object-fit:cover;overflow:hidden}
+.cart-icon{width:60px;height:60px;flex-basis:60px;display:inline-flex;align-items:center;justify-content:center;background:#33363a;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.cart-icon svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.cart-icon .speed-line{stroke-width:2.8;opacity:.82}
+.action{gap:10px}.action>span:not(.num):not(.plus){min-width:0;overflow-wrap:break-word}
+.packages>.closing{margin-top:0;padding-top:0;border-top:0}
+@media(max-width:360px){.button-logo{width:46px;height:46px;flex-basis:46px}.cart-icon{width:52px;height:52px;flex-basis:52px}.action{gap:8px}}
+.intro{background:linear-gradient(180deg,rgba(9,11,13,.66),rgba(9,11,13,.82)),url('assets/fondo-inicio.jpg') center 42%/cover no-repeat}
+.services{background:linear-gradient(rgba(9,11,13,.79),rgba(9,11,13,.87)),url('assets/fondo-interior.jpg') center/cover no-repeat}
+.packages{background:linear-gradient(rgba(9,11,13,.77),rgba(9,11,13,.88)),url('assets/fondo-pulido.jpg') center/cover no-repeat}
+footer{background:linear-gradient(rgba(9,11,13,.84),rgba(9,11,13,.9)),url('assets/fondo-inicio.jpg') center 65%/cover no-repeat}
+.hero-copy h1{border-left:4px solid #a52b31;padding-left:15px}
+.action:not(.primary){background:rgba(22,24,26,.94);border-color:#ffffff}
+#inicio .actions>a[href="#servicios"]{background:#222325!important}
+#inicio .actions>a[href="#servicios"]:hover{background:#303234!important}
+.action:not(.primary):hover{background:#303234}
+.topics span{background:rgba(18,20,22,.88)}
+.service-list{border:0;display:grid;gap:10px}
+details{background:rgba(18,20,22,.9);border:1px solid #505050;border-radius:12px;padding:0 15px}
+.package-grid article{background:rgba(18,20,22,.93)}
+.package-grid .elite{background:rgba(18,20,22,.93);border-color:#a52b31;border-top-width:4px}
+.section-heading>p:last-child,.lead,.closing p{color:#e0e0e0}
+.eyebrow{color:#eee}
+.eyebrow::before{content:'';display:inline-block;width:18px;height:3px;background:#a52b31;margin-right:9px;vertical-align:middle}
+.closing{border-color:#737373}
+@media(min-width:700px){.intro{background-position:center 47%}.services{background-position:center 42%}.packages{background-position:center 55%}}
+
+.return-home{display:block;width:100%;padding:16px 18px;border-radius:12px;border:1px solid #e39195;background:#a52b31;color:white;text-align:center;font-size:1rem;font-weight:650;line-height:1.4;min-height:54px}.return-home:hover{background:#88242a}.services-return{margin-bottom:28px}
+
+#inicio .hero-copy{margin-top:0}
+
+.title-with-logo{display:flex;align-items:center;gap:12px;margin-bottom:14px}.title-with-logo>img{width:58px;height:58px;flex:0 0 58px;object-fit:contain}.title-with-logo h1{margin:0;min-width:0}#inicio .actions{gap:9px}#inicio .action{padding-top:10px;padding-bottom:10px}#inicio .action small{margin-top:3px}
+/* Keep the mobile heading in the two lines shown in the reference. */
+@media(max-width:699px){#inicio .title-with-logo h1{font-size:clamp(1rem,calc(7vw - 6px),1.75rem);line-height:1.16;letter-spacing:-.04em}#inicio .title-with-logo{align-items:center}}
+
+.service-photo{display:block;width:100%;max-width:360px;height:auto;aspect-ratio:1;object-fit:contain;border-radius:12px;margin:18px auto 0}
+
+/* Larger homepage branding and description below the service shortcuts. */
+#inicio .title-with-logo{gap:14px;margin-bottom:0}
+#inicio .title-with-logo>img{width:76px;height:76px;flex:0 0 76px}
+#inicio .title-with-logo h1{font-size:clamp(1.6rem,6.8vw,2.3rem);line-height:1.15;letter-spacing:-.035em;overflow-wrap:break-word;padding-left:12px}
+#inicio .hero-copy{margin-bottom:24px}
+#inicio>.lead{margin:24px 0 0;max-width:620px}
+#inicio .topics a{text-align:center;max-width:100%;white-space:normal}
+@media(min-width:700px){#inicio .title-with-logo>img{width:92px;height:92px;flex-basis:92px}#inicio .title-with-logo h1{font-size:2.8rem}}
+@media(max-width:360px){#inicio .title-with-logo{gap:10px}#inicio .title-with-logo>img{width:68px;height:68px;flex-basis:68px}}
+
+#inicio .actions .service-action{background:#a52b31;border-color:#ffffff;color:#ffffff}
+#inicio .actions .service-action:hover{background:#8b2429}
+#inicio .actions .service-action small,#inicio .actions .service-action .num{color:#ffffff}
+
+/* Compact social links fill the right side of the homepage heading. */
+#inicio .title-with-logo h1{flex:1}
+.hero-social{display:flex;flex-direction:column;gap:12px;flex:0 0 52px;margin-left:auto}
+.hero-social a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;width:52px;border:1px solid rgba(255,255,255,.65);border-radius:12px;background:rgba(18,20,22,.85);color:#fff}
+.hero-social a:hover{background:#a52b31;border-color:#fff}
+.hero-social svg{width:24px;height:24px}.hero-social span{font-size:9px;line-height:1.2;font-weight:600;letter-spacing:0}
+@media(max-width:699px){#inicio .title-with-logo{gap:10px}#inicio .title-with-logo>img{width:64px;height:64px;flex-basis:64px}#inicio .title-with-logo h1{font-size:clamp(1.25rem,5.65vw,2.3rem);padding-left:10px}.hero-social{flex-basis:46px}.hero-social a{width:46px;min-height:54px}.hero-social span{font-size:8px}}
+@media(max-width:360px){#inicio .title-with-logo{gap:8px}#inicio .title-with-logo>img{width:48px;height:48px;flex-basis:48px}}
+
+/* Give the homepage heading more presence and space above the main buttons. */
+#inicio .hero-copy{padding-block:10px;margin-bottom:32px}
+#inicio .title-with-logo>img{width:104px;height:104px;flex-basis:104px}
+#inicio .title-with-logo h1{font-size:3rem}
+#inicio .hero-social{flex-basis:60px;gap:14px}
+#inicio .hero-social a{width:60px;min-height:66px}
+#inicio .hero-social svg{width:29px;height:29px}
+#inicio .hero-social span{font-size:10px}
+@media(max-width:699px){#inicio .title-with-logo>img{width:72px;height:72px;flex-basis:72px}#inicio .title-with-logo h1{font-size:clamp(1.3rem,6.2vw,2.5rem)}#inicio .hero-social{flex-basis:52px}#inicio .hero-social a{width:52px;min-height:62px}#inicio .hero-social span{font-size:9px}}
+@media(max-width:360px){#inicio .title-with-logo>img{width:54px;height:54px;flex-basis:54px}#inicio .hero-social{flex-basis:48px}#inicio .hero-social a{width:48px}}
+
+/* Four main destinations: compact cards with readable mobile type. */
+#inicio .actions{gap:9px}
+#inicio .action{min-height:74px;padding:9px 11px;gap:9px;border-radius:17px}
+#inicio .action .button-logo{width:42px;height:42px;flex:0 0 42px}
+#inicio .action .num{font-size:1.1rem;padding-top:5px}
+#inicio .action strong{font-size:.9rem;line-height:1.3}
+#inicio .action small{font-size:.8rem;line-height:1.35;margin-top:4px}
+#inicio .action .cart-icon{background:#4a4d50;border-radius:50%}
+#inicio .action .cart-icon svg{width:37px;height:37px}
+@media(min-width:700px){#inicio .action{padding:12px 14px;min-height:80px}#inicio .action strong{font-size:.95rem}#inicio .action small{font-size:.84rem}}
+
+#inicio .action .marketplace-icon{background:#fff}
+#inicio .action .marketplace-icon img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
+#inicio .action .temu-icon{background:transparent;box-shadow:none;border-radius:12px}
+#inicio .action .temu-icon img{display:block;width:100%;height:100%;object-fit:contain;border-radius:12px}
+#inicio .action.temu-action small{color:var(--muted)}
+
+/* Final compact header sizing for the current promotional layout. */
+#inicio .hero-copy{padding-block:4px;margin-bottom:18px}
+#inicio .title-with-logo{gap:7px}
+#inicio .title-with-logo>img{width:64px;height:64px;flex-basis:64px}
+#inicio .title-with-logo h1{font-size:2rem;line-height:1.08}
+#inicio .hero-social{flex-basis:44px;gap:7px}
+#inicio .hero-social a{width:44px;min-height:49px;border-radius:10px}
+#inicio .hero-social svg{width:21px;height:21px}
+#inicio .hero-social span{font-size:8px}
+@media(max-width:699px){#inicio .hero-copy{padding-block:2px;margin-bottom:14px}#inicio .title-with-logo{gap:5px}#inicio .title-with-logo>img{width:48px;height:48px;flex-basis:48px}#inicio .title-with-logo h1{font-size:clamp(1rem,4.8vw,1.7rem);padding-left:5px}.hero-social{flex-basis:38px;gap:6px}.hero-social a{width:38px;min-height:44px;border-radius:9px}.hero-social svg{width:18px;height:18px}.hero-social span{font-size:7px}}
+@media(max-width:360px){#inicio .title-with-logo>img{width:42px;height:42px;flex-basis:42px}#inicio .title-with-logo h1{font-size:1rem}.hero-social{flex-basis:34px}.hero-social a{width:34px;min-height:40px}.hero-social svg{width:16px;height:16px}.hero-social span{font-size:6.5px}}
+
+/* Compact only the Temu action without changing the other homepage buttons. */
+#inicio .action.temu-action{min-height:62px;padding:7px 9px;gap:7px;border-radius:15px}
+#inicio .action.temu-action .button-logo{width:36px;height:36px;flex-basis:36px}
+#inicio .action.temu-action strong{font-size:.82rem;line-height:1.25}
+#inicio .action.temu-action small{font-size:.72rem;line-height:1.3;margin-top:2px}
+@media(min-width:700px){#inicio .action.temu-action{min-height:68px;padding:9px 11px}#inicio .action.temu-action .button-logo{width:40px;height:40px;flex-basis:40px}#inicio .action.temu-action strong{font-size:.87rem}#inicio .action.temu-action small{font-size:.76rem}}
