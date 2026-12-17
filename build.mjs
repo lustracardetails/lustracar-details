@@ -272,6 +272,7 @@ function header(actual) {
         <li class="has-sub"><details><summary>Servicios</summary><ul class="sub">${subItems}</ul></details></li>
         <li><a href="/zonas-de-servicio/"${cur('/zonas-de-servicio/')}>Zonas</a></li>
         <li><a href="${URL_PRODUCTOS}"${cur(URL_PRODUCTOS)}>Productos</a></li>
+        <li><a href="/resenas/"${cur('/resenas/')}>Reseñas</a></li>
         ${HAY_GALERIA ? `<li><a href="/nuestros-trabajos/"${cur('/nuestros-trabajos/')}>Nuestros trabajos</a></li>` : ''}
         ${HAY_BITACORA ? `<li><a href="${URL_BITACORA}"${cur(URL_BITACORA)}>Trabajos</a></li>` : ''}
         <li><a href="/contacto/"${cur('/contacto/')}>Contacto</a></li>
@@ -560,11 +561,12 @@ ${hero({
   imagen: 'hero-inicio.webp',
   alt: 'Pulido a máquina sobre la pintura negra de un carro',
   h1: 'Detallado y Protección Automotriz Premium en Monterrey',
-  ctas: `${waBtn('Cotizar y agendar vía WhatsApp', 'btn btn-wa')}${botonMercadoLibre()}<a class="btn btn-primary btn-servicios" href="#servicios"><img src="/assets/logo.png" alt="" width="28" height="28" class="btn-logo">Conocer nuestros servicios</a><p class="lead hero-lead-cta">Renovamos y protegemos tu vehículo. Llegamos a <strong>toda</strong> el área metropolitana.</p>`,
+  ctas: `${waBtn('Cotizar y agendar vía WhatsApp', 'btn btn-wa')}${botonMercadoLibre()}<a class="btn btn-primary btn-servicios" href="#servicios"><img src="/assets/logo.png" alt="" width="28" height="28" class="btn-logo">Conocer nuestros servicios</a>`,
   lateral: `<div class="hero-carrusel">${carruselTrabajo()}</div>`,
   cls: 'hero--inicio',
 })}
 ${seccionResenas()}
+<section class="lema-inicio"><div class="wrap"><p class="lead">Renovamos y protegemos tu vehículo. Llegamos a <strong>toda</strong> el área metropolitana.</p></div></section>
 ${franjaMarcas()}
 <section class="section" id="servicios" aria-label="Servicios">
   <div class="wrap">
@@ -742,24 +744,30 @@ function parGaleria(g) {
 }
 
 // ---------------------------------------------------------------- reseñas
-function seccionResenas() {
+const G_LOGO = '<svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+
+function tarjetasResenas() {
   const estrellas = (n) => `<span class="estrellas" role="img" aria-label="${n} de 5 estrellas">${'★'.repeat(n)}<span class="estrellas-vacias">${'★'.repeat(5 - n)}</span></span>`;
-  const gLogo = '<svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
-  const boton = `<a class="btn btn-ghost btn-sm" href="${urlGoogle}" ${ext}>${gLogo}Ver reseñas en Google</a>`;
   const colores = ['#1a73e8', '#188038', '#a52b31', '#b06000', '#7b1fa2', '#00796b'];
-  const tarjetas = resenas.map((r, k) => {
+  return resenas.map((r, k) => {
     const n = Math.max(0, Math.min(5, Number(r.estrellas) || 5));
     const inicial = (r.nombre.trim()[0] || '?').toUpperCase();
     return `<li class="resena">
       <div class="resena-autor">
         <span class="resena-avatar" style="background:${colores[k % colores.length]}" aria-hidden="true">${esc(inicial)}</span>
         <span class="resena-quien"><strong>${esc(r.nombre)}</strong><span>Reseña en Google</span></span>
-        ${gLogo}
+        ${G_LOGO}
       </div>
       ${estrellas(n)}
       <blockquote><p>${esc(r.texto)}</p></blockquote>
     </li>`;
   }).join('');
+}
+
+function seccionResenas() {
+  const gLogo = G_LOGO;
+  const boton = `<a class="btn btn-ghost btn-sm" href="${urlGoogle}" ${ext}>${gLogo}Ver reseñas en Google</a>`;
+  const tarjetas = tarjetasResenas();
   const flechas = resenas.length > 1
     ? `<div class="resenas-flechas"><button type="button" class="carrusel-btn" data-dir="-1" aria-label="Reseña anterior">${ICON.arrow}</button><button type="button" class="carrusel-btn" data-dir="1" aria-label="Reseña siguiente">${ICON.arrow}</button></div>`
     : '';
@@ -982,6 +990,41 @@ ${breadcrumbNav(crumbs)}
   };
 }
 
+// ---------------------------------------------------------------- reseñas
+function paginaResenas() {
+  const url = '/resenas/';
+  const crumbs = [
+    { name: 'Inicio', url: '/' },
+    { name: 'Reseñas', url },
+  ];
+  const cuerpo = `
+${breadcrumbNav(crumbs)}
+<section class="section section--top">
+  <div class="wrap">
+    <p class="eyebrow">Opiniones en Google</p>
+    <h1>Reseñas de nuestros clientes de detallado automotriz en Monterrey</h1>
+    <p class="lead">Lo que opinan en Google quienes ya probaron nuestro servicio de detallado y protección a domicilio.</p>
+    <div class="cta-row">
+      <a class="btn btn-ghost" href="${urlGoogle}" ${ext}>${G_LOGO}Ver todas las reseñas en Google</a>
+      ${waBtn('Cotizar y agendar vía WhatsApp', 'btn btn-wa')}
+    </div>
+    ${resenas.length ? `<ul class="resenas-grid" aria-label="Reseñas de Google">${tarjetasResenas()}</ul>` : ''}
+  </div>
+</section>
+${ctaFinal()}`;
+  return {
+    url,
+    html: layout({
+      url,
+      titulo: 'Reseñas de clientes | Lustracar Details Monterrey',
+      descripcion:
+        'Opiniones reales en Google de nuestros clientes de detallado automotriz a domicilio en Monterrey: interiores, lavado, pulido y protección para tu vehículo.',
+      cuerpo,
+      graph: [schemaBreadcrumb(crumbs)],
+    }),
+  };
+}
+
 // ---------------------------------------------------------------- productos (Mercado Libre)
 function botonMercadoLibre() {
   return `<a class="btn-ml" href="${URL_PRODUCTOS}">
@@ -1134,6 +1177,7 @@ function build() {
     ...servicios.map(paginaServicio),
     paginaZonas(),
     paginaProductos(),
+    paginaResenas(),
     ...(HAY_GALERIA ? [paginaGaleria()] : []),
     paginaBitacora(),
     paginaContacto(),

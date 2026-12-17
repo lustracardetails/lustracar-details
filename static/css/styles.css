@@ -658,3 +658,13 @@ body.visor-abierto .float-stack { display: none; }
 /* Botón de Mercado Libre gris oscuro, como en el sitio original (#222325) */
 .hero--inicio .btn-ml { background: #222325; }
 .hero--inicio .btn-ml:hover, .hero--inicio .btn-ml:focus-visible { background: #303133; }
+/* Texto debajo de las reseñas */
+.lema-inicio { padding: 4px 0 28px; }
+.lema-inicio .lead { margin: 0; }
+/* Página de reseñas: todas en cuadrícula */
+.resenas-grid { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 720px) { .resenas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .resenas-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.resenas-grid .resena { width: auto; }
+.resenas-grid .resena blockquote p { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.resenas:has(+ .lema-inicio) { padding-bottom: 12px; }
