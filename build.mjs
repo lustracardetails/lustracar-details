@@ -560,8 +560,7 @@ ${hero({
   imagen: 'hero-inicio.webp',
   alt: 'Pulido a máquina sobre la pintura negra de un carro',
   h1: 'Detallado y protección automotriz premium a domicilio en Monterrey',
-  lead: 'Renovamos y protegemos tu vehículo. Llegamos a <strong>toda</strong> el área metropolitana.',
-  ctas: `${waBtn('Cotizar y agendar vía WhatsApp', 'btn btn-wa')}<a class="btn btn-primary" href="#servicios">Conocer nuestros servicios</a>${botonMercadoLibre()}`,
+  ctas: `${waBtn('Cotizar y agendar vía WhatsApp', 'btn btn-wa')}${botonMercadoLibre()}<p class="lead hero-lead-cta">Renovamos y protegemos tu vehículo. Llegamos a <strong>toda</strong> el área metropolitana.</p><a class="btn btn-transparente" href="#servicios"><img src="/assets/logo.png" alt="" width="28" height="28" class="btn-logo">Conocer nuestros servicios</a>`,
   lateral: `<div class="hero-carrusel">${carruselTrabajo()}</div>`,
   cls: 'hero--inicio',
 })}
@@ -987,7 +986,7 @@ ${breadcrumbNav(crumbs)}
 function botonMercadoLibre() {
   return `<a class="btn-ml" href="${URL_PRODUCTOS}">
   <span class="btn-ml-logo" aria-hidden="true"><img src="/assets/marcas/mercado-libre-icono.webp" alt="" width="46" height="46"><img class="btn-ml-gorro" src="/assets/marcas/gorrito.webp" alt="" width="200" height="125"></span>
-  <span class="btn-ml-texto"><strong>Explorar y conseguir los productos que viste y muchos otros más.</strong><small>Consigue los mejores productos, accesorios y máquinas para <b>lavado</b> o <b>detailing</b>.</small></span>
+  <span class="btn-ml-texto"><strong>Conseguir los productos para lavado y detallado que viste y miles de otros más.</strong></span>
 </a>`;
 }
 

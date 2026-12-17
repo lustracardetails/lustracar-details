@@ -631,3 +631,11 @@ body.visor-abierto .float-stack { display: none; }
 }
 .hero .btn-ml strong, .hero .btn-ml b { color: #1c1c1c; text-shadow: none; }
 .hero .btn-ml small { text-shadow: none; }
+/* Hero de inicio: orden WhatsApp → Mercado Libre → texto → Servicios */
+.hero--inicio .cta-row .btn-wa, .hero--inicio .btn-ml { border: 2px solid #fff; }
+.hero--inicio .btn-ml { justify-content: flex-start; }
+.hero-lead-cta { flex: 1 1 100%; margin: 6px 0; }
+.btn-transparente { background: transparent; color: var(--text); border: 2px solid #fff; }
+.btn-transparente:hover, .btn-transparente:focus-visible { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.btn-logo { width: 28px; height: 28px; border-radius: 50%; flex: none; }
+@media (min-width: 720px) { .hero--inicio .cta-row .btn-wa { flex: 0 1 auto; } }
