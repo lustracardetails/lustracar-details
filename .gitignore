@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+dist/
+publicar/
+# Fotos originales sin optimizar (pueden tener placas u otros datos): no se suben.
+assets/originales/

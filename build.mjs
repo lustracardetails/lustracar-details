@@ -1,0 +1,1074 @@
+// =====================================================================
+//  Generador del sitio de Lustracar Details. Sin dependencias.
+//  Uso:  node build.mjs      -> genera la carpeta /dist lista para publicar
+// =====================================================================
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { site } from './site.config.mjs';
+import { galeria } from './galeria.config.mjs';
+import { resenas, urlGoogle } from './resenas.config.mjs';
+import { bitacora } from './bitacora.config.mjs';
+import { carrusel } from './carrusel.config.mjs';
+import { servicios, serviciosPrincipales, serviciosAdicionales } from './src/servicios.mjs';
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const DIST = path.join(ROOT, 'dist');
+const ASSETS = path.join(ROOT, 'assets');
+const BASE = (process.env.SITE_URL || site.dominio).replace(/\/+$/, '');
+const HOY = new Date().toISOString().slice(0, 10);
+const ANIO = new Date().getFullYear();
+
+const S = Object.fromEntries(servicios.map((s) => [s.key, s]));
+const urlServicio = (k) => `/${S[k].slug}/`;
+
+// ---------------------------------------------------------------- utilidades
+const esc = (t = '') =>
+  String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const stripTags = (h = '') => String(h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const PEND = '[PENDIENTE';
+const pend = (t) => `<span class="pendiente">[PENDIENTE: ${esc(t)}]</span>`;
+const hasPend = (t) => String(t).includes(PEND);
+const ext = 'target="_blank" rel="noopener"';
+
+const missingImages = new Set();
+
+/** Reemplaza los atajos {{...}} del contenido. */
+function tpl(str = '') {
+  return String(str)
+    .replace(/\{\{link:(\w+)\|([^}]+)\}\}/g, (_, k, t) => {
+      if (!S[k]) throw new Error(`Enlace a servicio desconocido: ${k}`);
+      return `<a href="${urlServicio(k)}">${t}</a>`;
+    })
+    .replace(/\{\{pend:([^}]+)\}\}/g, (_, t) => pend(t))
+    .replace(/\{\{cfg:(\w+)\|([^}]+)\}\}/g, (_, f, t) => (site[f] ? esc(site[f]) : pend(t)))
+    .replace(/\{\{wa\|([^}]+)\}\}/g, (_, t) => `<a href="${site.whatsapp}" ${ext}>${t}</a>`)
+    .replace(
+      /\{\{promo\}\}/g,
+      `la tienda <a href="${site.promo.url}" target="_blank" rel="sponsored noopener">${esc(site.promo.tienda)}</a> con el código <strong>${esc(site.promo.codigo)}</strong> (${esc(site.promo.descuento)} de descuento)`
+    );
+}
+/** Igual que tpl, pero para texto plano (marcadores en texto, sin HTML). */
+const tplText = (s) => stripTags(tpl(s));
+
+/** Imagen o, si el archivo aún no existe, un recuadro con el nombre esperado. */
+function img(file, alt, { w = 1200, h = 800, eager = false, cls = '', sizes = '100vw' } = {}) {
+  if (fs.existsSync(path.join(ASSETS, file))) {
+    const load = eager ? 'fetchpriority="high"' : 'loading="lazy"';
+    return `<img src="/assets/${file}" alt="${esc(alt)}" width="${w}" height="${h}" ${load} decoding="async" class="${cls}">`;
+  }
+  missingImages.add(`assets/${file}`);
+  return `<div class="ph ${cls}" role="img" aria-label="${esc(alt)}"><span>Foto pendiente<code>assets/${esc(file)}</code></span></div>`;
+}
+const exists = (f) => fs.existsSync(path.join(ASSETS, f));
+
+/** Ancho y alto de un WebP (lee la cabecera del archivo). */
+function webpSize(file) {
+  const b = fs.readFileSync(path.join(ASSETS, file));
+  const tipo = b.toString('ascii', 12, 16);
+  if (tipo === 'VP8X') return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+  if (tipo === 'VP8L') { const v = b.readUInt32LE(21); return { w: 1 + (v & 0x3fff), h: 1 + ((v >> 14) & 0x3fff) }; }
+  return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+}
+
+/** Carrusel de fotos reales con visor a pantalla completa. */
+function carruselTrabajo() {
+  const items = carrusel.filter((c) => exists(`carrusel/${c.archivo}.webp`));
+  carrusel.filter((c) => !exists(`carrusel/${c.archivo}.webp`)).forEach((c) => missingImages.add(`assets/carrusel/${c.archivo}.webp`));
+  if (!items.length) return '';
+  const total = items.length;
+  // La primera foto de la lista queda en medio, con fotos a ambos lados.
+  const mitad = Math.floor(total / 2);
+  const orden = [...items.slice(total - mitad), ...items.slice(0, total - mitad)];
+  const slides = orden.map((c) => {
+    const i = items.indexOf(c);
+    const grande = `carrusel/${c.archivo}.webp`;
+    const { w, h } = webpSize(grande);
+    const chica = exists(`carrusel/${c.archivo}-800.webp`) ? `/assets/carrusel/${c.archivo}-800.webp 800w, ` : '';
+    const load = i < 2 || i === total - 1 ? 'loading="eager"' : 'loading="lazy"';
+    return `<li class="slide" data-n="${i + 1}"${i === 0 ? ' data-inicio' : ''}>
+      <figure>
+        <button type="button" class="slide-abrir" data-full="/assets/${grande}" aria-label="Ver en grande: ${esc(c.alt)} (foto ${i + 1} de ${total})">
+          <img src="/assets/${grande}" srcset="${chica}/assets/${grande} ${w}w" sizes="(min-width: 1100px) 420px, (min-width: 720px) 44vw, 78vw" alt="${esc(c.alt)}" width="${w}" height="${h}" ${load} decoding="async">
+        </button>
+      </figure>
+    </li>`;
+  }).join('');
+  return `<div class="carrusel" data-carrusel>
+    <ul class="carrusel-pista" tabindex="0" aria-label="Fotos de nuestro trabajo. Desliza o usa las flechas del teclado para avanzar.">${slides}</ul>
+    <button type="button" class="carrusel-pausa" aria-pressed="false" aria-label="Pausar el avance automático"><span class="ico-pausa" aria-hidden="true"></span></button>
+    <dialog class="visor" aria-label="Foto en grande">
+      <img src="" alt="">
+      <p class="visor-pie"></p>
+      <button type="button" class="visor-btn visor-prev" data-dir="-1" aria-label="Foto anterior">${ICON.arrow}</button>
+      <button type="button" class="visor-btn visor-next" data-dir="1" aria-label="Foto siguiente">${ICON.arrow}</button>
+      <button type="button" class="visor-cerrar" aria-label="Cerrar">×</button>
+    </dialog>
+  </div>`;
+}
+// ---------------------------------------------------------------- bitácora
+const IMG_EXT = /\.(webp|jpe?g|png)$/i;
+/** Fotos optimizadas de un trabajo: assets/bitacora/<id>/*.webp, en orden alfabético. */
+function fotosDe(id) {
+  const dir = path.join(ASSETS, 'bitacora', id);
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((f) => IMG_EXT.test(f)).sort().map((f) => `bitacora/${id}/${f}`);
+}
+const TRABAJOS = [...bitacora].sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+const HAY_BITACORA = TRABAJOS.length > 0;
+const URL_BITACORA = '/trabajos-realizados/';
+// "Nuestros trabajos" solo se publica cuando hay al menos una foto subida.
+const GALERIA = galeria.filter((g) => exists(g.foto));
+const HAY_GALERIA = GALERIA.length > 0;
+const fechaLarga = (f) => {
+  const [y, m, d] = String(f).split('-').map(Number);
+  if (!y || !m || !d) return esc(f);
+  const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  return `${d} de ${meses[m - 1]} de ${y}`;
+};
+
+/** Lee ancho y alto reales de un PNG (cabecera) para evitar saltos de diseño. */
+function pngSize(file) {
+  try {
+    const buf = fs.readFileSync(path.join(ASSETS, file));
+    return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+  } catch {
+    return { w: 160, h: 48 };
+  }
+}
+const logoSize = () => pngSize('logo.png');
+
+// ---------------------------------------------------------------- íconos
+const ICON = {
+  wa: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>',
+  ig: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>',
+  tt: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>',
+  tel: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+};
+
+const waBtn = (texto = 'Cotizar por WhatsApp', cls = 'btn btn-primary') =>
+  `<a class="${cls}" href="${site.whatsapp}" ${ext}>${ICON.wa}<span>${texto}</span></a>`;
+
+const telHref = () => 'tel:' + site.telefono.replace(/[^\d+]/g, '');
+
+// ---------------------------------------------------------------- datos estructurados
+const NEGOCIO_ID = `${BASE}/#negocio`;
+const areaServed = () =>
+  site.municipios.map((m) => ({
+    '@type': 'City',
+    name: m,
+    containedInPlace: { '@type': 'State', name: 'Nuevo León' },
+  }));
+
+function schemaNegocio() {
+  const n = {
+    '@type': 'AutomotiveBusiness',
+    '@id': NEGOCIO_ID,
+    name: site.nombre,
+    slogan: site.lema,
+    description:
+      'Detallado y protección automotriz a domicilio en Monterrey y su área metropolitana: interiores, exteriores, pulido, recubrimientos cerámicos y PPF.',
+    url: `${BASE}/`,
+    areaServed: areaServed(),
+    sameAs: [site.instagram, site.tiktok],
+    knowsLanguage: 'es-MX',
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Servicios de detallado automotriz',
+      itemListElement: servicios.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@id': `${BASE}${urlServicio(s.key)}#servicio` },
+      })),
+    },
+  };
+  if (exists('logo.png')) n.logo = `${BASE}/assets/logo.png`;
+  if (exists('hero-inicio.webp')) n.image = `${BASE}/assets/hero-inicio.webp`;
+  else if (n.logo) n.image = n.logo;
+  if (site.telefono) n.telephone = site.telefono;
+  return n;
+}
+
+function schemaServicio(s) {
+  const o = {
+    '@type': 'Service',
+    '@id': `${BASE}${urlServicio(s.key)}#servicio`,
+    name: s.nombreSchema,
+    serviceType: s.serviceType,
+    ...(s.alias?.length ? { alternateName: s.alias } : {}),
+    description: tplText(s.descripcion),
+    url: `${BASE}${urlServicio(s.key)}`,
+    provider: { '@id': NEGOCIO_ID },
+    areaServed: areaServed(),
+  };
+  if (exists(s.imagen)) o.image = `${BASE}/assets/${s.imagen}`;
+  if (s.key === 'ceramico') o.brand = { '@type': 'Brand', name: 'Dimension Car Care' };
+  return o;
+}
+
+function schemaFAQ(faqs) {
+  // Las preguntas con datos pendientes no se publican en los datos estructurados.
+  const ok = faqs.filter((f) => !hasPend(tpl(f.a)));
+  if (!ok.length) return null;
+  return {
+    '@type': 'FAQPage',
+    mainEntity: ok.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: tplText(f.a) },
+    })),
+  };
+}
+
+function schemaBreadcrumb(items) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: it.name,
+      item: `${BASE}${it.url}`,
+    })),
+  };
+}
+
+// ---------------------------------------------------------------- piezas de la plantilla
+/** Ícono de red social a color (assets/redes/*.png) o, si no existe, el ícono de línea. */
+function redIcono(red, size = 28) {
+  const f = `redes/${red}.png`;
+  if (exists(f)) return `<img src="/assets/${f}" alt="" width="${size}" height="${size}" class="red-icono" loading="lazy" decoding="async">`;
+  return red === 'instagram' ? ICON.ig : ICON.tt;
+}
+
+function redesIconos(cls = '') {
+  return `<ul class="redes ${cls}">
+    <li><a href="${site.instagram}" ${ext} aria-label="Instagram de ${esc(site.nombre)}">${redIcono('instagram', 26)}</a></li>
+    <li><a href="${site.tiktok}" ${ext} aria-label="TikTok de ${esc(site.nombre)}">${redIcono('tiktok', 26)}</a></li>
+  </ul>`;
+}
+
+function header(actual) {
+  const logo = `${exists('logo.png') ? `<img src="/assets/logo.png" alt="" width="${logoSize().w}" height="${logoSize().h}" class="brand-logo">` : esc(site.nombre)}`;
+  if (!exists('logo.png')) missingImages.add('assets/logo.png');
+  const cur = (u) => (actual === u ? ' aria-current="page"' : '');
+  const subItems = [...serviciosPrincipales, ...serviciosAdicionales]
+    .map((k) => `<li><a href="${urlServicio(k)}"${cur(urlServicio(k))}>${esc(S[k].nombre)}</a></li>`)
+    .join('');
+  return `<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="${esc(site.nombre)}, ir al inicio">${logo}</a>
+    <p class="header-lema">Detallado &amp; Protección<br><span>Premium</span></p>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu">
+      <span class="sr-only">Abrir menú</span><span class="bars" aria-hidden="true"></span>
+    </button>
+    <nav id="menu" class="site-nav" aria-label="Principal">
+      <ul class="nav-list">
+        <li><a href="/"${cur('/')}>Inicio</a></li>
+        <li class="has-sub"><details><summary>Servicios</summary><ul class="sub">${subItems}</ul></details></li>
+        <li><a href="/zonas-de-servicio/"${cur('/zonas-de-servicio/')}>Zonas</a></li>
+        ${HAY_GALERIA ? `<li><a href="/nuestros-trabajos/"${cur('/nuestros-trabajos/')}>Nuestros trabajos</a></li>` : ''}
+        ${HAY_BITACORA ? `<li><a href="${URL_BITACORA}"${cur(URL_BITACORA)}>Trabajos</a></li>` : ''}
+        <li><a href="/contacto/"${cur('/contacto/')}>Contacto</a></li>
+      </ul>
+      ${redesIconos('nav-social')}
+      ${waBtn('Cotizar', 'btn btn-primary btn-sm nav-cta')}
+    </nav>
+  </div>
+</header>`;
+}
+
+function footer() {
+  const lista = (keys) =>
+    keys.map((k) => `<li><a href="${urlServicio(k)}">${esc(S[k].nombre)}</a></li>`).join('');
+  const tel = site.telefono
+    ? `<li><a href="${telHref()}">${ICON.tel}<span>${esc(site.telefono)}</span></a></li>`
+    : '';
+  return `<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      ${exists('logo.png') ? `<img src="/assets/logo.png" alt="Logotipo de ${esc(site.nombre)}" width="${logoSize().w}" height="${logoSize().h}" class="footer-logo" loading="lazy">` : ''}
+      <p class="footer-name">${esc(site.nombre)}</p>
+      <p>${esc(site.lema)}</p>
+      <p class="muted">Detallado y protección automotriz <strong>a domicilio</strong>. Vamos a tu casa u oficina en Monterrey y su área metropolitana.</p>
+    </div>
+    <div>
+      <p class="footer-title">Servicios</p>
+      <ul>${lista(serviciosPrincipales)}</ul>
+    </div>
+    <div>
+      <p class="footer-title">Tratamientos adicionales</p>
+      <ul>${lista(serviciosAdicionales)}<li><span class="muted">Polarizado: próximamente</span></li></ul>
+    </div>
+    <div>
+      <p class="footer-title">Contacto</p>
+      <ul class="footer-contact">
+        <li><a href="${site.whatsapp}" ${ext}>${ICON.wa}<span>WhatsApp</span></a></li>
+        ${tel}
+        <li><a href="${site.instagram}" ${ext}>${ICON.ig}<span>Instagram</span></a></li>
+        <li><a href="${site.tiktok}" ${ext}>${ICON.tt}<span>TikTok</span></a></li>
+        <li><a href="/zonas-de-servicio/">${ICON.pin}<span>Monterrey y área metropolitana</span></a></li>
+        ${HAY_BITACORA ? `<li><a href="${URL_BITACORA}">${ICON.arrow}<span>Trabajos realizados</span></a></li>` : ''}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© ${ANIO} ${esc(site.nombre)}. Monterrey, Nuevo León.</p>
+  </div>
+  <div class="float-stack">
+    <a class="float-btn float-ig" href="${site.instagram}" ${ext} aria-label="Síguenos en Instagram">${redIcono('instagram', 48)}</a>
+    <a class="float-btn float-tt" href="${site.tiktok}" ${ext} aria-label="Síguenos en TikTok">${redIcono('tiktok', 48)}</a>
+    <a class="wa-float" href="${site.whatsapp}" ${ext} aria-label="Escríbenos por WhatsApp">${ICON.wa}</a>
+  </div>
+</footer>`;
+}
+
+function breadcrumbNav(items) {
+  return `<nav class="breadcrumb wrap" aria-label="Ruta de navegación"><ol>${items
+    .map((it, i) =>
+      i === items.length - 1
+        ? `<li><span aria-current="page">${esc(it.name)}</span></li>`
+        : `<li><a href="${it.url}">${esc(it.name)}</a></li>`
+    )
+    .join('')}</ol></nav>`;
+}
+
+function ogImage() {
+  // Se usa JPG porque WhatsApp y Facebook no siempre muestran vistas previas en WebP.
+  if (exists('og-image.jpg')) return `${BASE}/assets/og-image.jpg`;
+  missingImages.add('assets/og-image.jpg');
+  if (exists('logo.png')) return `${BASE}/assets/logo.png`;
+  return null;
+}
+
+function preloadTags(f) {
+  if (!f || !exists(f)) return '';
+  const movil = f.replace(/\.webp$/, '-movil.webp');
+  if (!exists(movil)) return `<link rel="preload" as="image" href="/assets/${f}" fetchpriority="high">`;
+  return `<link rel="preload" as="image" href="/assets/${movil}" media="(max-width: 719px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/${f}" media="(min-width: 720px)" fetchpriority="high">`;
+}
+
+function layout({ url, titulo, descripcion, cuerpo, graph = [], noindex = false, ogImg = null, preloadImg = null }) {
+  const canonical = `${BASE}${url}`;
+  const og = ogImage();
+  const ld = { '@context': 'https://schema.org', '@graph': [schemaNegocio(), ...graph.filter(Boolean)] };
+  return `<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>${esc(titulo)}</title>
+<meta name="description" content="${esc(descripcion)}">
+${noindex ? '<meta name="robots" content="noindex, follow">' : `<link rel="canonical" href="${canonical}">`}
+<meta name="theme-color" content="${site.colorTema}">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+${preloadTags(preloadImg)}
+<link rel="stylesheet" href="/css/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="${esc(site.nombre)}">
+<meta property="og:title" content="${esc(titulo)}">
+<meta property="og:description" content="${esc(descripcion)}">
+<meta property="og:url" content="${canonical}">
+${og ? `<meta property="og:image" content="${og}">` : ''}
+<meta name="twitter:card" content="${og ? 'summary_large_image' : 'summary'}">
+<meta name="twitter:title" content="${esc(titulo)}">
+<meta name="twitter:description" content="${esc(descripcion)}">
+${og ? `<meta name="twitter:image" content="${og}">` : ''}
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script src="/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<aside class="aviso-bar" aria-label="Aviso"><p>Servicio a domicilio</p></aside>
+${header(url)}
+<main id="contenido">
+${cuerpo}
+</main>
+${footer()}
+</body>
+</html>
+`;
+}
+
+// ---------------------------------------------------------------- bloques reutilizables
+/** Portada: en celular usa la versión vertical (-movil.webp) si existe. */
+function heroMedia(imagen, alt) {
+  const movil = imagen.replace(/\.webp$/, '-movil.webp');
+  const base = img(imagen, alt, { w: 1600, h: 1000, eager: true, cls: 'hero-img' });
+  if (!exists(imagen) || !exists(movil)) return base;
+  return `<picture><source media="(max-width: 719px)" srcset="/assets/${movil}" width="900" height="1200">${base}</picture>`;
+}
+
+function hero({ imagen, alt, eyebrow, h1, lead, titulo = '', ctas, extra = '', cls = '', lateral = '' }) {
+  return `<section class="hero ${cls}">
+  <div class="hero-media">${heroMedia(imagen, alt)}</div>
+  ${lateral}
+  <div class="wrap hero-content">
+    ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}
+    ${titulo
+      ? `<p class="hero-titulo">${esc(titulo)}</p><h1 class="hero-sub">${esc(h1)}</h1>`
+      : `<h1>${esc(h1)}</h1>${lead ? `<p class="lead">${tpl(lead)}</p>` : ''}`}
+    <div class="cta-row">${ctas}</div>
+    ${extra}
+  </div>
+</section>`;
+}
+
+function faqBlock(faqs, titulo = 'Preguntas frecuentes') {
+  return `<section class="faq" aria-labelledby="faq-titulo">
+  <h2 id="faq-titulo">${titulo}</h2>
+  ${faqs
+    .map(
+      (f) => `<details class="faq-item"><summary>${esc(f.q)}</summary><div class="faq-a"><p>${tpl(f.a)}</p></div></details>`
+    )
+    .join('\n  ')}
+</section>`;
+}
+
+function tarjetaServicio(k, nivel = 'h3') {
+  const s = S[k];
+  return `<article class="card">
+  <a class="card-link" href="${urlServicio(k)}">
+    <div class="card-media">${img(s.imagen, s.imagenAlt, { w: 800, h: 600, sizes: '(min-width: 900px) 33vw, 100vw' })}</div>
+    <div class="card-body">
+      <${nivel} class="card-title">${esc(s.nombre)}</${nivel}>
+      <p>${tpl(s.resumen)}</p>
+      <span class="card-more">Ver servicio ${ICON.arrow}</span>
+    </div>
+  </a>
+</article>`;
+}
+
+function ctaFinal(titulo = '¿Listo para que tu auto se vea como debe?', texto = 'Mándanos por WhatsApp el modelo de tu auto, unas fotos y tu zona. Te respondemos con una recomendación honesta y tu cotización.') {
+  return `<section class="cta-final">
+  <div class="wrap">
+    <h2>${titulo}</h2>
+    <p>${texto}</p>
+    <div class="cta-row cta-row--center">${waBtn('Escribir por WhatsApp')}</div>
+  </div>
+</section>`;
+}
+
+// ---------------------------------------------------------------- página de servicio
+function paginaServicio(s) {
+  const url = urlServicio(s.key);
+  const crumbs = [
+    { name: 'Inicio', url: '/' },
+    { name: s.nombre, url },
+  ];
+  const extraChip = s.esExtra
+    ? `<p class="chip">Tratamiento adicional: se contrata como complemento de un servicio de detallado</p>`
+    : '';
+  const cuerpo = `
+${hero({
+  imagen: s.imagen,
+  alt: s.imagenAlt,
+  eyebrow: s.eyebrow,
+  h1: s.h1,
+  lead: s.lead,
+  ctas: `${waBtn()}<a class="btn btn-ghost" href="#incluye">Qué incluye</a>`,
+  extra: extraChip,
+  cls: 'hero--servicio',
+})}
+${breadcrumbNav(crumbs)}
+<div class="wrap layout-servicio">
+  <article class="prose">
+    <section><h2>En qué consiste</h2>${tpl(s.queEs)}${s.seo ? `<p class="texto-seo">${tpl(s.seo)}</p>` : ''}</section>
+    <section><h2>¿Para quién es?</h2>${tpl(s.paraQuien)}</section>
+    <section id="incluye"><h2>¿Qué incluye?</h2><ul class="lista-check">${s.incluye.map((i) => `<li>${tpl(i)}</li>`).join('')}</ul></section>
+    <section><h2>Beneficios</h2><ul class="lista-check">${s.beneficios.map((i) => `<li>${tpl(i)}</li>`).join('')}</ul></section>
+    <section><h2>Proceso paso a paso</h2><ol class="pasos">${s.proceso
+      .map((p) => `<li><strong>${esc(p.t)}.</strong> ${tpl(p.d)}</li>`)
+      .join('')}</ol></section>
+    ${s.nota ? `<aside class="nota">${tpl(s.nota)}</aside>` : ''}
+    ${faqBlock(s.faqs)}
+  </article>
+  <aside class="sidebar" aria-label="Cotización">
+    <div class="side-card">
+      <p class="side-title">Cotiza tu ${esc(s.nombre.toLowerCase())}</p>
+      <p>Envíanos el modelo de tu auto, unas fotos y tu zona. Vamos a tu domicilio en Monterrey y su área metropolitana.</p>
+      ${waBtn('Cotizar por WhatsApp', 'btn btn-primary btn-block')}
+      <p class="side-small"><a href="/zonas-de-servicio/">Ver zonas de servicio</a></p>
+    </div>
+    <div class="side-card side-redes">
+      <p class="side-title">Mira el proceso en video</p>
+      <ul class="social-list">
+        <li><a href="${site.instagram}" ${ext}>${ICON.ig}<span>Instagram</span></a></li>
+        <li><a href="${site.tiktok}" ${ext}>${ICON.tt}<span>TikTok</span></a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+${trabajosRecientes(s.key)}
+<section class="section relacionados">
+  <div class="wrap">
+    <h2>Servicios relacionados</h2>
+    <div class="grid grid-3">${s.relacionados.map((k) => tarjetaServicio(k)).join('')}</div>
+  </div>
+</section>
+${ctaFinal()}`;
+  return {
+    url,
+    html: layout({
+      url,
+      titulo: s.titulo,
+      descripcion: s.descripcion,
+      cuerpo,
+      ogImg: s.imagen,
+      preloadImg: s.imagen,
+      graph: [schemaServicio(s), schemaFAQ(s.faqs), schemaBreadcrumb(crumbs)],
+    }),
+  };
+}
+
+// ---------------------------------------------------------------- inicio
+function paginaInicio() {
+  const faqs = [
+    {
+      q: '¿El servicio es a domicilio?',
+      a: 'Sí, 100% a domicilio: vamos a tu casa u oficina en Monterrey y su área metropolitana, para que no tengas que mover tu auto ni perder tiempo esperando.',
+    },
+    {
+      q: '¿En qué zonas trabajan?',
+      a: `Atendemos ${site.municipios.slice(0, -1).join(', ')} y ${site.municipios.at(-1)}.`,
+    },
+    {
+      q: '¿Atienden autos con varios años de uso?',
+      a: 'Sí. Trabajamos con autos nuevos, seminuevos y con años. Nuestro objetivo es recuperar la apariencia de tu vehículo y ayudarte a conservarla, sin prometer lo que no se puede corregir.',
+    },
+    {
+      q: '¿Cuánto cuesta un detallado?',
+      a: 'Depende del servicio, del tamaño del auto y de su estado. Escríbenos por WhatsApp con el modelo y unas fotos y te mandamos tu cotización.',
+    },
+    { q: '¿Hacen lavado de carros a domicilio?', a: 'Sí. Vamos a tu casa u oficina en Monterrey y su área metropolitana con todo lo necesario: lavado y descontaminación, limpieza de interiores, pulido, cerámico y más, para autos, camionetas y cualquier tipo de vehículo. Es como un autolavado o car wash a domicilio, pero con el cuidado de un detallado profesional.' },
+    { q: '¿Qué horario tienen?', a: 'Tenemos atención 24/7. Escríbenos por {{wa|WhatsApp}} a cualquier hora para cotizar o agendar.' },
+  ];
+  const zonas = site.municipios.map((m) => `<li>${ICON.pin}<span>${esc(m)}</span></li>`).join('');
+  const cuerpo = `
+${hero({
+  imagen: 'hero-inicio.webp',
+  alt: 'Pulido a máquina sobre la pintura negra de un carro',
+  h1: 'Detallado y protección automotriz premium a domicilio en Monterrey',
+  lead: `${site.lema} Llegamos a <strong>toda</strong> el área metropolitana.`,
+  ctas: `${waBtn('Cotizar y agendar vía WhatsApp', 'btn btn-wa')}<a class="btn btn-ghost" href="#servicios">Conocer nuestros servicios</a>`,
+  lateral: `<div class="hero-carrusel">${carruselTrabajo()}</div>`,
+  cls: 'hero--inicio',
+})}
+${seccionResenas()}
+${franjaMarcas()}
+<section class="section" id="servicios" aria-labelledby="t-servicios">
+  <div class="wrap">
+    <aside class="paquetes-cta" aria-label="Paquetes premium">
+      <div class="paquetes-texto">
+        <p class="paquetes-titulo">Paquetes de servicio premium</p>
+        <p class="paquetes-lead">Escríbenos para cotizar y elegir el tuyo.</p>
+      </div>
+      ${waBtn('Enviar mensaje', 'btn btn-wa')}
+    </aside>
+    <p class="eyebrow">Servicios</p>
+    <h2 id="t-servicios">Paquetes de detallado de interior y exterior, pulido y protección</h2>
+    <p class="section-lead">Nuestros paquetes de servicio pueden incluir lo siguiente:</p>
+    <div class="grid grid-3">${serviciosPrincipales.map((k) => tarjetaServicio(k)).join('')}</div>
+    <h3 class="subhead">Tratamientos adicionales</h3>
+    <p class="muted">Se contratan como complemento de un servicio de detallado.</p>
+    <div class="grid grid-3">${serviciosAdicionales.map((k) => tarjetaServicio(k)).join('')}</div>
+    <div class="proximamente">
+      <p><span class="chip chip--soft">Próximamente</span> <strong>Polarizado.</strong> Si te interesa, pregúntanos por WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="t-como">
+  <div class="wrap">
+    <p class="eyebrow">Cómo trabajamos</p>
+    <h2 id="t-como">Tu auto como nuevo, sin moverte de casa</h2>
+    <ol class="steps">
+      <li><span class="step-n">1</span><h3>Escríbenos</h3><p>Mándanos por WhatsApp el modelo de tu auto, unas fotos y tu zona.</p></li>
+      <li><span class="step-n">2</span><h3>Te recomendamos</h3><p>Te decimos qué necesita tu auto y qué resultado puedes esperar, sin venderte de más.</p></li>
+      <li><span class="step-n">3</span><h3>Vamos a tu domicilio</h3><p>Agendamos el día y hacemos el trabajo donde está tu auto, en tu casa u oficina.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="t-porque">
+  <div class="wrap">
+    <p class="eyebrow">Por qué Lustracar</p>
+    <h2 id="t-porque">Más que un lavado: recuperamos y protegemos</h2>
+    <div class="grid grid-2 features">
+      <div class="feature"><h3>Vamos a donde estás</h3><p>Llevamos el detallado a tu casa u oficina, con todo el equipo y los productos.</p></div>
+      <div class="feature"><h3>Recuperar y conservar</h3><p>Primero devolvemos la apariencia de tu auto; después lo protegemos con <a href="${urlServicio('ceramico')}">recubrimientos cerámicos</a> y <a href="${urlServicio('ppf')}">PPF</a> para que dure.</p></div>
+      <div class="feature"><h3>Honestidad ante todo</h3><p>Te decimos qué se puede corregir y qué no. Por ejemplo, un <a href="${urlServicio('pulido')}">pulido</a> no borra un rayón que llega al primer, y te lo vamos a decir.</p></div>
+      <div class="feature"><h3>Para cualquier auto</h3><p>Nuevos, seminuevos y con años: cada uno tiene algo que recuperar o algo que proteger.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="t-zonas">
+  <div class="wrap">
+    <p class="eyebrow">Zonas de servicio</p>
+    <h2 id="t-zonas">Detallado a domicilio en Monterrey y su área metropolitana</h2>
+    <ul class="zonas-list">${zonas}</ul>
+    <p><a class="link-arrow" href="/zonas-de-servicio/">Conoce cómo funciona el servicio a domicilio ${ICON.arrow}</a></p>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="t-redes">
+  <div class="wrap">
+    <p class="eyebrow">Síguenos</p>
+    <h2 id="t-redes">Mira nuestros trabajos en redes</h2>
+    <p class="section-lead">Ahí subimos trabajos terminados, videos del proceso y consejos para cuidar tu auto.</p>
+    <div class="grid grid-2 redes-cards">
+      <a class="red-card" href="${site.instagram}" ${ext}>${redIcono('instagram', 44)}<span><strong>Instagram</strong>@lustracar_details</span>${ICON.arrow}</a>
+      <a class="red-card" href="${site.tiktok}" ${ext}>${redIcono('tiktok', 44)}<span><strong>TikTok</strong>@lustracar.details</span>${ICON.arrow}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap promo-card">
+    <div>
+      <p class="eyebrow">Promoción</p>
+      <h2>${esc(site.promo.descuento)} de descuento en ${esc(site.promo.tienda)}</h2>
+      <p>Usa el código <strong>${esc(site.promo.codigo)}</strong> en la tienda en línea de ${esc(site.promo.tienda)} y consigue productos para mantener tu auto entre cada detallado.</p>
+    </div>
+    <div class="cta-row">
+      <button type="button" class="btn btn-ghost promo-code" data-copy="${esc(site.promo.codigo)}" aria-label="Copiar el código ${esc(site.promo.codigo)}">Copiar código ${esc(site.promo.codigo)}</button>
+      <a class="btn btn-primary" href="${site.promo.url}" target="_blank" rel="sponsored noopener">Ir a la tienda ${ICON.arrow}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">${faqBlock(faqs)}</div>
+</section>
+${ctaFinal()}`;
+  return {
+    url: '/',
+    html: layout({
+      url: '/',
+      titulo: 'Lavado y detallado de carros a domicilio en Monterrey',
+      descripcion:
+        'Estética y detallado automotriz a domicilio en Monterrey: lavado de carros, interiores, pulido, cerámico y PPF para tu vehículo. Cotiza por WhatsApp.',
+      cuerpo,
+      ogImg: 'hero-inicio.webp',
+      preloadImg: 'hero-inicio.webp',
+      graph: [
+        { '@type': 'WebSite', '@id': `${BASE}/#sitio`, name: site.nombre, url: `${BASE}/`, inLanguage: 'es-MX', publisher: { '@id': NEGOCIO_ID } },
+        schemaFAQ(faqs),
+      ],
+    }),
+  };
+}
+
+// ---------------------------------------------------------------- zonas
+const TEXTO_ZONAS = {
+  Monterrey: 'Atendemos todo el municipio de Monterrey. Hacemos el trabajo en tu casa o, si el lugar lo permite, donde trabajas, para que tu auto quede listo sin cambiar tu rutina.',
+  'San Pedro Garza García': 'En San Pedro Garza García vamos a tu casa u oficina. Es una forma práctica de proteger un auto nuevo con cerámico o PPF sin dejarlo días en un taller.',
+  'San Nicolás de los Garza': 'En San Nicolás atendemos autos de uso diario que necesitan un detallado de interiores a fondo, una descontaminación del exterior o una restauración de faros.',
+  Guadalupe: 'En Guadalupe llevamos el detallado completo hasta tu cochera: interiores, exteriores, pulido y protección, sin que tengas que trasladarte.',
+  Apodaca: 'En Apodaca trabajamos en tu domicilio, ideal si tu auto pasa mucho tiempo en carretera y acumula contaminación, insectos y chapopote.',
+  'Santa Catarina': 'En Santa Catarina vamos a donde está tu auto para limpiarlo, corregir su pintura o protegerlo del sol con un recubrimiento cerámico.',
+  'General Escobedo': 'En Escobedo hacemos detallado de interiores y exteriores a domicilio, además de tratamientos como lavado de motor y lavado de vestiduras.',
+};
+
+function paginaZonas() {
+  const url = '/zonas-de-servicio/';
+  const crumbs = [
+    { name: 'Inicio', url: '/' },
+    { name: 'Zonas de servicio', url },
+  ];
+  const faqs = [
+    {
+      q: '¿Pueden trabajar en el estacionamiento de mi oficina o edificio?',
+      a: 'En muchos casos sí, siempre que la administración del lugar lo permita. Cuéntanos dónde está tu auto al cotizar y lo revisamos contigo.',
+    },
+  ];
+  const cards = site.municipios
+    .map(
+      (m) => `<article class="zona-card"><h3>${ICON.pin}<span>${esc(m)}</span></h3><p>${esc(
+        TEXTO_ZONAS[m] || `Llevamos nuestro servicio de detallado a domicilio a ${m}.`
+      )}</p></article>`
+    )
+    .join('');
+  const cuerpo = `
+${breadcrumbNav(crumbs)}
+<div class="wrap narrow prose">
+  <section>
+    <h1>Zonas de servicio a domicilio en Monterrey</h1>
+    <p>Vamos a tu casa u oficina con todo lo necesario para tu <a href="${urlServicio('interiores')}">detallado de interiores</a>, <a href="${urlServicio('exteriores')}">lavado y descontaminación</a>, <a href="${urlServicio('pulido')}">pulido</a> o <a href="${urlServicio('ceramico')}">recubrimiento cerámico</a>.</p>
+  </section>
+  <section>
+    <h2>Municipios que atendemos</h2>
+    <div class="zonas-grid">${cards}</div>
+    <p>¿Tu colonia o municipio no aparece? ${tpl('{{wa|Escríbenos por WhatsApp}}')} y lo revisamos.</p>
+  </section>
+  ${faqBlock(faqs)}
+</div>
+${ctaFinal('¿Estás en Monterrey o su área metropolitana?', 'Escríbenos por WhatsApp con tu zona y el modelo de tu auto, y agendamos.')}`;
+  return {
+    url,
+    html: layout({
+      url,
+      titulo: 'Zonas | Lavado y detallado de carros a domicilio en Monterrey',
+      descripcion:
+        'Lavado y detallado de carros a domicilio en Monterrey, San Pedro Garza García, San Nicolás, Guadalupe, Apodaca, Santa Catarina y Escobedo.',
+      cuerpo,
+      ogImg: 'hero-zonas.webp',
+      graph: [schemaFAQ(faqs), schemaBreadcrumb(crumbs)],
+    }),
+  };
+}
+
+// ---------------------------------------------------------------- galería
+function parGaleria(g) {
+  const s = S[g.servicio];
+  const t = g.titulo;
+  const limpio = (x) => (hasPend(x) ? pend(x.replace(/^\[PENDIENTE:\s*|\]$/g, '')) : esc(x));
+  return `<figure class="par">
+  <div class="par-foto">${img(g.foto, stripTags(t), { w: 1200, h: 900, sizes: '(min-width: 900px) 33vw, 100vw' })}</div>
+  <figcaption><strong>${limpio(t)}</strong>
+  <span>${limpio(g.descripcion)}</span>
+  ${s ? `<a href="${urlServicio(g.servicio)}">${esc(s.nombre)}</a>` : ''}</figcaption>
+</figure>`;
+}
+
+// ---------------------------------------------------------------- reseñas
+function seccionResenas() {
+  const estrellas = (n) => `<span class="estrellas" role="img" aria-label="${n} de 5 estrellas">${'★'.repeat(n)}<span class="estrellas-vacias">${'★'.repeat(5 - n)}</span></span>`;
+  const gLogo = '<svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+  const boton = `<a class="btn btn-ghost btn-sm" href="${urlGoogle}" ${ext}>${gLogo}Ver reseñas en Google</a>`;
+  const colores = ['#1a73e8', '#188038', '#a52b31', '#b06000', '#7b1fa2', '#00796b'];
+  const tarjetas = resenas.map((r, k) => {
+    const n = Math.max(0, Math.min(5, Number(r.estrellas) || 5));
+    const inicial = (r.nombre.trim()[0] || '?').toUpperCase();
+    return `<li class="resena">
+      <div class="resena-autor">
+        <span class="resena-avatar" style="background:${colores[k % colores.length]}" aria-hidden="true">${esc(inicial)}</span>
+        <span class="resena-quien"><strong>${esc(r.nombre)}</strong><span>Reseña en Google</span></span>
+        ${gLogo}
+      </div>
+      ${estrellas(n)}
+      <blockquote><p>${esc(r.texto)}</p></blockquote>
+    </li>`;
+  }).join('');
+  const flechas = resenas.length > 1
+    ? `<div class="resenas-flechas"><button type="button" class="carrusel-btn" data-dir="-1" aria-label="Reseña anterior">${ICON.arrow}</button><button type="button" class="carrusel-btn" data-dir="1" aria-label="Reseña siguiente">${ICON.arrow}</button></div>`
+    : '';
+  return `<section class="resenas" aria-labelledby="t-resenas" data-resenas>
+  <div class="wrap">
+    <div class="resenas-head">
+      <div>
+        <p class="eyebrow">Opiniones en Google</p>
+        <h2 id="t-resenas">Lo que dicen nuestros clientes</h2>
+      </div>
+      <div class="resenas-acciones">${flechas}${boton}</div>
+    </div>
+    ${resenas.length ? `<ul class="resenas-pista" tabindex="0" aria-label="Reseñas de Google. Desliza para ver más.">${tarjetas}</ul>` : ''}
+  </div>
+</section>`;
+}
+
+// ---------------------------------------------------------------- marcas
+function franjaMarcas() {
+  const items = (site.marcas || [])
+    .map((m) => {
+      let contenido;
+      if (exists(m.archivo)) {
+        const { w, h } = pngSize(m.archivo);
+        contenido = `<img src="/assets/${m.archivo}" alt="${esc(m.nombre)}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
+      } else {
+        missingImages.add(`assets/${m.archivo}`);
+        contenido = `<span class="marca-texto">${esc(m.nombre)}</span>`;
+      }
+      return `<li>${contenido}</li>`;
+    })
+    .join('');
+  return `<section class="marcas" aria-labelledby="t-marcas">
+  <div class="wrap">
+    <h2 id="t-marcas" class="marcas-titulo">Trabajamos con productos profesionales de</h2>
+    <ul class="marcas-lista">${items}</ul>
+    <p class="marcas-nota">Las marcas mencionadas pertenecen a sus respectivos dueños.</p>
+  </div>
+</section>`;
+}
+
+// ---------------------------------------------------------------- bitácora
+function tarjetaTrabajo(t, { todas = true } = {}) {
+  const hN = todas ? 'h2' : 'h3';
+  const fotos = fotosDe(t.id);
+  if (!fotos.length) missingImages.add(`assets/originales/bitacora/${t.id}/ (fotos del trabajo)`);
+  const mostrar = todas ? fotos : fotos.slice(0, 1);
+  const galeriaFotos = mostrar.length
+    ? `<div class="trabajo-fotos${mostrar.length === 1 ? ' una' : ''}">${mostrar
+        .map(
+          (f, i) =>
+            `<a href="/assets/${f}" ${ext} aria-label="Ver foto ${i + 1} de ${esc(t.auto)} en grande">${img(f, `${t.auto}: foto ${i + 1} del trabajo`, { w: 1200, h: 900 })}</a>`
+        )
+        .join('')}</div>`
+    : `<div class="trabajo-fotos una">${img(`bitacora/${t.id}/01.webp`, `Fotos de ${t.auto}`, { w: 1200, h: 900 })}</div>`;
+  const chips = (t.servicios || [])
+    .filter((k) => S[k])
+    .map((k) => `<li><a href="${urlServicio(k)}">${esc(S[k].nombre)}</a></li>`)
+    .join('');
+  return `<article class="trabajo" id="${esc(t.id)}" data-servicios="${esc((t.servicios || []).join(' '))}">
+  ${galeriaFotos}
+  <div class="trabajo-info">
+    <p class="trabajo-meta"><time datetime="${esc(t.fecha)}">${fechaLarga(t.fecha)}</time>${t.zona ? ` · ${esc(t.zona)}` : ''}</p>
+    <${hN}>${esc(t.auto)}</${hN}>
+    ${t.descripcion ? `<p>${esc(t.descripcion)}</p>` : ''}
+    ${chips ? `<ul class="trabajo-servicios">${chips}</ul>` : ''}
+    ${!todas && fotos.length > 1 ? `<a class="link-arrow" href="${URL_BITACORA}#${esc(t.id)}">Ver las ${fotos.length} fotos ${ICON.arrow}</a>` : ''}
+  </div>
+</article>`;
+}
+
+function trabajosRecientes(key) {
+  const lista = TRABAJOS.filter((t) => (t.servicios || []).includes(key)).slice(0, 3);
+  if (!lista.length) return '';
+  return `<section class="section" aria-labelledby="t-recientes">
+  <div class="wrap">
+    <h2 id="t-recientes">Trabajos recientes de ${esc(S[key].nombre.toLowerCase())}</h2>
+    <div class="grid grid-3">${lista.map((t) => tarjetaTrabajo(t, { todas: false })).join('')}</div>
+    <p><a class="link-arrow" href="${URL_BITACORA}">Ver todos los trabajos ${ICON.arrow}</a></p>
+  </div>
+</section>`;
+}
+
+function paginaBitacora() {
+  const url = URL_BITACORA;
+  const crumbs = [
+    { name: 'Inicio', url: '/' },
+    { name: 'Trabajos realizados', url },
+  ];
+  const usados = [...new Set(TRABAJOS.flatMap((t) => t.servicios || []))].filter((k) => S[k]);
+  const filtros = usados.length > 1
+    ? `<div class="filtros" role="group" aria-label="Filtrar por servicio">
+      <button type="button" class="filtro" data-filtro="" aria-pressed="true">Todos (${TRABAJOS.length})</button>
+      ${usados
+        .map((k) => {
+          const n = TRABAJOS.filter((t) => (t.servicios || []).includes(k)).length;
+          return `<button type="button" class="filtro" data-filtro="${k}" aria-pressed="false">${esc(S[k].nombre)} (${n})</button>`;
+        })
+        .join('')}
+    </div>`
+    : '';
+  const contenido = HAY_BITACORA
+    ? `${filtros}<div class="trabajos">${TRABAJOS.map((t) => tarjetaTrabajo(t)).join('')}</div>`
+    : `<p class="muted">Muy pronto publicaremos aquí nuestros trabajos. Mientras tanto, síguenos en <a href="${site.instagram}" ${ext}>Instagram</a>.</p>`;
+  const cuerpo = `
+${breadcrumbNav(crumbs)}
+<section class="section section--top">
+  <div class="wrap">
+    <p class="eyebrow">Bitácora</p>
+    <h1>Trabajos realizados de detallado automotriz en Monterrey</h1>
+    <p class="section-lead">Registro de los autos que hemos detallado y protegido a domicilio en Monterrey y su área metropolitana: fecha, servicio, zona y fotos de cada trabajo.</p>
+    ${contenido}
+  </div>
+</section>
+${ctaFinal('¿Quieres que tu auto sea el siguiente?')}`;
+  return {
+    url,
+    noSitemap: !HAY_BITACORA,
+    html: layout({
+      url,
+      titulo: 'Trabajos realizados | Detallado automotriz en Monterrey',
+      descripcion:
+        'Bitácora de trabajos de Lustracar Details: detallado de interiores, pulido, cerámico, PPF y más, hechos a domicilio en Monterrey y su área metropolitana.',
+      cuerpo,
+      noindex: !HAY_BITACORA,
+      graph: [schemaBreadcrumb(crumbs)],
+    }),
+  };
+}
+
+function paginaGaleria() {
+  const url = '/nuestros-trabajos/';
+  const crumbs = [
+    { name: 'Inicio', url: '/' },
+    { name: 'Nuestros trabajos', url },
+  ];
+  const cuerpo = `
+${breadcrumbNav(crumbs)}
+<section class="section section--top">
+  <div class="wrap">
+    <p class="eyebrow">Resultados reales</p>
+    <h1>Algunos de nuestros trabajos de detallado en Monterrey</h1>
+    <p class="section-lead">Algunos de los autos que hemos detallado y protegido. Más trabajos en <a href="${site.instagram}" ${ext}>Instagram</a> y <a href="${site.tiktok}" ${ext}>TikTok</a>.</p>
+    <div class="galeria">${GALERIA.map(parGaleria).join('')}</div>
+  </div>
+</section>
+${ctaFinal('¿Quieres este resultado en tu auto?')}`;
+  return {
+    url,
+    html: layout({
+      url,
+      titulo: 'Nuestros trabajos | Detallado automotriz en Monterrey',
+      descripcion:
+        'Algunos de los autos que hemos detallado a domicilio en Monterrey: interiores, pulido, cerámico, PPF, faros y más, con lo que se le hizo a cada uno.',
+      cuerpo,
+      graph: [schemaBreadcrumb(crumbs)],
+    }),
+  };
+}
+
+// ---------------------------------------------------------------- contacto
+function paginaContacto() {
+  const url = '/contacto/';
+  const crumbs = [
+    { name: 'Inicio', url: '/' },
+    { name: 'Contacto', url },
+  ];
+  const tel = site.telefono
+    ? `<a class="btn btn-ghost btn-block" href="${telHref()}">${ICON.tel}<span>Llamar al ${esc(site.telefono)}</span></a>`
+    : '';
+  const cuerpo = `
+${breadcrumbNav(crumbs)}
+<section class="section section--top">
+  <div class="wrap">
+    <p class="eyebrow">Contacto</p>
+    <h1>Escríbenos para ver nuestro catálogo de paquetes de servicio</h1>
+    <div class="grid grid-2">
+      <div class="side-card">
+        <h2 class="side-title">WhatsApp</h2>
+        <p>Ver paquetes de servicio y agendar cita.</p>
+        ${waBtn('Escribir por WhatsApp', 'btn btn-primary btn-block')}
+      </div>
+      ${tel ? `<div class="side-card">
+        <h2 class="side-title">Teléfono</h2>
+        <p>Si prefieres llamar:</p>
+        ${tel}
+      </div>` : ''}
+      <div class="side-card">
+        <h2 class="side-title">Redes sociales</h2>
+        <p>Trabajos recientes, videos del proceso y consejos de cuidado.</p>
+        <ul class="social-list">
+          <li><a href="${site.instagram}" ${ext}>${redIcono('instagram', 28)}<span>@lustracar_details</span></a></li>
+          <li><a href="${site.tiktok}" ${ext}>${redIcono('tiktok', 28)}<span>@lustracar.details</span></a></li>
+        </ul>
+      </div>
+      <div class="side-card${tel ? '' : ' side-card--ancha'}">
+        <h2 class="side-title">Datos útiles</h2>
+        <dl class="datos">
+          <dt>Servicio</dt><dd>A domicilio</dd>
+          <dt>Zona</dt><dd><a href="/zonas-de-servicio/">Monterrey y área metropolitana</a></dd>
+          <dt>Horario</dt><dd>Atención 24/7</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="promo-card promo-card--inline">
+      <p><strong>${esc(site.promo.descuento)} de descuento</strong> en <a href="${site.promo.url}" target="_blank" rel="sponsored noopener">${esc(site.promo.tienda)}</a> con el código <strong>${esc(site.promo.codigo)}</strong>.</p>
+    </div>
+  </div>
+</section>`;
+  return {
+    url,
+    html: layout({
+      url,
+      titulo: 'Contacto | Lustracar Details, detallado a domicilio',
+      descripcion:
+        'Cotiza tu detallado automotriz a domicilio por WhatsApp. Atendemos Monterrey y su área metropolitana. Síguenos en Instagram y TikTok.',
+      cuerpo,
+      graph: [schemaBreadcrumb(crumbs)],
+    }),
+  };
+}
+
+// ---------------------------------------------------------------- 404
+function pagina404() {
+  const cuerpo = `
+<section class="section section--top">
+  <div class="wrap narrow center">
+    <p class="eyebrow">Error 404</p>
+    <h1>No encontramos esta página</h1>
+    <p class="section-lead">Puede que el enlace haya cambiado. Estos son nuestros servicios:</p>
+    <ul class="lista-404">${servicios.map((s) => `<li><a href="${urlServicio(s.key)}">${esc(s.nombre)}</a></li>`).join('')}</ul>
+    <div class="cta-row cta-row--center"><a class="btn btn-ghost" href="/">Ir al inicio</a>${waBtn('Escribir por WhatsApp')}</div>
+  </div>
+</section>`;
+  return {
+    url: '/404.html',
+    file: '404.html',
+    noSitemap: true,
+    html: layout({ url: '/404.html', titulo: 'Página no encontrada | Lustracar Details', descripcion: 'La página que buscas no existe.', cuerpo, noindex: true }),
+  };
+}
+
+// ---------------------------------------------------------------- construcción
+function copyDir(src, dst) {
+  if (!fs.existsSync(src)) return;
+  fs.mkdirSync(dst, { recursive: true });
+  for (const e of fs.readdirSync(src, { withFileTypes: true })) {
+    if (e.name.startsWith('.') || e.name === 'originales') continue; // las fotos originales no se publican
+    const a = path.join(src, e.name);
+    const b = path.join(dst, e.name);
+    e.isDirectory() ? copyDir(a, b) : fs.copyFileSync(a, b);
+  }
+}
+
+function build() {
+  fs.rmSync(DIST, { recursive: true, force: true });
+  fs.mkdirSync(DIST, { recursive: true });
+  copyDir(path.join(ROOT, 'static'), DIST);
+  copyDir(ASSETS, path.join(DIST, 'assets'));
+
+  const paginas = [
+    paginaInicio(),
+    ...servicios.map(paginaServicio),
+    paginaZonas(),
+    ...(HAY_GALERIA ? [paginaGaleria()] : []),
+    paginaBitacora(),
+    paginaContacto(),
+    pagina404(),
+  ];
+
+  const reporte = [];
+  for (const p of paginas) {
+    const file = p.file || (p.url === '/' ? 'index.html' : path.join(p.url, 'index.html'));
+    const out = path.join(DIST, file);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, p.html);
+    const pend = [...p.html.matchAll(/\[PENDIENTE: ([^\]]+)\]/g)].map((m) => m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&'));
+    if (pend.length) reporte.push({ url: p.url, pend: [...new Set(pend)] });
+  }
+
+  // sitemap.xml
+  const urls = paginas.filter((p) => !p.noSitemap);
+  fs.writeFileSync(
+    path.join(DIST, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((p) => `  <url><loc>${BASE}${p.url}</loc><lastmod>${HOY}</lastmod></url>`).join('\n')}
+</urlset>
+`
+  );
+
+  // robots.txt
+  fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
+
+  // Reporte de pendientes
+  const md = [
+    '# Pendientes del sitio',
+    '',
+    `_Generado automáticamente por \`node build.mjs\` el ${HOY}. No lo edites a mano: llena los datos y vuelve a generar._`,
+    '',
+    '## Datos que aparecen como [PENDIENTE] en las páginas',
+    '',
+    ...reporte.flatMap((r) => [`### ${r.url}`, ...r.pend.map((t) => `- ${t}`), '']),
+    '## Imágenes que faltan en /assets',
+    '',
+    ...[...missingImages].sort().map((f) => `- \`${f}\``),
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(ROOT, 'PENDIENTES.md'), md);
+
+  console.log(`✔ ${paginas.length} páginas generadas en /dist`);
+  console.log(`✔ sitemap.xml con ${urls.length} URL · robots.txt`);
+  console.log(`• Marcadores [PENDIENTE] en ${reporte.length} páginas · ${missingImages.size} imágenes faltantes`);
+  console.log('  Revisa PENDIENTES.md para la lista completa.');
+}
+
+build();
