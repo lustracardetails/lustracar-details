@@ -646,3 +646,4 @@ body.visor-abierto .float-stack { display: none; }
 .hero--inicio .btn-ml { background: transparent; color: var(--text); }
 .hero--inicio .btn-ml:hover, .hero--inicio .btn-ml:focus-visible { background: rgba(255, 255, 255, 0.08); color: #fff; }
 .hero .btn-ml strong, .hero .btn-ml b { color: var(--text); }
+.hero--inicio .btn-ml { border-color: #fff; }
