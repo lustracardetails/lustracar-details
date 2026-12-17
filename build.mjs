@@ -666,13 +666,15 @@ ${ctaFinal()}`;
 
 // ---------------------------------------------------------------- zonas
 const TEXTO_ZONAS = {
-  Monterrey: 'Atendemos todo el municipio de Monterrey. Hacemos el trabajo en tu casa o, si el lugar lo permite, donde trabajas, para que tu auto quede listo sin cambiar tu rutina.',
-  'San Pedro Garza García': 'En San Pedro Garza García vamos a tu casa u oficina. Es una forma práctica de proteger un auto nuevo con cerámico o PPF sin dejarlo días en un taller.',
-  'San Nicolás de los Garza': 'En San Nicolás atendemos autos de uso diario que necesitan un detallado de interiores a fondo, una descontaminación del exterior o una restauración de faros.',
-  Guadalupe: 'En Guadalupe llevamos el detallado completo hasta tu cochera: interiores, exteriores, pulido y protección, sin que tengas que trasladarte.',
-  Apodaca: 'En Apodaca trabajamos en tu domicilio, ideal si tu auto pasa mucho tiempo en carretera y acumula contaminación, insectos y chapopote.',
-  'Santa Catarina': 'En Santa Catarina vamos a donde está tu auto para limpiarlo, corregir su pintura o protegerlo del sol con un recubrimiento cerámico.',
-  'General Escobedo': 'En Escobedo hacemos detallado de interiores y exteriores a domicilio, además de tratamientos como lavado de motor y lavado de vestiduras.',
+  Monterrey: 'Todo el municipio, en tu casa u oficina.',
+  'San Pedro Garza García': 'Detallado y protección premium en tu casa u oficina.',
+  'San Nicolás de los Garza': 'Interiores, exteriores y protección a domicilio.',
+  Guadalupe: 'Llevamos el detallado completo hasta tu cochera.',
+  Apodaca: 'Detallado y protección a domicilio.',
+  'Santa Catarina': 'Limpieza, pulido y cerámico donde está tu auto.',
+  'General Escobedo': 'Detallado de interiores y exteriores a domicilio.',
+  Santiago: 'Detallado y protección a domicilio en Santiago.',
+  'Juárez': 'Detallado y protección a domicilio en Juárez.',
 };
 
 function paginaZonas() {
@@ -715,7 +717,7 @@ ${ctaFinal('¿Estás en Monterrey o su área metropolitana?', 'Escríbenos por W
       url,
       titulo: 'Zonas | Lavado y detallado de carros a domicilio en Monterrey',
       descripcion:
-        'Lavado y detallado de carros a domicilio en Monterrey, San Pedro Garza García, San Nicolás, Guadalupe, Apodaca, Santa Catarina y Escobedo.',
+        'Lavado y detallado de carros a domicilio en Monterrey, San Pedro, San Nicolás, Guadalupe, Apodaca, Santa Catarina, Escobedo, Santiago y Juárez.',
       cuerpo,
       ogImg: 'hero-zonas.webp',
       graph: [schemaFAQ(faqs), schemaBreadcrumb(crumbs)],

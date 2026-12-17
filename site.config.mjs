@@ -40,6 +40,8 @@ export const site = {
     'Apodaca',
     'Santa Catarina',
     'General Escobedo',
+    'Santiago',
+    'Juárez',
   ],
 
   // ---- Marcas de productos que usas (franja de la página de inicio) ----
