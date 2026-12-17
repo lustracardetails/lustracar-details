@@ -642,3 +642,7 @@ body.visor-abierto .float-stack { display: none; }
 .hero--inicio .btn-ml { border-color: #2d3277; }
 .hero--inicio .btn-servicios { border: 1px solid #fff; flex: 1 1 100%; }
 @media (min-width: 720px) { .hero--inicio .btn-servicios { flex: 0 1 auto; } }
+/* Botón de Mercado Libre transparente */
+.hero--inicio .btn-ml { background: transparent; color: var(--text); }
+.hero--inicio .btn-ml:hover, .hero--inicio .btn-ml:focus-visible { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.hero .btn-ml strong, .hero .btn-ml b { color: var(--text); }
