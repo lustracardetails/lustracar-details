@@ -560,7 +560,7 @@ ${hero({
   imagen: 'hero-inicio.webp',
   alt: 'Pulido a máquina sobre la pintura negra de un carro',
   h1: 'Detallado y protección automotriz premium a domicilio en Monterrey',
-  ctas: `${waBtn('Cotizar y agendar vía WhatsApp', 'btn btn-wa')}${botonMercadoLibre()}<p class="lead hero-lead-cta">Renovamos y protegemos tu vehículo. Llegamos a <strong>toda</strong> el área metropolitana.</p><a class="btn btn-transparente" href="#servicios"><img src="/assets/logo.png" alt="" width="28" height="28" class="btn-logo">Conocer nuestros servicios</a>`,
+  ctas: `${waBtn('Cotizar y agendar vía WhatsApp', 'btn btn-wa')}${botonMercadoLibre()}<a class="btn btn-primary btn-servicios" href="#servicios"><img src="/assets/logo.png" alt="" width="28" height="28" class="btn-logo">Conocer nuestros servicios</a><p class="lead hero-lead-cta">Renovamos y protegemos tu vehículo. Llegamos a <strong>toda</strong> el área metropolitana.</p>`,
   lateral: `<div class="hero-carrusel">${carruselTrabajo()}</div>`,
   cls: 'hero--inicio',
 })}
