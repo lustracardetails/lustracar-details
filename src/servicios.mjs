@@ -239,7 +239,7 @@ export const servicios = [
       'Recubrimiento cerámico para carro Dimension Car Care de 1, 2, 5 o 7 años: protección UV, repelencia al agua y brillo. A domicilio en Monterrey.',
     h1: 'Recubrimiento cerámico para autos en Monterrey',
     eyebrow: 'Cerámicos',
-    lead: 'Protección Dimension Car Care de 1, 2, 5 o 7 años con dureza de hasta 9H: efecto hidrofóbico extremo (el agua y el lodo resbalan solos), protección UV contra decoloración y oxidación, resistencia a químicos, excremento de ave, savia y lluvia ácida, menos marcas de agua, menos adherencia de polvo y suciedad, mayor resistencia a los microrrayones de lavado y a las altas temperaturas, y un brillo espejo profundo que dura. Protege pintura, rines, vidrios, plásticos y piel, y tu auto se mantiene limpio por más tiempo y se lava en mucho menos.',
+    lead: 'Protección Dimension Car Care de 1, 2, 5 o 7 años con dureza de hasta 9H: efecto hidrofóbico extremo (el agua y el lodo resbalan solos), efecto autolimpiante, protección UV contra decoloración, oxidación y envejecimiento de la pintura, resistencia a químicos, detergentes agresivos, excremento de ave, savia, insectos, chapopote y lluvia ácida, menos marcas de agua y manchas de cal, menos adherencia de polvo, lodo y suciedad, protección contra la fricción que genera microrrayones y marcas de lavado, resistencia a las altas temperaturas y a la corrosión, y un brillo espejo profundo con color más intenso que dura años. Protege pintura, rines, vidrios, plásticos, molduras y piel, y tu auto se mantiene limpio por más tiempo, se lava en mucho menos y conserva mejor su valor.',
     resumen: 'Protección Dimension Car Care de 1, 2, 5 o 7 años: repelencia al agua, protección UV y realce del acabado espejo.',
     imagen: 'servicio-ceramico.webp',
     imagenAlt: 'Aplicación de recubrimiento cerámico sobre la pintura roja de un carro',
@@ -248,25 +248,32 @@ export const servicios = [
     seo: 'Si buscas <strong>cerámico para carro</strong>, un tratamiento cerámico o nano cerámico para proteger la pintura de tu auto o camioneta en Monterrey, este es el servicio, aplicado en tu domicilio.',
     esExtra: false,
     queEs: `
-      <p>Un recubrimiento que al curar forma una <strong>capa ultradura y transparente</strong> unida a la superficie. Trabajamos con cerámicos <strong>multisuperficie de Dimension Car Care</strong> de 1, 2, 5 o 7 años y con cerámicos específicos para <strong>rines, vidrios, piel y plásticos</strong>. Para un resultado perfecto, lo aplicamos después de un {{link:pulido|pulido}} y lo combinamos con {{link:ppf|PPF}} en las zonas de más riesgo.</p>`,
+      <p>Un recubrimiento que al curar forma una <strong>capa ultradura, transparente y de alta densidad</strong> que se une químicamente a la superficie y funciona como un escudo: <strong>reduce la fricción que genera microrrayones</strong>, repele agua, lodo y polvo, bloquea los rayos UV, resiste químicos, calor y contaminantes, evita la oxidación y deja un <strong>brillo espejo con profundidad de color</strong>. Trabajamos con cerámicos <strong>multisuperficie de Dimension Car Care</strong> de 1, 2, 5 o 7 años y con cerámicos específicos para <strong>rines</strong> (repelen el polvo de balatas y resisten altas temperaturas), <strong>vidrios</strong> (el agua de lluvia se va sola y mejora la visibilidad), <strong>piel</strong> (resiste manchas, derrames y desgaste) y <strong>plásticos</strong> (recuperan su color y no se decoloran con el sol). Para un resultado perfecto, lo aplicamos después de un {{link:pulido|pulido}} y lo combinamos con {{link:ppf|PPF}} en las zonas de más riesgo.</p>`,
     paraQuien: `
       <ul class="lista-check">
-        <li>Autos nuevos que quieres conservar como de agencia.</li>
-        <li>Autos recién pulidos que quieres proteger.</li>
-        <li>Quien quiere lavar menos y lucir más.</li>
+        <li>Autos nuevos que quieres conservar como de agencia, con su brillo y su valor de reventa.</li>
+        <li>Autos recién pulidos que quieres proteger contra microrrayones, sol y contaminantes.</li>
+        <li>Autos que pasan horas bajo el sol de Monterrey o a la intemperie.</li>
+        <li>Quien quiere lavar menos, más rápido y lucir siempre más.</li>
       </ul>`,
     incluye: [
       'Lavado y descontaminación profunda.',
       'Pulido de la pintura, según su estado.',
       'Preparación y desengrasado de la superficie.',
       'Aplicación del cerámico Dimension Car Care de 1, 2, 5 o 7 años.',
-      'Extras: cerámico para rines, vidrios, piel y plásticos.',
+      'Extras: cerámico para rines (contra polvo de balatas y calor), vidrios (repelencia a la lluvia), piel (contra manchas y desgaste) y plásticos (contra decoloración).',
     ],
     beneficios: [
-      'Efecto hidrofóbico extremo: el agua escurre y se lleva la suciedad.',
-      'Brillo espejo profundo y color más intenso.',
-      'Escudo contra rayos UV, químicos, excremento de ave, savia y lluvia ácida.',
-      'Menos marcas de agua y de lavado; tu auto se limpia en minutos.',
+      'Efecto hidrofóbico extremo y autolimpiante: el agua escurre y se lleva la suciedad.',
+      'Protección contra la fricción que genera microrrayones y marcas de lavado.',
+      'Dureza de hasta 9H: una capa protectora ultradura sobre tu pintura.',
+      'Brillo espejo profundo, color más intenso y acabado de agencia.',
+      'Escudo contra rayos UV, decoloración, oxidación y corrosión.',
+      'Resistencia a químicos, excremento de ave, savia, insectos, chapopote y lluvia ácida.',
+      'Resistencia a las altas temperaturas del sol de Monterrey.',
+      'Menos marcas de agua, manchas de cal, polvo y lodo adheridos.',
+      'Tu auto se limpia en minutos y se mantiene limpio por más tiempo.',
+      'Conserva mejor el valor de reventa de tu auto.',
       'Protección de 1 hasta 7 años.',
     ],
     proceso: [
