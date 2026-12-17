@@ -215,6 +215,7 @@ html.js .site-nav.open {
 }
 @media (min-width: 1180px) { .hero-content { margin-left: calc((100vw - var(--wrap)) / 2); } }
 .hero h1 { text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5); }
+.hero--inicio h1 { font-size: clamp(1.7rem, 5.2vw, 2.85rem); }
 .lead { font-size: clamp(1.08rem, 2.6vw, 1.3rem); color: #e9e7e3; max-width: 62ch; }
 .eyebrow { text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.8rem; font-weight: 700; color: var(--accent-text); margin-bottom: 0.8em; }
 .hero-chips { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }

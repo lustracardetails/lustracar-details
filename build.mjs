@@ -553,14 +553,14 @@ ${hero({
   imagen: 'hero-inicio.webp',
   alt: 'Pulido a máquina sobre la pintura negra de un carro',
   h1: 'Detallado y protección automotriz premium a domicilio en Monterrey',
-  lead: `${site.lema} Llegamos a <strong>toda</strong> el área metropolitana.`,
+  lead: 'Renovamos y protegemos tu vehículo. Llegamos a <strong>toda</strong> el área metropolitana.',
   ctas: `${waBtn('Cotizar y agendar vía WhatsApp', 'btn btn-wa')}<a class="btn btn-ghost" href="#servicios">Conocer nuestros servicios</a>`,
   lateral: `<div class="hero-carrusel">${carruselTrabajo()}</div>`,
   cls: 'hero--inicio',
 })}
 ${seccionResenas()}
 ${franjaMarcas()}
-<section class="section" id="servicios" aria-labelledby="t-servicios">
+<section class="section" id="servicios" aria-label="Servicios">
   <div class="wrap">
     <aside class="paquetes-cta" aria-label="Paquetes premium">
       <div class="paquetes-texto">
@@ -569,11 +569,8 @@ ${franjaMarcas()}
       </div>
       ${waBtn('Enviar mensaje', 'btn btn-wa')}
     </aside>
-    <p class="eyebrow">Servicios</p>
-    <h2 id="t-servicios">Paquetes de detallado de interior y exterior, pulido y protección</h2>
-    <p class="section-lead">Nuestros paquetes de servicio pueden incluir lo siguiente:</p>
     <div class="grid grid-3">${serviciosPrincipales.map((k) => tarjetaServicio(k)).join('')}</div>
-    <h3 class="subhead">Tratamientos adicionales</h3>
+    <h2 class="subhead">Tratamientos adicionales</h2>
     <p class="muted">Se contratan como complemento de un servicio de detallado.</p>
     <div class="grid grid-3">${serviciosAdicionales.map((k) => tarjetaServicio(k)).join('')}</div>
     <div class="proximamente">
