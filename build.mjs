@@ -11,6 +11,9 @@ import { resenas, urlGoogle } from './resenas.config.mjs';
 import { bitacora } from './bitacora.config.mjs';
 import { carrusel } from './carrusel.config.mjs';
 import { servicios, serviciosPrincipales, serviciosAdicionales } from './src/servicios.mjs';
+import { productos } from './src/productos.mjs';
+
+const URL_PRODUCTOS = '/productos-para-detallado-automotriz/';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(ROOT, 'dist');
@@ -148,8 +151,9 @@ const ICON = {
   pin: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
 };
 
-const waBtn = (texto = 'Cotizar por WhatsApp', cls = 'btn btn-primary') =>
-  `<a class="${cls}" href="${site.whatsapp}" ${ext}>${ICON.wa}<span>${texto}</span></a>`;
+// Todos los botones de WhatsApp son verdes (btn-wa), sin importar la clase que se pida.
+const waBtn = (texto = 'Cotizar por WhatsApp', cls = 'btn btn-wa') =>
+  `<a class="${cls.replace(/\bbtn-primary\b/, 'btn-wa')}" href="${site.whatsapp}" ${ext}>${ICON.wa}<span>${texto}</span></a>`;
 
 const telHref = () => 'tel:' + site.telefono.replace(/[^\d+]/g, '');
 
@@ -267,6 +271,7 @@ function header(actual) {
         <li><a href="/"${cur('/')}>Inicio</a></li>
         <li class="has-sub"><details><summary>Servicios</summary><ul class="sub">${subItems}</ul></details></li>
         <li><a href="/zonas-de-servicio/"${cur('/zonas-de-servicio/')}>Zonas</a></li>
+        <li><a href="${URL_PRODUCTOS}"${cur(URL_PRODUCTOS)}>Productos</a></li>
         ${HAY_GALERIA ? `<li><a href="/nuestros-trabajos/"${cur('/nuestros-trabajos/')}>Nuestros trabajos</a></li>` : ''}
         ${HAY_BITACORA ? `<li><a href="${URL_BITACORA}"${cur(URL_BITACORA)}>Trabajos</a></li>` : ''}
         <li><a href="/contacto/"${cur('/contacto/')}>Contacto</a></li>
@@ -299,6 +304,8 @@ function footer() {
     <div>
       <p class="footer-title">Tratamientos adicionales</p>
       <ul>${lista(serviciosAdicionales)}<li><span class="muted">Polarizado: próximamente</span></li></ul>
+      <p class="footer-title">Productos</p>
+      <ul><li><a href="${URL_PRODUCTOS}">Productos para detallado automotriz</a></li></ul>
     </div>
     <div>
       <p class="footer-title">Contacto</p>
@@ -411,7 +418,7 @@ function hero({ imagen, alt, eyebrow, h1, lead, titulo = '', ctas, extra = '', c
     ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}
     ${titulo
       ? `<p class="hero-titulo">${esc(titulo)}</p><h1 class="hero-sub">${esc(h1)}</h1>`
-      : `<h1>${esc(h1)}</h1>${lead ? `<p class="lead">${tpl(lead)}</p>` : ''}`}
+      : `<h1>${esc(h1)}</h1>${lead ? lead.split(/\n\s*\n/).map((t) => `<p class="lead">${tpl(t.trim())}</p>`).join('') : ''}`}
     <div class="cta-row">${ctas}</div>
     ${extra}
   </div>
@@ -554,7 +561,7 @@ ${hero({
   alt: 'Pulido a máquina sobre la pintura negra de un carro',
   h1: 'Detallado y protección automotriz premium a domicilio en Monterrey',
   lead: 'Renovamos y protegemos tu vehículo. Llegamos a <strong>toda</strong> el área metropolitana.',
-  ctas: `${waBtn('Cotizar y agendar vía WhatsApp', 'btn btn-wa')}<a class="btn btn-ghost" href="#servicios">Conocer nuestros servicios</a>`,
+  ctas: `${waBtn('Cotizar y agendar vía WhatsApp', 'btn btn-wa')}<a class="btn btn-primary" href="#servicios">Conocer nuestros servicios</a>${botonMercadoLibre()}`,
   lateral: `<div class="hero-carrusel">${carruselTrabajo()}</div>`,
   cls: 'hero--inicio',
 })}
@@ -976,6 +983,115 @@ ${breadcrumbNav(crumbs)}
   };
 }
 
+// ---------------------------------------------------------------- productos (Mercado Libre)
+function botonMercadoLibre() {
+  return `<a class="btn-ml" href="${URL_PRODUCTOS}">
+  <span class="btn-ml-logo" aria-hidden="true"><img src="/assets/marcas/mercado-libre-icono.webp" alt="" width="46" height="46"><img class="btn-ml-gorro" src="/assets/marcas/gorrito.webp" alt="" width="200" height="125"></span>
+  <span class="btn-ml-texto"><strong>Explorar y conseguir los productos que viste y muchos otros más.</strong><small>Consigue los mejores productos, accesorios y máquinas para <b>lavado</b> o <b>detailing</b>.</small></span>
+</a>`;
+}
+
+function paginaProductos() {
+  const url = URL_PRODUCTOS;
+  const crumbs = [
+    { name: 'Inicio', url: '/' },
+    { name: 'Productos para detallado automotriz', url },
+  ];
+  const faqs = [
+    {
+      q: '¿Qué productos necesito para lavar mi carro en casa?',
+      a: 'Lo básico es un shampoo o jabón para carro de pH neutro, dos cubetas, una manopla de microfibra y toallas de secado. Si quieres un acabado más profesional, suma un cañón de espuma, un limpiador de rines, un abrillantador de llantas y una cera o un sellador cerámico.',
+    },
+    {
+      q: '¿Dónde se compran estos productos?',
+      a: 'Cada categoría te lleva a una lista de productos en Mercado Libre, con envío a todo México. Son productos, accesorios y máquinas que usamos o recomendamos para lavado y detailing.',
+    },
+    {
+      q: '¿Qué diferencia hay entre una cera y un recubrimiento cerámico?',
+      a: 'La cera de carnauba da brillo y protección por poco tiempo. Un recubrimiento cerámico forma una capa mucho más dura y duradera que repele el agua y la suciedad. Si prefieres que lo apliquemos nosotros, conoce nuestro {{link:ceramico|recubrimiento cerámico a domicilio}}.',
+    },
+  ];
+  const tarjetas = productos
+    .map(
+      (p) => `<article class="producto-card">
+  <div class="producto-img"><img src="/assets/${p.imagen}" alt="${esc(p.titulo)} para detallado automotriz" loading="lazy" decoding="async"></div>
+  <div class="producto-copy">
+    <h2>${esc(p.titulo)}</h2>
+    <p>${esc(p.descripcion)}</p>
+    <p class="producto-seo">${esc(p.seo)}</p>
+    <a class="producto-link" href="${esc(p.enlace)}" target="_blank" rel="sponsored noopener" aria-label="Ver catálogo: ${esc(p.titulo)}">Ver catálogo <span aria-hidden="true">↗</span></a>
+  </div>
+</article>`
+    )
+    .join('\n');
+  const cuerpo = `
+${breadcrumbNav(crumbs)}
+<div class="catalogo">
+  <header class="catalogo-head wrap">
+    <a class="catalogo-volver" href="/">← Regresar a la página principal</a>
+    <div class="catalogo-titulo">
+      <img src="/assets/logo.png" alt="" width="50" height="50">
+      <h1>Los mejores productos para detallado automotriz en un solo lugar</h1>
+    </div>
+    <form class="catalogo-buscar" role="search">
+      <label for="catalogo-q">¿Qué productos buscas?</label>
+      <div class="catalogo-fila">
+        <input id="catalogo-q" type="search" name="categoria" placeholder="Escribe justo aquí…" enterkeyhint="search" autocomplete="off" aria-controls="catalogo-lista">
+        <button type="submit" aria-label="Buscar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+      </div>
+      <button type="reset" class="catalogo-limpiar" hidden>Ver todas las categorías</button>
+    </form>
+    <div class="catalogo-estado sr-only" role="status" aria-live="polite"></div>
+  </header>
+  <div class="wrap">
+    <p class="catalogo-vacio" hidden>No encontramos esa categoría. Prueba con otra palabra, como “llantas”, “jabones” o “cerámicos”.</p>
+    <section id="catalogo-lista" class="catalogo-grid" aria-label="Categorías de productos">
+${tarjetas}
+    </section>
+    <div class="catalogo-pie">
+      <a class="catalogo-volver" href="/">← Regresar a la página principal</a>
+      <a class="catalogo-arriba" href="#">Volver arriba ↑</a>
+    </div>
+    <div class="narrow">
+      <p class="texto-seo">Productos de detailing, productos para lavar carros y productos de detallado automotriz que usamos y recomendamos: shampoo y jabón para carro, ceras, selladores y recubrimientos cerámicos, pulimentos, microfibras, abrillantadores de llantas y plásticos, limpiadores de interiores, vidrios y piel, y máquinas como hidrolavadoras, pulidoras, aspiradoras y limpiadoras a vapor. Todo en Mercado Libre, con envío a todo México.</p>
+      ${faqBlock(faqs)}
+    </div>
+  </div>
+</div>
+<script src="/js/productos.js" defer></script>`;
+  const lista = {
+    '@type': 'CollectionPage',
+    '@id': `${BASE}${url}#catalogo`,
+    name: 'Productos para detallado automotriz y lavado de autos',
+    url: `${BASE}${url}`,
+    inLanguage: 'es-MX',
+    isPartOf: { '@id': `${BASE}/#sitio` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: productos.length,
+      itemListElement: productos.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: p.titulo,
+        description: `${p.descripcion} ${p.seo}`,
+        url: p.enlace,
+        image: `${BASE}/assets/${p.imagen}`,
+      })),
+    },
+  };
+  return {
+    url,
+    html: layout({
+      url,
+      titulo: 'Productos para detallado y lavado de autos | Lustracar',
+      descripcion:
+        'Productos de detailing que usamos: shampoo y jabón para carro, ceras, cerámicos, pulimentos, microfibras, pulidoras, hidrolavadoras y más en Mercado Libre.',
+      cuerpo,
+      graph: [lista, schemaBreadcrumb(crumbs), schemaFAQ(faqs)],
+    }),
+  };
+}
+
 // ---------------------------------------------------------------- 404
 function pagina404() {
   const cuerpo = `
@@ -1018,6 +1134,7 @@ function build() {
     paginaInicio(),
     ...servicios.map(paginaServicio),
     paginaZonas(),
+    paginaProductos(),
     ...(HAY_GALERIA ? [paginaGaleria()] : []),
     paginaBitacora(),
     paginaContacto(),

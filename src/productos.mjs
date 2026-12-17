@@ -1,0 +1,181 @@
+// Catálogo de productos de detallado (enlaces de afiliado de Mercado Libre).
+// Títulos, enlaces e imágenes: documento "Imágenes, títulos, descripciones y enlaces de botones".
+// Descripciones: las del catálogo original (lustracar-instagram/productos.html), completas,
+// más una frase con las búsquedas con las que la gente encuentra cada tipo de producto (SEO).
+
+export const productos = [
+  {
+    titulo: 'Abrillantadores de llantas',
+    descripcion: 'Abrillantadores, hidratadores y protectores de llantas, con opciones Vonixx.',
+    seo: 'Abrillantador de llantas, renovador y protector de neumáticos para dejarlas negras y brillantes.',
+    enlace: 'https://meli.la/1kdu7Wu',
+  },
+  {
+    titulo: 'Abrillantadores de plásticos exteriores',
+    descripcion: 'Abrillantadores, hidratadores y protectores de plásticos, con opciones Vonixx.',
+    seo: 'Renovador de plásticos exteriores, defensas, molduras y fascias opacas o deslavadas por el sol.',
+    enlace: 'https://meli.la/1aB4xap',
+  },
+  {
+    titulo: 'Aspiradoras, mangueras y boquillas',
+    descripcion: 'Aspiradoras y aditamientos para las mangueras de las aspiradoras.',
+    seo: 'Aspiradora para auto, aspiradora de sólidos y líquidos, mangueras y boquillas para aspirar el interior.',
+    enlace: 'https://mercadolibre.com/sec/2JP4FA8',
+  },
+  {
+    titulo: 'Hidrolavadoras',
+    descripcion: 'Máquinas hidrolavadoras de grado profesional, además de lanzas, pistolas, boquillas, acoples, adaptadores y conexiones para hidrolavadoras.',
+    seo: 'Hidrolavadora para lavar carros, lavadora de alta presión y accesorios para autolavado o car wash.',
+    enlace: 'https://mercadolibre.com/sec/1DtsSx3',
+  },
+  {
+    titulo: 'Recubrimientos y selladores cerámicos',
+    descripcion: 'Catálogo de recubrimientos y selladores cerámicos para instalaciones profesionales o casuales, que protegen de manera definitiva a los vehículos y facilitan su cuidado, con opciones Vonixx.',
+    seo: 'Cerámico para carro, nano cerámico, sellador de pintura y protección cerámica 9H para auto.',
+    enlace: 'https://meli.la/2dPNmAJ',
+  },
+  {
+    titulo: 'Hidratadores y protectores de plásticos del interior',
+    descripcion: 'Abrillantadores, hidratadores y protectores de plásticos, vinil y gomas del interior, con opciones Vonixx.',
+    seo: 'Abrillantador de tablero, protector UV de interiores y renovador de vinil y gomas para auto.',
+    enlace: 'https://mercadolibre.com/sec/21Ju1mE',
+  },
+  {
+    titulo: 'Jabones para exterior',
+    descripcion: 'Jabones de pH neutro o alcalino para TODO el exterior, con opciones Vonixx.',
+    seo: 'Shampoo para carro, jabón para lavar autos, champú automotriz y jabón espumoso para cañón de espuma.',
+    enlace: 'https://mercadolibre.com/sec/1cioiBj',
+  },
+  {
+    titulo: 'Cañones de espuma y pistolas de agua',
+    descripcion: 'Cañones de espuma para hidrolavadora, espumadores manuales y pistolas de agua a presión, además de lanzas, boquillas, acoples, adaptadores y conexiones.',
+    seo: 'Foam cannon, espumador para lavar carros, snow foam y pistola de agua para manguera.',
+    enlace: 'https://mercadolibre.com/sec/1TBP1kZ',
+  },
+  {
+    titulo: 'Jabones para todo tipo de interiores',
+    descripcion: 'Jabones sanitizantes, desengrasantes y limpiadores para interiores en tela, piel, vinil, gomas y plásticos, con opciones Vonixx.',
+    seo: 'Limpiador de interiores para auto, limpiador multiusos (APC), limpiador de vestiduras y tapicería.',
+    enlace: 'https://meli.la/1og3mXf',
+  },
+  {
+    titulo: 'Claybar/pads, descontaminantes férricos, ácidos automotrices y solventes',
+    descripcion: 'Descontaminadores de TODO tipo de contaminación para TODO el exterior, con opciones Vonixx.',
+    seo: 'Clay bar, barra de arcilla, descontaminante férrico, removedor de manchas de agua, chapopote y savia.',
+    enlace: 'https://meli.la/1xXK5FY',
+  },
+  {
+    titulo: 'Desengrasantes y limpiadores para rines, motor, plásticos, caucho, etc.',
+    descripcion: 'Desengrasantes de alto rendimiento para TODO el exterior, con opciones Vonixx.',
+    seo: 'Limpiador de rines, desengrasante de motor y limpiador de llantas y caucho para auto.',
+    enlace: 'https://mercadolibre.com/sec/293J8tb',
+  },
+  {
+    titulo: 'Brochas y cepillos para detallar',
+    descripcion: 'Brochas y cepillos para interior y exterior, incluyendo cepillos para rines.',
+    seo: 'Brochas de detailing, cepillo para rines, cepillo para llantas y cepillos para tapicería.',
+    enlace: 'https://mercadolibre.com/sec/2mhSwts',
+  },
+  {
+    titulo: 'Ceras - Wax',
+    descripcion: 'Ceras de carnauba para abrillantar y proteger la pintura de tu auto, con opciones Vonixx.',
+    seo: 'Cera para carro, cera de carnauba, cera líquida y cera en pasta para un brillo espejo.',
+    enlace: 'https://mercadolibre.com/sec/1qmkoj6',
+  },
+  {
+    titulo: 'Limpiadores y acondicionadores para piel interior',
+    descripcion: 'Acondicionadores y limpiadores para la piel de tu auto, con opciones Vonixx.',
+    seo: 'Limpiador de piel para asientos, acondicionador e hidratante de cuero para auto.',
+    enlace: 'https://mercadolibre.com/sec/1cYmowY',
+  },
+  {
+    titulo: 'Toallas, pads y manoplas de microfibra',
+    descripcion: 'Microfibras, toallas de secado, pads para aplicar y manoplas de microfibra.',
+    seo: 'Toalla de microfibra para auto, toalla de secado, guante o manopla de lavado y aplicadores.',
+    enlace: 'https://mercadolibre.com/sec/17ikeUg',
+  },
+  {
+    titulo: 'Limpiadoras a vapor',
+    descripcion: 'Máquinas que sacan agua a vapor para desinfectar y lavar partes extremadamente sucias.',
+    seo: 'Vaporizador para limpiar autos, limpiadora a vapor para vestiduras, tapicería e interiores.',
+    enlace: 'https://mercadolibre.com/sec/11W7rGg',
+  },
+  {
+    titulo: 'Kits completos de detallado y protección automotriz',
+    descripcion: 'Paquetes de productos para el cuidado perfecto de tu auto, con opciones Vonixx.',
+    seo: 'Kit de lavado de autos, kit de detailing y kit de limpieza para carro listos para usar.',
+    enlace: 'https://mercadolibre.com/sec/2cTZ7oP',
+  },
+  {
+    titulo: 'Limpiadores y descontaminadores de vidrios',
+    descripcion: 'Limpiadores, descontaminadores y repelentes de lluvia para los cristales de tu auto, con opciones Vonixx.',
+    seo: 'Limpiavidrios automotriz, repelente de lluvia para parabrisas y removedor de manchas en cristales.',
+    enlace: 'https://mercadolibre.com/sec/2GgfumK',
+  },
+  {
+    titulo: 'Cajas y bolsas organizadoras',
+    descripcion: 'Bolsas, cajas y maletines para organizar tu equipo de materiales y químicos, además de carritos con ruedas, taburetes mecánicos, asientos rodantes y organizadores de herramientas para guardar y transportar tus productos, accesorios y equipo de detailing.',
+    seo: 'Organizador de productos de lavado, caja de herramientas y carrito para detailing móvil.',
+    enlace: 'https://mercadolibre.com/sec/23mPz8E',
+  },
+  {
+    titulo: 'Pulimentos de TODO tipo',
+    descripcion: 'Pulimentos para pulir, corregir y abrillantar pintura u otras piezas, con opciones Vonixx.',
+    seo: 'Pulimento para carro, compuesto de corte, abrillantador de pintura y quitarrayones.',
+    enlace: 'https://mercadolibre.com/sec/1vokN4Q',
+  },
+  {
+    titulo: 'Iluminación y protección',
+    descripcion: 'Catálogo de reflectores y lámparas de inspección, asientos con ruedas, taburetes mecánicos y otros accesorios para detallado, guantes de nitrilo, tapetes de papel, cobertores de plástico para volante y más.',
+    seo: 'Lámpara de inspección para pulido, guantes de nitrilo y protectores desechables para el interior.',
+    enlace: 'https://mercadolibre.com/sec/2f2x6BC',
+  },
+  {
+    titulo: 'Máquinas pulidoras y pads para pulir',
+    descripcion: 'Catálogo de máquinas pulidoras orbitales (DA) y rotativas de grado profesional, pads de espuma y borlas de lana o microfibra para abrillantado, pulido y corte. Opciones de Vonixx, Batoca y más marcas.',
+    seo: 'Pulidora para carro, pulidora orbital, pulidora rotativa y pads o boinas para pulir.',
+    enlace: 'https://mercadolibre.com/sec/1bEKjCp',
+  },
+  {
+    titulo: 'Compresores de aire',
+    descripcion: 'Máquinas compresoras de aire para pistola tornador, pistola de gravedad, etc.',
+    seo: 'Compresor de aire para detailing, para secar el auto y soplar el interior.',
+    enlace: 'https://mercadolibre.com/sec/1X3hrWY',
+  },
+  {
+    titulo: 'Atomizadores',
+    descripcion: 'Sets de atomizadores para almacenar y usar tus químicos favoritos.',
+    seo: 'Atomizador resistente a químicos, botella con gatillo y aspersor para productos de limpieza.',
+    enlace: 'https://mercadolibre.com/sec/28eLYBH',
+  },
+  {
+    titulo: 'Taladros y cepillos giratorios',
+    descripcion: 'Taladros y cepillos giratorios para lavar asientos de tela y tapicerías.',
+    seo: 'Cepillo para taladro, cepillo giratorio para tapicería, alfombras y vestiduras.',
+    enlace: 'https://mercadolibre.com/sec/2k1Tqjp',
+  },
+  {
+    titulo: 'Cubetas',
+    descripcion: 'Cubetas de grado profesional para lavar tu auto.',
+    seo: 'Cubeta para lavar carro, método de dos cubetas y rejilla separadora de suciedad (grit guard).',
+    enlace: 'https://mercadolibre.com/sec/29EUzW7',
+  },
+  {
+    titulo: 'Pistolas de gravedad',
+    descripcion: 'Pistolas de gravedad para aplicar producto en plásticos, motor y llantas.',
+    seo: 'Pistola de gravedad para aplicar abrillantador de llantas, vestidor de plásticos y motor.',
+    enlace: 'https://mercadolibre.com/sec/2edGP2f',
+  },
+  {
+    titulo: 'Pistolas de aire “tornador”',
+    descripcion: 'Pistolas de aire a presión que van conectadas a un compresor de aire.',
+    seo: 'Pistola tornador para limpiar interiores, ductos, rejillas y asientos con aire a presión.',
+    enlace: 'https://mercadolibre.com/sec/2b7jKAr',
+  },
+  {
+    titulo: 'Cámaras que usamos para grabar contenido',
+    descripcion: 'Las cámaras con las que grabamos nuestros procesos de detallado y los resultados de cada servicio.',
+    seo: 'Cámara para grabar videos de detailing, lavado de autos y contenido para redes sociales.',
+    enlace: 'https://meli.la/2szHhF1',
+  },
+].map((p, i) => ({ ...p, imagen: `productos/categoria-${String(i + 1).padStart(2, '0')}.webp` }));
