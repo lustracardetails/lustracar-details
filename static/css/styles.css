@@ -647,3 +647,11 @@ body.visor-abierto .float-stack { display: none; }
 .hero--inicio .btn-ml:hover, .hero--inicio .btn-ml:focus-visible { background: rgba(255, 255, 255, 0.08); color: #fff; }
 .hero .btn-ml strong, .hero .btn-ml b { color: var(--text); }
 .hero--inicio .btn-ml { border-color: #fff; }
+/* Sin espacio vacío al final del hero en celular */
+@media (max-width: 1099px) {
+  .hero--inicio { padding-bottom: 8px; }
+  .hero--inicio .hero-lead-cta { margin-bottom: 0; }
+  .hero--inicio + .resenas { padding-top: 28px; }
+}
+/* Barra "Servicio a domicilio" más grande */
+.aviso-bar p { padding: 12px 16px; font-size: clamp(1.1rem, 4.4vw, 1.3rem); }
