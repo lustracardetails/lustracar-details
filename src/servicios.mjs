@@ -173,9 +173,9 @@ export const servicios = [
     titulo: 'Pulido de carro y corrección de pintura en Monterrey',
     descripcion:
       'Pulido de carro a domicilio en Monterrey: quitamos opacidad, hologramas y microrrayones de la pintura de tu vehículo. Incluye rines y negro piano.',
-    h1: 'Corrección, pulido y abrillantado de pintura en Monterrey',
+    h1: 'Corrección, pulido y abrillantado de pintura y negro piano en Monterrey',
     eyebrow: 'Pulido',
-    lead: "Trabajamos pintura opaca, hologramas y microrrayones con pulido a máquina para recuperar el brillo. En el paquete Élite buscamos corregir del 90 al 95% de los defectos corregibles, según el estado de la pintura.\n\nTambién pulimos rines y ofrecemos pulido de negro piano interior y exterior como extra. El pulido localizado de los Premium no equivale a una corrección completa de pintura.",
+    lead: "Trabajamos pintura opaca, hologramas y microrrayones con pulido a máquina para recuperar el brillo. En el paquete Élite buscamos corregir del 90 al 95% de los defectos corregibles, según el estado de la pintura.",
     resumen: 'Pulido a máquina contra pintura opaca, hologramas y microrrayones. La corrección completa busca eliminar del 90 al 95% de los defectos corregibles.',
     imagen: 'servicio-pulido.webp',
     imagenAlt: 'Pulidora trabajando sobre la pintura de un carro para quitar microrrayones',
