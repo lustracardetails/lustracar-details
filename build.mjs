@@ -672,7 +672,7 @@ ${ctaFinal()}`;
     url: '/',
     html: layout({
       url: '/',
-      titulo: 'Lavado y detallado de carros a domicilio en Monterrey',
+      titulo: 'Detallado y Protección Premium Automotriz a Domicilio en Monterrey',
       descripcion:
         'Estética y detallado automotriz a domicilio en Monterrey: lavado de carros, interiores, pulido, cerámico y PPF para tu vehículo. Cotiza por WhatsApp.',
       cuerpo,
