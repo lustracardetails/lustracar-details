@@ -485,11 +485,11 @@ ${hero({
 ${breadcrumbNav(crumbs)}
 <div class="wrap layout-servicio">
   <article class="prose">
-    <section><h2>Proceso paso a paso</h2><ol class="pasos">${s.proceso
-      .map((p) => `<li><strong>${esc(p.t)}.</strong> ${tpl(p.d)}</li>`)
-      .join('')}</ol></section>
     <details class="mas-info">
       <summary>Más información del servicio</summary>
+      <section><h2>Proceso paso a paso</h2><ol class="pasos">${s.proceso
+        .map((p) => `<li><strong>${esc(p.t)}.</strong> ${tpl(p.d)}</li>`)
+        .join('')}</ol></section>
       <section><h2>En qué consiste</h2>${tpl(s.queEs)}${s.seo ? `<p class="texto-seo">${tpl(s.seo)}</p>` : ''}</section>
       <section><h2>¿Para quién es?</h2>${tpl(s.paraQuien)}</section>
       <section id="incluye"><h2>¿Qué incluye?</h2><ul class="lista-check">${s.incluye.map((i) => `<li>${tpl(i)}</li>`).join('')}</ul></section>
@@ -578,7 +578,7 @@ ${franjaMarcas()}
         <p class="paquetes-titulo">Manejamos paquetes de servicio que incluyen lo siguiente:</p>
       </div>
     </aside>
-    <div class="grid grid-3">${serviciosPrincipales.map((k) => tarjetaServicio(k)).join('')}</div>
+    <div class="grid grid-3">${['ceramico', ...serviciosPrincipales.filter((k) => k !== 'ceramico')].map((k) => tarjetaServicio(k)).join('')}</div>
     <h2 class="subhead">Tratamientos adicionales</h2>
     <p class="muted">Se contratan como complemento de un servicio de detallado.</p>
     <div class="grid grid-3">${serviciosAdicionales.map((k) => tarjetaServicio(k)).join('')}</div>
