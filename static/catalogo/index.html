@@ -126,6 +126,7 @@ footer b{font:600 .74rem/1.4 var(--mont);letter-spacing:.12em;color:var(--redtxt
 main:focus{outline:none}
 .op b{display:block;font-size:clamp(1.25rem,5.6vw,1.5rem);line-height:1.1}.op em{font-style:normal;color:var(--muted);font-size:.8rem;font-weight:700}
 @media(max-width:420px){.lema{font-size:.6rem;letter-spacing:.03em}.nav button{padding:0 10px;font-size:.8rem}.top img{height:42px}}
+.vista:not(.v-inicio) h1{font-size:clamp(1.05rem,4.4vw,1.3rem);line-height:1.25;margin-bottom:8px}.vista:not(.v-inicio) .etq{font-size:.66rem;margin-bottom:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -229,7 +230,7 @@ function ir(id,{recordar=true,scroll=0}={}){
  if(recordar&&actual&&actual!==id)rastro.push({id:actual,scroll:scrollY});
  if(v.tipo==='indiceExtras')ultimoIndiceExtras=id;
  actual=id;
- main.innerHTML=`<div class="vista">${R[v.tipo](v)}</div>`;
+ main.innerHTML=`<div class="vista v-${v.tipo}">${R[v.tipo](v)}</div>`;
  const t=plano(v.titulo);document.title=(id==='inicio'?'Catálogo de servicios':t)+' | Lustracar Details';
  ruta.textContent=id==='inicio'?'Catálogo de servicios':t;document.getElementById('anuncio').textContent=t;
  volver.disabled=!rastro.length;inicio.disabled=id==='inicio';
