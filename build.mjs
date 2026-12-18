@@ -478,21 +478,24 @@ ${hero({
   eyebrow: s.eyebrow,
   h1: s.h1,
   lead: s.lead,
-  ctas: `${waBtn()}<a class="btn btn-ghost" href="#incluye">Qué incluye</a>`,
+  ctas: `${waBtn()}`,
   extra: extraChip,
   cls: 'hero--servicio',
 })}
 ${breadcrumbNav(crumbs)}
 <div class="wrap layout-servicio">
   <article class="prose">
-    <section><h2>En qué consiste</h2>${tpl(s.queEs)}${s.seo ? `<p class="texto-seo">${tpl(s.seo)}</p>` : ''}</section>
-    <section><h2>¿Para quién es?</h2>${tpl(s.paraQuien)}</section>
-    <section id="incluye"><h2>¿Qué incluye?</h2><ul class="lista-check">${s.incluye.map((i) => `<li>${tpl(i)}</li>`).join('')}</ul></section>
-    <section><h2>Beneficios</h2><ul class="lista-check">${s.beneficios.map((i) => `<li>${tpl(i)}</li>`).join('')}</ul></section>
     <section><h2>Proceso paso a paso</h2><ol class="pasos">${s.proceso
       .map((p) => `<li><strong>${esc(p.t)}.</strong> ${tpl(p.d)}</li>`)
       .join('')}</ol></section>
-    ${s.nota ? `<aside class="nota">${tpl(s.nota)}</aside>` : ''}
+    <details class="mas-info">
+      <summary>Más información del servicio</summary>
+      <section><h2>En qué consiste</h2>${tpl(s.queEs)}${s.seo ? `<p class="texto-seo">${tpl(s.seo)}</p>` : ''}</section>
+      <section><h2>¿Para quién es?</h2>${tpl(s.paraQuien)}</section>
+      <section id="incluye"><h2>¿Qué incluye?</h2><ul class="lista-check">${s.incluye.map((i) => `<li>${tpl(i)}</li>`).join('')}</ul></section>
+      <section><h2>Beneficios</h2><ul class="lista-check">${s.beneficios.map((i) => `<li>${tpl(i)}</li>`).join('')}</ul></section>
+      ${s.nota ? `<aside class="nota">${tpl(s.nota)}</aside>` : ''}
+    </details>
     ${faqBlock(s.faqs)}
   </article>
   <aside class="sidebar" aria-label="Cotización">
@@ -572,10 +575,8 @@ ${franjaMarcas()}
   <div class="wrap">
     <aside class="paquetes-cta" aria-label="Paquetes premium">
       <div class="paquetes-texto">
-        <p class="paquetes-titulo">Paquetes de servicio premium</p>
-        <p class="paquetes-lead">Escríbenos para cotizar y elegir el tuyo.</p>
+        <p class="paquetes-titulo">Manejamos paquetes de servicio que incluyen lo siguiente:</p>
       </div>
-      ${waBtn('Enviar mensaje', 'btn btn-wa')}
     </aside>
     <div class="grid grid-3">${serviciosPrincipales.map((k) => tarjetaServicio(k)).join('')}</div>
     <h2 class="subhead">Tratamientos adicionales</h2>

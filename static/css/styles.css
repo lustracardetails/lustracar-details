@@ -669,3 +669,8 @@ body.visor-abierto .float-stack { display: none; }
 .resenas-grid .resena blockquote p { display: block; -webkit-line-clamp: unset; overflow: visible; }
 .resenas:has(+ .lema-inicio) { padding-bottom: 12px; }
 .catalogo-buscar { margin-top: 14px; }
+/* Información adicional del servicio, plegada */
+.mas-info { margin: 8px 0 32px; border: 1px solid var(--line); border-radius: 12px; padding: 0 18px; }
+.mas-info > summary { cursor: pointer; padding: 14px 0; font-weight: 700; color: #cfcdc9; list-style-position: inside; }
+.mas-info[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.mas-info section:last-of-type { margin-bottom: 12px; }
