@@ -12,6 +12,9 @@ import { bitacora } from './bitacora.config.mjs';
 import { carrusel } from './carrusel.config.mjs';
 import { servicios, serviciosPrincipales, serviciosAdicionales } from './src/servicios.mjs';
 import { productos } from './src/productos.mjs';
+import crypto from 'node:crypto';
+// Versión por contenido: obliga al navegador a descargar CSS/JS nuevos tras cada cambio.
+const ver = (f) => crypto.createHash('md5').update(fs.readFileSync(new URL('./static/' + f, import.meta.url))).digest('hex').slice(0, 8);
 
 const URL_PRODUCTOS = '/productos-para-detallado-automotriz/';
 
@@ -82,11 +85,6 @@ function cintaServicios() {
     'Corrección, pulido y abrillantado de pintura',
     'Detallado de interiores y exteriores',
     'Lavado de motor',
-    'Instalación de PPF',
-    'Pulido de negro piano',
-    'Restauración de faros',
-    'Lavado de vestiduras',
-    'Descontaminación de pintura',
   ];
   const fila = (oculta) => `<ul class="cinta-fila"${oculta ? ' aria-hidden="true"' : ''}>${textos.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
   return `<div class="cinta" role="region" aria-label="Nuestros servicios"><div class="cinta-pista">${fila(false)}${fila(true)}</div></div>`;
@@ -391,7 +389,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : `<link rel="canon
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${preloadTags(preloadImg)}
-<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/styles.css?v=${ver('css/styles.css')}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="${esc(site.nombre)}">
@@ -404,7 +402,7 @@ ${og ? `<meta property="og:image" content="${og}">` : ''}
 <meta name="twitter:description" content="${esc(descripcion)}">
 ${og ? `<meta name="twitter:image" content="${og}">` : ''}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<script src="/js/main.js" defer></script>
+<script src="/js/main.js?v=${ver('js/main.js')}" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -1114,7 +1112,7 @@ ${tarjetas}
     </div>
   </div>
 </div>
-<script src="/js/productos.js" defer></script>`;
+<script src="/js/productos.js?v=${ver('js/productos.js')}" defer></script>`;
   const lista = {
     '@type': 'CollectionPage',
     '@id': `${BASE}${url}#catalogo`,

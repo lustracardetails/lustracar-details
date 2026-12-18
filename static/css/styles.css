@@ -702,3 +702,21 @@ body.visor-abierto .float-stack { display: none; }
 @keyframes cinta-derecha { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) { .cinta-pista { animation: none; } }
 .card--ceramico .card-body p { -webkit-line-clamp: unset; display: block; overflow: visible; }
+/* ---------- Tarjetas de servicio aún más compactas ---------- */
+.grid-3 { gap: 10px; }
+.card { border-radius: 10px; }
+.card-body { padding: 8px 12px 10px; }
+.card-title { font-size: .92rem; line-height: 1.25; margin-bottom: .2em; }
+.card-body p { font-size: .78rem; line-height: 1.4; margin: 0 0 4px; -webkit-line-clamp: 2; }
+.card-more { font-size: .76rem; }
+.card-more svg { width: 13px; height: 13px; }
+.card--ceramico .card-body p { font-size: .76rem; }
+@media (max-width: 639px) {
+  .card-media { width: 76px; flex: 0 0 76px; min-height: 76px; }
+}
+@media (min-width: 640px) {
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .card-media { aspect-ratio: 2 / 1; }
+}
+@media (min-width: 1000px) { .grid-3 { grid-template-columns: repeat(4, 1fr); } }
+.cinta-pista { animation-duration: 22s; }
