@@ -560,8 +560,8 @@ function paginaInicio() {
 ${hero({
   imagen: 'hero-inicio.webp',
   alt: 'Pulido a máquina sobre la pintura negra de un carro',
-  h1: 'Detallado y Protección Automotriz Premium en Monterrey',
-  ctas: `${waBtn('Cotizar y agendar vía WhatsApp', 'btn btn-wa')}${botonMercadoLibre()}<a class="btn btn-primary btn-servicios" href="#servicios"><img src="/assets/logo.png" alt="" width="28" height="28" class="btn-logo">Conocer nuestros servicios</a>`,
+  h1: 'Detallado y Protección Automotriz Premium a Domicilio en MTY',
+  ctas: `${botonMercadoLibre()}${waBtn('Cotizar y agendar vía WhatsApp', 'btn btn-wa')}<a class="btn btn-primary btn-servicios" href="#servicios"><img src="/assets/logo.png" alt="" width="28" height="28" class="btn-logo">Conocer nuestros servicios</a>`,
   lateral: `<div class="hero-carrusel">${carruselTrabajo()}</div>`,
   cls: 'hero--inicio',
 })}
@@ -1070,10 +1070,7 @@ ${breadcrumbNav(crumbs)}
 <div class="catalogo">
   <header class="catalogo-head wrap">
     <a class="catalogo-volver" href="/">← Regresar a la página principal</a>
-    <div class="catalogo-titulo">
-      <img src="/assets/logo.png" alt="" width="50" height="50">
-      <h1>Los mejores productos para detallado automotriz en un solo lugar</h1>
-    </div>
+    <h1 class="sr-only">Los mejores productos para detallado automotriz en un solo lugar</h1>
     <form class="catalogo-buscar" role="search">
       <label for="catalogo-q">¿Qué productos buscas?</label>
       <div class="catalogo-fila">

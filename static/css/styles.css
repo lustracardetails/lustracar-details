@@ -668,3 +668,4 @@ body.visor-abierto .float-stack { display: none; }
 .resenas-grid .resena { width: auto; }
 .resenas-grid .resena blockquote p { display: block; -webkit-line-clamp: unset; overflow: visible; }
 .resenas:has(+ .lema-inicio) { padding-bottom: 12px; }
+.catalogo-buscar { margin-top: 14px; }
