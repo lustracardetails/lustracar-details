@@ -167,7 +167,7 @@ const ICON = {
 };
 
 // Todos los botones de WhatsApp son verdes (btn-wa), sin importar la clase que se pida.
-const waBtn = (texto = 'Cotizar por WhatsApp', cls = 'btn btn-wa') =>
+const waBtn = (texto = 'Cotizar a domicilio vía WhatsApp', cls = 'btn btn-wa') =>
   `<a class="${cls.replace(/\bbtn-primary\b/, 'btn-wa')}" href="${site.whatsapp}" ${ext}>${ICON.wa}<span>${texto}</span></a>`;
 
 const telHref = () => 'tel:' + site.telefono.replace(/[^\d+]/g, '');
@@ -472,7 +472,7 @@ function ctaFinal(titulo = '¿Listo para que tu auto se vea como debe?', texto =
   <div class="wrap">
     <h2>${titulo}</h2>
     <p>${texto}</p>
-    <div class="cta-row cta-row--center">${waBtn('Escribir por WhatsApp')}</div>
+    <div class="cta-row cta-row--center">${waBtn('Cotizar a domicilio vía WhatsApp')}</div>
   </div>
 </section>`;
 }
@@ -494,7 +494,7 @@ ${hero({
   eyebrow: s.eyebrow,
   h1: s.h1,
   lead: s.lead,
-  ctas: `${waBtn()}`,
+  ctas: `${waBtn('Cotizar a domicilio vía WhatsApp')}`,
   extra: extraChip,
   cls: 'hero--servicio',
 })}
@@ -518,7 +518,7 @@ ${breadcrumbNav(crumbs)}
     <div class="side-card">
       <p class="side-title">Cotiza tu ${esc(s.nombre.toLowerCase())}</p>
       <p>Envíanos el modelo de tu auto, unas fotos y tu zona. Vamos a tu domicilio en Monterrey y su área metropolitana.</p>
-      ${waBtn('Cotizar por WhatsApp', 'btn btn-primary btn-block')}
+      ${waBtn('Cotizar a domicilio vía WhatsApp', 'btn btn-primary btn-block')}
       <p class="side-small"><a href="/zonas-de-servicio/">Ver zonas de servicio</a></p>
     </div>
     <div class="side-card side-redes">

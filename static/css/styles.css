@@ -738,3 +738,7 @@ body.visor-abierto .float-stack { display: none; }
   .header-inner { min-height: 84px; }
 }
 @media (max-width: 959px) { .header-lema, .header-lema span { letter-spacing: .03em; } .header-lema { font-size: clamp(.66rem, 3.4vw, .98rem); } }
+/* Botones con texto largo: que bajen de renglón en vez de ensanchar la página */
+.layout-servicio { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 960px) { .layout-servicio { grid-template-columns: minmax(0, 1fr) 320px; } }
+.btn { white-space: normal; text-align: center; line-height: 1.25; padding-top: 8px; padding-bottom: 8px; }
