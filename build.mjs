@@ -792,7 +792,7 @@ function seccionResenas() {
   <div class="wrap">
     <div class="resenas-head">
       <div>
-        <h2 id="t-resenas">Lo que dicen nuestros clientes</h2>
+        <h2 id="t-resenas">Lo que dicen algunos de nuestros clientes</h2>
       </div>
       <div class="resenas-acciones">${flechas}${boton}</div>
     </div>
