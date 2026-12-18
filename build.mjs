@@ -75,6 +75,23 @@ function webpSize(file) {
 }
 
 /** Carrusel de fotos reales con visor a pantalla completa. */
+/** Cinta de texto que avanza sin parar hacia la derecha con los servicios. */
+function cintaServicios() {
+  const textos = [
+    'Instalación de recubrimientos cerámicos',
+    'Corrección, pulido y abrillantado de pintura',
+    'Detallado de interiores y exteriores',
+    'Lavado de motor',
+    'Instalación de PPF',
+    'Pulido de negro piano',
+    'Restauración de faros',
+    'Lavado de vestiduras',
+    'Descontaminación de pintura',
+  ];
+  const fila = (oculta) => `<ul class="cinta-fila"${oculta ? ' aria-hidden="true"' : ''}>${textos.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
+  return `<div class="cinta" role="region" aria-label="Nuestros servicios"><div class="cinta-pista">${fila(false)}${fila(true)}</div></div>`;
+}
+
 function carruselTrabajo() {
   const items = carrusel.filter((c) => exists(`carrusel/${c.archivo}.webp`));
   carrusel.filter((c) => !exists(`carrusel/${c.archivo}.webp`)).forEach((c) => missingImages.add(`assets/carrusel/${c.archivo}.webp`));
@@ -565,7 +582,7 @@ ${hero({
   alt: 'Pulido a máquina sobre la pintura negra de un carro',
   h1: 'Detallado y Protección Automotriz Premium a Domicilio en MTY',
   ctas: `${botonMercadoLibre()}${waBtn('Cotizar y agendar vía WhatsApp', 'btn btn-wa')}<a class="btn btn-primary btn-servicios" href="#servicios"><img src="/assets/logo.png" alt="" width="28" height="28" class="btn-logo">Conocer nuestros servicios</a>`,
-  lateral: `<div class="hero-carrusel">${carruselTrabajo()}</div>`,
+  lateral: `<div class="hero-carrusel">${carruselTrabajo()}${cintaServicios()}</div>`,
   cls: 'hero--inicio',
 })}
 ${seccionResenas()}

@@ -674,3 +674,30 @@ body.visor-abierto .float-stack { display: none; }
 .mas-info > summary { cursor: pointer; padding: 14px 0; font-weight: 700; color: #cfcdc9; list-style-position: inside; }
 .mas-info[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
 .mas-info section:last-of-type { margin-bottom: 12px; }
+/* ---------- Tarjetas de servicio compactas ---------- */
+.card-body { padding: 12px 14px 14px; }
+.card-title { font-size: 1.02rem; margin-bottom: .25em; }
+.card-body p { font-size: .86rem; line-height: 1.45; margin: 0 0 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card-more { font-size: .85rem; }
+.card-more svg { width: 15px; height: 15px; }
+@media (max-width: 639px) {
+  .card-link { flex-direction: row; }
+  .card-media { aspect-ratio: auto; width: 112px; flex: 0 0 112px; min-height: 112px; }
+  .grid-3 { gap: 12px; }
+}
+@media (min-width: 640px) { .card-media { aspect-ratio: 16 / 9; } }
+
+/* ---------- Carrusel principal un poco más pequeño ---------- */
+.hero-carrusel .carrusel { --slide: 30vw; }
+@media (min-width: 720px) { .hero-carrusel .carrusel { --slide: 160px; } }
+@media (min-width: 1100px) { .hero-carrusel .carrusel { --slide: 180px; } }
+
+/* ---------- Cinta de texto de servicios ---------- */
+.cinta { overflow: hidden; margin-top: 12px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.14); border-bottom: 1px solid rgba(255,255,255,.14); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.cinta-pista { display: flex; width: max-content; animation: cinta-derecha 38s linear infinite; }
+.cinta:hover .cinta-pista { animation-play-state: paused; }
+.cinta-fila { display: flex; list-style: none; margin: 0; padding: 0; }
+.cinta-fila li { white-space: nowrap; font-family: 'Montserrat', var(--font); font-weight: 600; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: #e9e7e3; padding: 0 14px; display: flex; align-items: center; gap: 14px; }
+.cinta-fila li::after { content: "•"; color: var(--accent-text); }
+@keyframes cinta-derecha { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .cinta-pista { animation: none; } }
