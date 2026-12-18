@@ -749,3 +749,4 @@ body.visor-abierto .float-stack { display: none; }
 .hero-carrusel .carrusel { --slide: 25vw; }
 @media (min-width: 720px) { .hero-carrusel .carrusel { --slide: 140px; } }
 @media (min-width: 1100px) { .hero-carrusel .carrusel { --slide: 160px; } }
+.cinta--header .cinta-pista { animation-duration: 24.3s; } /* misma velocidad en px/s que la cinta de abajo (2957px vs 1459px en 12s) */
