@@ -459,7 +459,7 @@ function tarjetaServicio(k, nivel = 'h3') {
   <a class="card-link" href="${urlServicio(k)}">
     <div class="card-media">${img(s.imagen, s.imagenAlt, { w: 800, h: 600, sizes: '(min-width: 900px) 33vw, 100vw' })}</div>
     <div class="card-body">
-      <${nivel} class="card-title">${esc(s.nombre)}</${nivel}>
+      <${nivel} class="card-title">${esc(s.tituloTarjeta || s.nombre)}</${nivel}>
       <p>${tpl(s.resumen)}</p>
       <span class="card-more">Ver servicio ${ICON.arrow}</span>
     </div>
