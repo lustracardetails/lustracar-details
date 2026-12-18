@@ -752,3 +752,7 @@ body.visor-abierto .float-stack { display: none; }
 .cinta--header .cinta-pista { animation-duration: 24.3s; } /* misma velocidad en px/s que la cinta de abajo (2957px vs 1459px en 12s) */
 .btn-wa svg { width: 28px; height: 28px; } .btn-wa.btn-sm svg { width: 24px; height: 24px; }
 .btn-logo { height: 40px; width: auto; aspect-ratio: 194 / 160; border-radius: 0; object-fit: contain; }
+/* Inicio: logo de Lustracar y logo de WhatsApp alineados (mismo centro a la izquierda) */
+.btn-logo { height: 32px; }
+.hero--inicio .cta-row .btn-wa, .hero--inicio .btn-servicios { position: relative; padding-left: 62px; padding-right: 62px; }
+.hero--inicio .cta-row .btn-wa svg, .hero--inicio .btn-servicios .btn-logo { position: absolute; top: 50%; left: 34px; transform: translate(-50%, -50%); }
