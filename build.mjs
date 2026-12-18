@@ -1002,8 +1002,7 @@ ${breadcrumbNav(crumbs)}
 <section class="section section--top">
   <div class="wrap">
     <p class="eyebrow">Opiniones en Google</p>
-    <h1>Reseñas de nuestros clientes de detallado automotriz en Monterrey</h1>
-    <p class="lead">Lo que opinan en Google quienes ya probaron nuestro servicio de detallado y protección a domicilio.</p>
+    <h1>Reseñas de algunos de nuestros clientes</h1>
     <div class="cta-row">
       <a class="btn btn-ghost" href="${urlGoogle}" ${ext}>${G_LOGO}Ver todas las reseñas en Google</a>
       ${waBtn('Cotizar y agendar vía WhatsApp', 'btn btn-wa')}
