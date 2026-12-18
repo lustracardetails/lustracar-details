@@ -254,7 +254,7 @@ export const servicios = [
     h1: 'Recubrimiento cerámico para autos en Monterrey',
     eyebrow: 'Cerámicos',
     lead: "Opciones de recubrimientos cerámicos multisuperficies de 1, 2, 5 o 7 años de protección para TODAS las piezas del exterior e interior. Usamos la marca “Dimension Car Care”.\n\nAporta repelencia intensa al agua, ayuda a reducir la adherencia de suciedad y diversos tipos de contaminación, ofrece protección frente a rayos UV y ayuda a reducir la fricción durante el mantenimiento. En superficies brillantes, realza el acabado espejo.",
-    resumen: 'Protección Dimension Car Care de 1, 2, 5 o 7 años: repelencia al agua, protección UV y realce del acabado espejo.',
+    resumen: 'Aporta repelencia intensa al agua, ayuda a reducir la adherencia de suciedad y diversos tipos de contaminación, ofrece protección frente a rayos UV y ayuda a reducir la fricción durante el mantenimiento. En superficies brillantes, realza el acabado espejo.',
     imagen: 'servicio-ceramico.webp',
     imagenAlt: 'Aplicación de recubrimiento cerámico sobre la pintura roja de un carro',
     // Sinónimos y frases de búsqueda (SEO): van al schema y a un párrafo discreto al final de "En qué consiste".

@@ -701,3 +701,4 @@ body.visor-abierto .float-stack { display: none; }
 .cinta-fila li::after { content: "•"; color: var(--accent-text); }
 @keyframes cinta-derecha { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) { .cinta-pista { animation: none; } }
+.card--ceramico .card-body p { -webkit-line-clamp: unset; display: block; overflow: visible; }

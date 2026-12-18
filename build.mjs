@@ -456,7 +456,7 @@ function faqBlock(faqs, titulo = 'Preguntas frecuentes') {
 
 function tarjetaServicio(k, nivel = 'h3') {
   const s = S[k];
-  return `<article class="card">
+  return `<article class="card card--${k}">
   <a class="card-link" href="${urlServicio(k)}">
     <div class="card-media">${img(s.imagen, s.imagenAlt, { w: 800, h: 600, sizes: '(min-width: 900px) 33vw, 100vw' })}</div>
     <div class="card-body">
