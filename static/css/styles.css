@@ -720,3 +720,21 @@ body.visor-abierto .float-stack { display: none; }
 }
 @media (min-width: 1000px) { .grid-3 { grid-template-columns: repeat(4, 1fr); } }
 .cinta-pista { animation-duration: 22s; }
+/* ---------- Encabezado más grande + cinta de especialidades ---------- */
+@media (max-width: 959px) {
+  .header-inner { min-height: 80px; }
+  .brand-logo { height: 60px; }
+  .nav-toggle { width: 56px; height: 56px; }
+  .header-lema { font-size: clamp(.7rem, 3.5vw, 1rem); letter-spacing: .06em; line-height: 1.4; margin: 0 6px; }
+  .header-lema span { letter-spacing: .06em; margin-right: 0; }
+}
+.cinta--header { margin: 0; padding: 7px 0; border-top: 1px solid var(--line); border-bottom: 0; background: rgba(0,0,0,.25); }
+.cinta--header .cinta-fila li { font-size: .78rem; }
+.cinta--header .cinta-pista { animation-duration: 30s; }
+/* Título principal de la página de inicio: se conserva en el código (SEO) pero no se muestra. */
+.hero--inicio h1 { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 959px) {
+  .header-lema { font-size: clamp(.68rem, 3.6vw, .98rem); line-height: 1.3; }
+  .header-inner { min-height: 84px; }
+}
+@media (max-width: 959px) { .header-lema, .header-lema span { letter-spacing: .03em; } .header-lema { font-size: clamp(.66rem, 3.4vw, .98rem); } }

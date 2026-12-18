@@ -79,15 +79,15 @@ function webpSize(file) {
 
 /** Carrusel de fotos reales con visor a pantalla completa. */
 /** Cinta de texto que avanza sin parar hacia la derecha con los servicios. */
-function cintaServicios() {
-  const textos = [
-    'Instalación de recubrimientos cerámicos',
-    'Corrección, pulido y abrillantado de pintura',
-    'Detallado de interiores y exteriores',
-    'Lavado de motor',
-  ];
-  const fila = (oculta) => `<ul class="cinta-fila"${oculta ? ' aria-hidden="true"' : ''}>${textos.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
-  return `<div class="cinta" role="region" aria-label="Nuestros servicios"><div class="cinta-pista">${fila(false)}${fila(true)}</div></div>`;
+function cintaServicios(textos = [
+  'Instalación de recubrimientos cerámicos',
+  'Corrección, pulido y abrillantado de pintura',
+  'Detallado de interiores y exteriores',
+  'Lavado de motor',
+], { etiqueta = 'Nuestros servicios', repetir = 1, cls = '' } = {}) {
+  const lista = Array.from({ length: repetir }, () => textos).flat();
+  const fila = (oculta) => `<ul class="cinta-fila"${oculta ? ' aria-hidden="true"' : ''}>${lista.map((t, n) => `<li${n >= textos.length ? ' aria-hidden="true"' : ''}>${esc(t)}</li>`).join('')}</ul>`;
+  return `<div class="cinta${cls ? ' ' + cls : ''}" role="region" aria-label="${esc(etiqueta)}"><div class="cinta-pista">${fila(false)}${fila(true)}</div></div>`;
 }
 
 function carruselTrabajo() {
@@ -277,7 +277,7 @@ function header(actual) {
   return `<header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="${esc(site.nombre)}, ir al inicio">${logo}</a>
-    <p class="header-lema">Detallado &amp; Protección<br><span>Premium</span></p>
+    <p class="header-lema">Detallado y Protección<br><span>Premium a Domicilio</span><br><span>en MTY</span></p>
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu">
       <span class="sr-only">Abrir menú</span><span class="bars" aria-hidden="true"></span>
     </button>
@@ -296,6 +296,7 @@ function header(actual) {
       ${waBtn('Cotizar', 'btn btn-primary btn-sm nav-cta')}
     </nav>
   </div>
+  ${cintaServicios(['PPF en zonas específicas', 'Instalación de recubrimientos cerámicos', 'Cerámicos', 'Ceramic Coatings'], { etiqueta: 'Especialidades', repetir: 3, cls: 'cinta--header' })}
 </header>`;
 }
 
