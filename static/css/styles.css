@@ -756,3 +756,4 @@ body.visor-abierto .float-stack { display: none; }
 .btn-logo { height: 32px; }
 .hero--inicio .cta-row .btn-wa, .hero--inicio .btn-servicios { position: relative; padding-left: 62px; padding-right: 62px; }
 .hero--inicio .cta-row .btn-wa svg, .hero--inicio .btn-servicios .btn-logo { position: absolute; top: 50%; left: 34px; transform: translate(-50%, -50%); }
+@media (max-width: 370px) { .header-lema { font-size: .62rem; } }

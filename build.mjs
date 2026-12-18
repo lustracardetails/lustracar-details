@@ -277,7 +277,7 @@ function header(actual) {
   return `<header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="${esc(site.nombre)}, ir al inicio">${logo}</a>
-    <p class="header-lema">Detallado y Protección<br><span>Premium a Domicilio</span><br><span>en MTY</span></p>
+    <p class="header-lema">Detallado &amp; Protección<br><span>Automotriz Premium</span></p>
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu">
       <span class="sr-only">Abrir menú</span><span class="bars" aria-hidden="true"></span>
     </button>
@@ -580,7 +580,7 @@ ${hero({
   imagen: 'hero-inicio.webp',
   alt: 'Pulido a máquina sobre la pintura negra de un carro',
   h1: 'Detallado y Protección Automotriz Premium a Domicilio en MTY',
-  ctas: `${botonMercadoLibre()}${waBtn('Cotizar y agendar servicio a domicilio', 'btn btn-wa')}<a class="btn btn-primary btn-servicios" href="#servicios"><img src="/assets/logo.png" alt="" width="194" height="160" class="btn-logo">Conocer nuestros servicios</a>`,
+  ctas: `${botonMercadoLibre()}${waBtn('Cotizar y agendar servicio a domicilio en MTY', 'btn btn-wa')}<a class="btn btn-primary btn-servicios" href="#servicios"><img src="/assets/logo.png" alt="" width="194" height="160" class="btn-logo">Conocer nuestros servicios a domicilio en MTY</a>`,
   lateral: `<div class="hero-carrusel">${carruselTrabajo()}${cintaServicios()}</div>`,
   cls: 'hero--inicio',
 })}
