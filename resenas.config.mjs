@@ -10,6 +10,7 @@ export const urlGoogle = 'https://share.google/L8u3GQxNrf8oU6Lx2';
 
 // Copiadas tal cual de Google (sin fecha, porque "hace X meses" se vuelve incorrecto con el tiempo).
 export const resenas = [
+  { nombre: 'Anapaud Guajardo', estrellas: 5, texto: 'Excelente Servicio y súper atención\nTodo muy Profesional\nMi esposo Feliz, con el resultado en su carro' },
   { nombre: 'Antonio Trevino', estrellas: 5, texto: 'Excelente servicio, muy profesionales y traen todo lo necesario en herramientas y productos, muy recomendado si quieres darle a tu carro a detalle por dentro y por fuera!' },
   { nombre: 'Humberto Anaya', estrellas: 5, texto: 'El mejor servicio de estética automotriz, me quedo con ellos para mis otros autos, chavos trabajadores que aún estudian universidad y también en su tiempo disponible trabajan haciendo su trabajo I M P E C A B L E' },
   { nombre: 'Marcelo', estrellas: 5, texto: 'Muy buen trabajo, dejaron todo impecable no se tardaron mucho y la atención muy buena' },

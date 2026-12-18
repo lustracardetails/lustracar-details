@@ -792,7 +792,6 @@ function seccionResenas() {
   <div class="wrap">
     <div class="resenas-head">
       <div>
-        <p class="eyebrow">Opiniones en Google</p>
         <h2 id="t-resenas">Lo que dicen nuestros clientes</h2>
       </div>
       <div class="resenas-acciones">${flechas}${boton}</div>

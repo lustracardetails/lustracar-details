@@ -744,3 +744,8 @@ body.visor-abierto .float-stack { display: none; }
 .btn { white-space: normal; text-align: center; line-height: 1.25; padding-top: 8px; padding-bottom: 8px; }
 .aviso-bar p { padding: 6px 16px; font-size: clamp(.82rem, 3.3vw, 1rem); }
 .hero-carrusel .cinta-pista { animation-duration: 12s; }
+.resena blockquote p, .resenas blockquote p { white-space: pre-line; }
+/* Carrusel principal un poco más pequeño (otra vez) */
+.hero-carrusel .carrusel { --slide: 25vw; }
+@media (min-width: 720px) { .hero-carrusel .carrusel { --slide: 140px; } }
+@media (min-width: 1100px) { .hero-carrusel .carrusel { --slide: 160px; } }
