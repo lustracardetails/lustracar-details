@@ -1028,7 +1028,7 @@ ${ctaFinal()}`;
 function botonMercadoLibre() {
   return `<a class="btn-ml" href="${URL_PRODUCTOS}">
   <span class="btn-ml-logo" aria-hidden="true"><img src="/assets/marcas/mercado-libre-icono.webp" alt="" width="46" height="46"><img class="btn-ml-gorro" src="/assets/marcas/gorrito.webp" alt="" width="200" height="125"></span>
-  <span class="btn-ml-texto"><strong>Conseguir los productos para lavado y detallado que viste y miles de otros más.</strong></span>
+  <span class="btn-ml-texto"><strong>Conseguir los productos, accesorios y máquinas que usamos y miles de opciones más.</strong></span>
 </a>`;
 }
 
