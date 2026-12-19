@@ -103,6 +103,7 @@ details.proc .cuerpo{padding:0 16px 16px 58px;color:var(--muted)}
 
 .precio{background:linear-gradient(135deg,#2a1416,var(--bg2) 70%);border:1px solid rgba(226,105,110,.45);border-radius:14px;padding:16px;margin:18px 0 14px}
 .precio .etq{margin-bottom:10px}
+.promo{margin-top:14px;border:1px dashed rgba(226,105,110,.7);border-radius:12px;padding:12px 14px;background:rgba(165,43,49,.18)}.promo p{margin:0;font-size:.86rem;line-height:1.45;color:var(--ink)}.promo .promo-t{font-weight:800;font-size:1rem;color:#fff;margin-bottom:4px;display:flex;align-items:center;gap:8px}.promo .promo-t span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red,#a52b31);font-size:.85rem;flex:none}
 .precio .uno{font-size:clamp(2rem,9vw,2.6rem);font-weight:800;line-height:1}
 .precio .uno span,.precio .op span{font-size:.5em;color:var(--muted);font-weight:700;margin-left:6px}
 .ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -152,6 +153,7 @@ main:focus{outline:none}
 <div class="sr" aria-live="polite" id="anuncio"></div>
 <script src="data.js"></script>
 <script>
+const PROMO=`<div class="promo"><p class="promo-t"><span aria-hidden="true">%</span>Promoción: del 5% al 40% de descuento</p><p>El descuento depende del modelo y año de tu vehículo, el material de los asientos, cuántos paquetes agendes y la zona del servicio a domicilio.</p></div>`;
 {
 const I={
  car:'<path d="M4 21v-6l4-7h16l4 7v6zM4 15h24M9 8l2-4M17 7l2-4M25 7l2-4"/><circle cx="9" cy="22" r="3"/><circle cx="23" cy="22" r="3"/>',
@@ -210,7 +212,7 @@ const R={
   ${v.procedimientos.map((p,i)=>`<details class="tarj proc"><summary>${ico(p.icon)}<div class="tit"><h2><span class="n">${String(i+1).padStart(2,'0')} /</span> ${p.title}</h2><span class="ver"><span class="ver-a">Ver más información</span><span class="ver-c">Ocultar información</span>${ico('down','mas')}</span></div></summary><div class="cuerpo"><p>${p.body}</p></div></details>`).join('')}
   ${v.verCeramicos?`<div class="lista">${boton(v.verCeramicos.texto,v.verCeramicos.a,{icon:'bottle'})}</div>`:''}
   ${beneficios(v.beneficiosTitulo,v.beneficios,v.nota)}
-  <section class="precio"><p class="etq">${v.precioTitulo}</p>${precio}</section>
+  <section class="precio"><p class="etq">${v.precioTitulo}</p>${precio}${PROMO}</section>
   <div class="lista">${boton('Agregar un extra opcional al paquete',v.extras,{cls:'roja'})}${boton('Ver TODOS los productos que usamos para realizar este servicio','productos',{icon:'bottle'})}${regresar()}</div>`},
  ppf(v){return `${cab(v)}${carrusel(v.fotos,'PPF')}${v.tarjetas.map(t=>`<section class="tarj"><div class="cab">${ico('film')}<div><h2>${t.titulo}</h2>${t.parrafos.map(p=>`<p>${p}</p>`).join('')}</div></div></section>`).join('')}
   <section class="tarj"><h2>${v.zonasTitulo}</h2><ul class="zonas">${v.zonas.map(z=>`<li>${ico('pin')}<span>${z}</span></li>`).join('')}</ul></section>
