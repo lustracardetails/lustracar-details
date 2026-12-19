@@ -103,7 +103,11 @@ details.proc .cuerpo{padding:0 16px 16px 58px;color:var(--muted)}
 
 .precio{background:linear-gradient(135deg,#2a1416,var(--bg2) 70%);border:1px solid rgba(226,105,110,.45);border-radius:14px;padding:16px;margin:18px 0 14px}
 .precio .etq{margin-bottom:10px}
-.promo{margin-top:14px;border:1px dashed rgba(226,105,110,.7);border-radius:12px;padding:12px 14px;background:rgba(165,43,49,.18)}.promo p{margin:0;font-size:.86rem;line-height:1.45;color:var(--ink)}.promo .promo-t{font-weight:800;font-size:1rem;color:#fff;margin-bottom:4px;display:flex;align-items:center;gap:8px}.promo .promo-t span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red,#a52b31);font-size:.85rem;flex:none}
+.promo{margin-top:14px;border:2px solid #f2c14e;border-radius:12px;padding:14px;background:linear-gradient(135deg,#a52b31,#6e1c20)}.promo p{margin:0;font-size:.88rem;line-height:1.45;color:#fff}.promo .promo-t{font-weight:800;font-size:1.08rem;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.precio:focus{outline:none}
+.pct{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f2c14e;color:#1a1b1d;font-weight:900;font-size:.95rem;flex:none}
+.sin-desc{display:inline-block;margin:0 0 12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg3);color:var(--ink);font-size:.8rem;font-weight:700}
+.desc{display:flex;align-items:center;gap:12px;margin:14px 0;padding:12px 14px;border-radius:12px;border:2px solid #f2c14e;background:linear-gradient(135deg,#a52b31,#6e1c20);color:#fff;text-decoration:none;font-size:.95rem;line-height:1.35}.desc b{color:#ffd76a;font-size:1.02rem}.desc small{display:block;margin-top:3px;font-size:.8rem;color:#f3e6e6}a.desc small{text-decoration:underline}
 .precio .uno{font-size:clamp(2rem,9vw,2.6rem);font-weight:800;line-height:1}
 .precio .uno span,.precio .op span{font-size:.5em;color:var(--muted);font-weight:700;margin-left:6px}
 .ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -153,7 +157,8 @@ main:focus{outline:none}
 <div class="sr" aria-live="polite" id="anuncio"></div>
 <script src="data.js"></script>
 <script>
-const PROMO=`<div class="promo"><p class="promo-t"><span aria-hidden="true">%</span>Promoción: del 5% al 40% de descuento</p><p>El descuento depende del modelo y año de tu vehículo, el material de los asientos, cuántos paquetes agendes y la zona del servicio a domicilio.</p></div>`;
+const PROMO=`<div class="promo"><p class="promo-t"><span class="pct" aria-hidden="true">%</span>Promoción: del 5% al 40% de descuento</p><p>El descuento depende del modelo y año de tu vehículo, el material de los asientos, cuántos paquetes agendes y la zona del servicio a domicilio.</p></div>`;
+const DESC=(a)=>`<a class="desc" href="#precio" data-ir-precio><span class="pct" aria-hidden="true">%</span><span><b>¡Descuento disponible!</b> Del 5% al 40% de descuento${a?' en todos los paquetes':''}.<small>${a?'Los precios que verás en cada paquete son sin descuento.':'Ver precios y promoción'}</small></span></a>`;
 {
 const I={
  car:'<path d="M4 21v-6l4-7h16l4 7v6zM4 15h24M9 8l2-4M17 7l2-4M25 7l2-4"/><circle cx="9" cy="22" r="3"/><circle cx="23" cy="22" r="3"/>',
@@ -194,6 +199,7 @@ const regresar=()=>boton('Regresar a página principal','inicio',{cls:'sec'});
 
 const R={
  inicio(v){return `<h1 class="sr-only">${v.titulo}</h1>
+  ${DESC(1).replace('<a class="desc" href="#precio" data-ir-precio>','<div class="desc">').replace('</a>','</div>')}
   <p class="pista">Pulsa cada botón para ver el contenido y precio de cada paquete.</p>
   <div class="lista">
    ${boton('Detallado y Protección Élite:<br>Solo Exterior<br>(Recubrimiento Cerámico de 1, 2, 5 o 7 años de protección)','elite-solo-exterior',{icon:'shield',cls:'paq',small:'Servicio hecho en 8 a 9 horas'})}
@@ -207,12 +213,12 @@ const R={
    ${boton('Ver TODOS los productos que usamos para realizar los servicios','productos',{cls:'sec'})}
   </div>`},
  paquete(v){const precio=v.precios.length===1?`<p class="uno">${v.precios[0][1]}<span>MXN</span></p>`:`<div class="ops">${v.precios.map(([d,p])=>`<div class="op"><small>${d}</small><b>${p}</b><em>MXN</em></div>`).join('')}</div>`;
-  return `${cab(v)}<p class="dur">${ico('clock')}${v.duracion}</p>${carrusel(v.fotos,plano(v.titulo))}
+  return `${cab(v)}<p class="dur">${ico('clock')}${v.duracion}</p>${carrusel(v.fotos,plano(v.titulo))}${DESC(0)}
   <div class="abrir"><p class="aviso-abrir">${ico('down')}Pulsa cada sección para ver toda su información.</p><button type="button" data-todo>Abrir todo</button></div>
   ${v.procedimientos.map((p,i)=>`<details class="tarj proc"><summary>${ico(p.icon)}<div class="tit"><h2><span class="n">${String(i+1).padStart(2,'0')} /</span> ${p.title}</h2><span class="ver"><span class="ver-a">Ver más información</span><span class="ver-c">Ocultar información</span>${ico('down','mas')}</span></div></summary><div class="cuerpo"><p>${p.body}</p></div></details>`).join('')}
   ${v.verCeramicos?`<div class="lista">${boton(v.verCeramicos.texto,v.verCeramicos.a,{icon:'bottle'})}</div>`:''}
   ${beneficios(v.beneficiosTitulo,v.beneficios,v.nota)}
-  <section class="precio"><p class="etq">${v.precioTitulo}</p>${precio}${PROMO}</section>
+  <section class="precio" id="precio"><p class="etq">${v.precioTitulo}</p><p class="sin-desc">Precios sin descuento</p>${precio}${PROMO}</section>
   <div class="lista">${boton('Agregar un extra opcional al paquete',v.extras,{cls:'roja'})}${boton('Ver TODOS los productos que usamos para realizar este servicio','productos',{icon:'bottle'})}${regresar()}</div>`},
  ppf(v){return `${cab(v)}${carrusel(v.fotos,'PPF')}${v.tarjetas.map(t=>`<section class="tarj"><div class="cab">${ico('film')}<div><h2>${t.titulo}</h2>${t.parrafos.map(p=>`<p>${p}</p>`).join('')}</div></div></section>`).join('')}
   <section class="tarj"><h2>${v.zonasTitulo}</h2><ul class="zonas">${v.zonas.map(z=>`<li>${ico('pin')}<span>${z}</span></li>`).join('')}</ul></section>
@@ -248,7 +254,7 @@ function ir(id,{recordar=true,scroll=0}={}){
 }
 main.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(b){ir(b.dataset.a);return}
- const t=e.target.closest('[data-todo]');if(t){const ds=[...main.querySelectorAll('details.proc')];const abrir=ds.some(d=>!d.open);ds.forEach(d=>d.open=abrir);t.textContent=abrir?'Cerrar todo':'Abrir todo'}
+ const ip=e.target.closest('[data-ir-precio]');if(ip){e.preventDefault();const x=document.getElementById('precio');if(x){x.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});x.setAttribute('tabindex','-1');x.focus({preventScroll:true})}return} const t=e.target.closest('[data-todo]');if(t){const ds=[...main.querySelectorAll('details.proc')];const abrir=ds.some(d=>!d.open);ds.forEach(d=>d.open=abrir);t.textContent=abrir?'Cerrar todo':'Abrir todo'}
 });
 volver.onclick=()=>{const p=rastro.pop();if(p)ir(p.id,{recordar:false,scroll:p.scroll})};
 inicio.onclick=()=>{rastro.length=0;ir('inicio',{recordar:false})};
