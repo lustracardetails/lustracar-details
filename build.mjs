@@ -590,6 +590,7 @@ ${hero({
   cls: 'hero--inicio',
 })}
 ${seccionResenas()}
+${ANTES_DESPUES.length ? `<div class="antes-despues-cta"><div class="wrap"><a class="btn btn-antes-despues" href="${URL_ANTES_DESPUES}"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 5v22" stroke="currentColor" stroke-width="2.2"/><path d="M2 9a4 4 0 0 1 4-4h10v22H6a4 4 0 0 1-4-4z" fill="currentColor" opacity=".35"/><circle cx="16" cy="16" r="5" fill="#a52b31" stroke="#fff" stroke-width="2"/></svg>Ver fotos de Antes y Después</a></div></div>` : ''}
 <section class="lema-inicio"><div class="wrap"><p class="lead">Renovamos y protegemos tu vehículo. Llegamos a <strong>toda</strong> el área metropolitana.</p></div></section>
 ${franjaMarcas()}
 <section class="section" id="servicios" aria-label="Servicios">

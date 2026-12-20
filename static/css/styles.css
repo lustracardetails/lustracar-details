@@ -796,3 +796,8 @@ body.visor-abierto .float-stack { display: none; }
   .js .ba-tabs { gap: 5px; flex-wrap: nowrap; }
   .ba-tab { min-width: 0; flex: 1 1 0; max-width: 46px; height: 42px; padding: 0; font-size: 1rem; }
 }
+.btn-antes-despues { background: #fff; color: #121314; border: 1px solid #fff; gap: 10px; }
+.btn-antes-despues:hover, .btn-antes-despues:focus-visible { background: #f1e3e4; color: #121314; transform: translateY(-1px); }
+.antes-despues-cta { padding: 4px 0 28px; }
+.antes-despues-cta .wrap { display: flex; justify-content: center; }
+.antes-despues-cta .btn-antes-despues { width: 100%; max-width: 460px; min-height: 56px; font-size: 1.05rem; }
