@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#121314">
+<meta name="robots" content="noindex">
+<title>Abre nuestra página en tu navegador | Lustracar Details</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/montserrat-latin-600-normal.woff2') format('woff2')}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:#121314;color:#f6f5f3;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.5;display:flex;flex-direction:column}
+.aviso{background:#a52b31;text-align:center;font:600 .8rem/1 'Montserrat',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:8px 12px}
+main{flex:1;width:100%;max-width:460px;margin:0 auto;padding:28px 20px 40px;text-align:center}
+.logo{width:96px;height:auto;margin:0 auto 14px;display:block}
+.marca{font:600 .78rem/1.4 'Montserrat',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b8b5b0;margin:0 0 22px}
+h1{font-size:clamp(1.45rem,6.4vw,1.8rem);line-height:1.2;margin:0 0 10px}
+.sub{color:#b8b5b0;margin:0 0 24px;font-size:1rem}
+.caja{background:#1a1b1d;border:1px solid rgba(246,245,243,.16);border-radius:16px;padding:16px}
+.url{display:block;width:100%;background:#121314;border:2px solid #e2696e;border-radius:12px;color:#fff;font:700 1.15rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;padding:14px 10px;margin:0 0 12px;-webkit-user-select:all;user-select:all}
+.copiar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:12px;background:#a52b31;color:#fff;font:700 1.08rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.copiar:active{transform:translateY(1px)}
+.copiar.ok{background:#15803d}
+.copiar svg{width:22px;height:22px;flex:none}
+.estado:empty{display:none}
+.estado{margin:10px 0 0;font-size:.92rem;color:#b8b5b0}
+.pasos{list-style:none;padding:0;margin:26px 0 0;text-align:left;display:grid;gap:10px}
+.pasos li{display:flex;gap:14px;align-items:flex-start;background:#1a1b1d;border:1px solid rgba(246,245,243,.12);border-radius:14px;padding:14px}
+.n{flex:none;width:32px;height:32px;border-radius:50%;background:#a52b31;color:#fff;display:grid;place-items:center;font-weight:800}
+.pasos b{display:block;font-size:1.02rem}
+.pasos span{color:#b8b5b0;font-size:.92rem}
+.nota{margin:22px 0 0;font-size:.85rem;color:#b8b5b0}
+:focus-visible{outline:2px solid #e2696e;outline-offset:3px}
+</style>
+</head>
+<body>
+<p class="aviso">Servicio a domicilio</p>
+<main>
+  <img class="logo" src="/assets/logo.png" alt="Lustracar Details" width="194" height="160">
+  <p class="marca">Detallado &amp; Protección<br>Automotriz Premium</p>
+  <h1>Abre nuestra página en tu navegador</h1>
+  <p class="sub">TikTok no deja navegar dentro de las páginas. Copia el enlace y ábrelo en tu navegador para ver todo sin bloqueos.</p>
+
+  <div class="caja">
+    <output class="url" id="url" aria-label="Enlace de nuestra página">lustracardetailsmty.com</output>
+    <button class="copiar" id="copiar" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+      <span id="copiar-t">Copiar enlace</span>
+    </button>
+    <p class="estado" id="estado" role="status" aria-live="polite"></p>
+  </div>
+
+  <ol class="pasos">
+    <li><span class="n" aria-hidden="true">1</span><div><b>Copia el enlace</b><span>Toca el botón rojo "Copiar enlace".</span></div></li>
+    <li><span class="n" aria-hidden="true">2</span><div><b>Abre tu navegador</b><span>Chrome, Safari o el que más uses.</span></div></li>
+    <li><span class="n" aria-hidden="true">3</span><div><b>Pega el enlace y entra</b><span>Pégalo en la barra de arriba y listo.</span></div></li>
+  </ol>
+
+  <p class="nota">Ahí encuentras nuestros servicios a domicilio en Monterrey, los productos que usamos y nuestro WhatsApp.</p>
+</main>
+<script>
+(() => {
+  const URL_TXT = 'https://lustracardetailsmty.com';
+  const btn = document.getElementById('copiar'), t = document.getElementById('copiar-t'), st = document.getElementById('estado'), out = document.getElementById('url');
+  const listo = () => { btn.classList.add('ok'); t.textContent = '¡Enlace copiado!'; st.textContent = 'Ahora ábrelo en tu navegador y pégalo en la barra de arriba.'; };
+  const seleccionar = () => { const r = document.createRange(); r.selectNodeContents(out); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  const respaldo = () => {
+    const ta = document.createElement('textarea'); ta.value = URL_TXT; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); return ok;
+  };
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(URL_TXT); listo(); return; } catch (e) {}
+    if (respaldo()) { listo(); return; }
+    seleccionar(); st.textContent = 'Mantén presionado el enlace de arriba y elige "Copiar".';
+  });
+})();
+</script>
+</body>
+</html>
