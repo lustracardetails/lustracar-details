@@ -10,6 +10,8 @@
 export const carrusel = [
   { archivo: '01-equipo-camioneta', titulo: 'Nuestro equipo', servicio: null,
     alt: 'Integrante de Lustracar Details acomodando el equipo de detallado en la caja de la camioneta' },
+  { archivo: '55-equipo-caja-pickup', titulo: 'Nuestro equipo', servicio: null,
+    alt: 'Caja de la camioneta de Lustracar Details cargada con hidrolavadora, aspiradora, pulidora, brochas y productos de detallado' },
   { archivo: '02-pulido-cajuela', titulo: 'Pulido de pintura', servicio: 'pulido',
     alt: 'Integrante de Lustracar Details puliendo a máquina la cajuela de un BMW negro' },
   { archivo: '03-inyeccion-succion', titulo: 'Interiores con inyección-succión', servicio: 'interiores',
