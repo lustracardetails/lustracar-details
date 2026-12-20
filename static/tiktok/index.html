@@ -27,6 +27,8 @@ h1{font-size:clamp(1.45rem,6.4vw,1.8rem);line-height:1.2;margin:0 0 10px}
 .copiar svg{width:22px;height:22px;flex:none}
 .estado:empty{display:none}
 .estado{margin:10px 0 0;font-size:.92rem;color:#b8b5b0}
+.video{margin:26px 0 0}.video figcaption{font-weight:700;font-size:1.02rem;margin:0 0 10px}.video video{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;border-radius:18px;background:#121314}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .pasos{list-style:none;padding:0;margin:26px 0 0;text-align:left;display:grid;gap:10px}
 .pasos li{display:flex;gap:14px;align-items:flex-start;background:#1a1b1d;border:1px solid rgba(246,245,243,.12);border-radius:14px;padding:14px}
 .n{flex:none;width:32px;height:32px;border-radius:50%;background:#a52b31;color:#fff;display:grid;place-items:center;font-weight:800}
@@ -53,11 +55,11 @@ h1{font-size:clamp(1.45rem,6.4vw,1.8rem);line-height:1.2;margin:0 0 10px}
     <p class="estado" id="estado" role="status" aria-live="polite"></p>
   </div>
 
-  <ol class="pasos">
-    <li><span class="n" aria-hidden="true">1</span><div><b>Copia el enlace</b><span>Toca el botón rojo "Copiar enlace".</span></div></li>
-    <li><span class="n" aria-hidden="true">2</span><div><b>Abre tu navegador</b><span>Chrome, Safari o el que más uses.</span></div></li>
-    <li><span class="n" aria-hidden="true">3</span><div><b>Pega el enlace y entra</b><span>Pégalo en la barra de arriba y listo.</span></div></li>
-  </ol>
+  <figure class="video">
+    <figcaption>Mira cómo hacerlo:</figcaption>
+    <video src="tutorial-tiktok.mp4" poster="poster.jpg" width="540" height="960" autoplay muted loop playsinline preload="auto" aria-describedby="pasos-txt"></video>
+    <p class="sr-only" id="pasos-txt">Video: 1. Toca "Copiar enlace". 2. Abre tu navegador, por ejemplo Chrome o Safari. 3. Pega el enlace en la barra de arriba y entra.</p>
+  </figure>
 
   <p class="nota">Ahí encuentras nuestros servicios a domicilio en Monterrey, los productos que usamos y nuestro WhatsApp.</p>
 </main>
