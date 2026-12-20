@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site } from './site.config.mjs';
 import { galeria } from './galeria.config.mjs';
+import { antesDespues } from './antes-despues.config.mjs';
 import { resenas, urlGoogle } from './resenas.config.mjs';
 import { bitacora } from './bitacora.config.mjs';
 import { carrusel } from './carrusel.config.mjs';
@@ -138,6 +139,8 @@ const URL_BITACORA = '/trabajos-realizados/';
 // "Nuestros trabajos" solo se publica cuando hay al menos una foto subida.
 const GALERIA = galeria.filter((g) => exists(g.foto));
 const HAY_GALERIA = GALERIA.length > 0;
+const ANTES_DESPUES = antesDespues.filter((p) => exists(`antes-despues/${p.id}-antes.webp`) && exists(`antes-despues/${p.id}-despues.webp`));
+const URL_ANTES_DESPUES = '/antes-y-despues/';
 const fechaLarga = (f) => {
   const [y, m, d] = String(f).split('-').map(Number);
   if (!y || !m || !d) return esc(f);
@@ -288,6 +291,7 @@ function header(actual) {
         <li><a href="/zonas-de-servicio/"${cur('/zonas-de-servicio/')}>Zonas</a></li>
         <li><a href="${URL_PRODUCTOS}"${cur(URL_PRODUCTOS)}>Productos</a></li>
         <li><a href="/resenas/"${cur('/resenas/')}>Reseñas</a></li>
+        ${ANTES_DESPUES.length ? `<li><a href="${URL_ANTES_DESPUES}"${cur(URL_ANTES_DESPUES)}>Fotos de Antes y Después</a></li>` : ''}
         ${HAY_GALERIA ? `<li><a href="/nuestros-trabajos/"${cur('/nuestros-trabajos/')}>Nuestros trabajos</a></li>` : ''}
         ${HAY_BITACORA ? `<li><a href="${URL_BITACORA}"${cur(URL_BITACORA)}>Trabajos</a></li>` : ''}
         <li><a href="/contacto/"${cur('/contacto/')}>Contacto</a></li>
@@ -333,6 +337,7 @@ function footer() {
         <li><a href="${site.tiktok}" ${ext}>${ICON.tt}<span>TikTok</span></a></li>
         <li><a href="/zonas-de-servicio/">${ICON.pin}<span>Monterrey y área metropolitana</span></a></li>
         ${HAY_BITACORA ? `<li><a href="${URL_BITACORA}">${ICON.arrow}<span>Trabajos realizados</span></a></li>` : ''}
+        ${ANTES_DESPUES.length ? `<li><a href="${URL_ANTES_DESPUES}">${ICON.arrow}<span>Fotos de Antes y Después</span></a></li>` : ''}
       </ul>
     </div>
   </div>
@@ -944,6 +949,59 @@ ${ctaFinal('¿Quieres este resultado en tu auto?')}`;
   };
 }
 
+// ---------------------------------------------------------------- antes y después
+function comparador(p, i) {
+  const s = p.servicio && S[p.servicio];
+  const src = (lado) => `/assets/antes-despues/${p.id}-${lado}`;
+  const foto = (lado, cls) =>
+    `<img src="${src(lado)}.webp" srcset="${src(lado)}-600.webp 600w, ${src(lado)}.webp 900w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 92vw" alt="${esc(`${lado === 'antes' ? 'Antes' : 'Después'}: ${p.alt}`)}" width="900" height="1200" ${i < 2 ? '' : 'loading="lazy" '}decoding="async" class="${cls}" draggable="false">`;
+  return `<figure class="ba${i === 0 ? ' activo' : ''}" id="comparacion-${i + 1}">
+  <div class="ba-cmp" style="--pos:50%">
+    ${foto('antes', 'ba-img')}
+    ${foto('despues', 'ba-img ba-despues')}
+    <span class="ba-tag ba-tag--antes" aria-hidden="true">Antes</span>
+    <span class="ba-tag ba-tag--despues" aria-hidden="true">Después</span>
+    <span class="ba-linea" aria-hidden="true"><span class="ba-boton"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+    <input class="ba-rango" type="range" min="0" max="100" value="50" aria-label="${esc(`Comparar antes y después: ${p.titulo}`)}" aria-valuetext="50% después">
+  </div>
+  <figcaption><strong>${esc(p.titulo)}</strong>${s ? ` <a href="${urlServicio(p.servicio)}">${esc(s.nombre)}</a>` : ''}</figcaption>
+</figure>`;
+}
+
+function paginaAntesDespues() {
+  const url = URL_ANTES_DESPUES;
+  const crumbs = [
+    { name: 'Inicio', url: '/' },
+    { name: 'Fotos de Antes y Después', url },
+  ];
+  const cuerpo = `
+${breadcrumbNav(crumbs)}
+<section class="section section--top">
+  <div class="wrap">
+    <p class="eyebrow">Resultados reales</p>
+    <h1>Fotos de Antes y Después</h1>
+    <p class="section-lead">Mueve la línea del centro hacia la izquierda o hacia la derecha para comparar cómo estaba cada parte del auto antes y cómo quedó después de nuestro detallado a domicilio en Monterrey. Más trabajos en <a href="${site.instagram}" ${ext}>Instagram</a> y <a href="${site.tiktok}" ${ext}>TikTok</a>.</p>
+    <div class="ba-visor">
+      <div class="ba-tabs" role="group" aria-label="Elige qué antes y después ver">${ANTES_DESPUES.map((p, i) => `<button type="button" class="ba-tab" data-ba="${i}" aria-pressed="${i === 0}" aria-controls="comparacion-${i + 1}"><span class="sr-only">Ver comparación </span>${i + 1}<span class="sr-only">: ${esc(p.titulo)}</span></button>`).join('')}</div>
+      <div class="ba-grid">${ANTES_DESPUES.map(comparador).join('')}</div>
+      <p class="ba-ayuda">Arrastra la línea para comparar</p>
+    </div>
+  </div>
+</section>
+${ctaFinal('¿Quieres este resultado en tu auto?')}`;
+  return {
+    url,
+    html: layout({
+      url,
+      titulo: 'Fotos de Antes y Después | Detallado automotriz en Monterrey',
+      descripcion:
+        'Compara el antes y el después de autos que hemos detallado a domicilio en Monterrey: exteriores, interiores de piel, rines, motores y pulido de pintura.',
+      cuerpo,
+      graph: [schemaBreadcrumb(crumbs)],
+    }),
+  };
+}
+
 // ---------------------------------------------------------------- contacto
 function paginaContacto() {
   const url = '/contacto/';
@@ -1192,6 +1250,7 @@ function build() {
     paginaResenas(),
     ...(HAY_GALERIA ? [paginaGaleria()] : []),
     paginaBitacora(),
+    ...(ANTES_DESPUES.length ? [paginaAntesDespues()] : []),
     paginaContacto(),
     pagina404(),
   ];
