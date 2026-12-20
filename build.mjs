@@ -984,6 +984,7 @@ ${breadcrumbNav(crumbs)}
   <div class="wrap">
     <p class="eyebrow">Resultados reales</p>
     <h1>Fotos de Antes y Después</h1>
+    <p class="ba-instrucciones">Desliza la línea para ver el antes y el después. Toca los números para cambiar de foto.</p>
     <p class="sr-only">Mueve la línea del centro hacia la izquierda o hacia la derecha para comparar cómo estaba cada parte del auto antes y cómo quedó después de nuestro detallado a domicilio en Monterrey. Más trabajos en <a href="${site.instagram}" ${ext}>Instagram</a> y <a href="${site.tiktok}" ${ext}>TikTok</a>.</p>
     <div class="ba-visor">
       <div class="ba-tabs" role="group" aria-label="Elige qué antes y después ver">${ANTES_DESPUES.map((p, i) => `<button type="button" class="ba-tab" data-ba="${i}" aria-pressed="${i === 0}" aria-controls="comparacion-${i + 1}"><span class="sr-only">Ver comparación </span>${i + 1}<span class="sr-only">: ${esc(p.titulo)}</span></button>`).join('')}</div>

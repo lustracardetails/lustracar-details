@@ -823,3 +823,4 @@ body.visor-abierto .float-stack { display: none; }
 @keyframes adLinea { 0%, 100% { left: 72%; } 50% { left: 28%; } }
 @keyframes adBrillo { 0%, 100% { box-shadow: 0 10px 34px rgba(165, 43, 49, 0.45), 0 0 0 4px rgba(242, 193, 78, 0.15); } 50% { box-shadow: 0 10px 40px rgba(165, 43, 49, 0.7), 0 0 0 7px rgba(242, 193, 78, 0.3); } }
 @media (prefers-reduced-motion: reduce) { .ad-promo, .ad-promo-desp, .ad-promo-linea { animation: none; } }
+.ba-instrucciones { color: var(--muted); font-size: 1.05rem; margin: -4px 0 22px; max-width: 52ch; }
