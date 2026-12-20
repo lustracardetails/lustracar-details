@@ -158,7 +158,7 @@ main:focus{outline:none}
 <script src="data.js?v=5187d5fe"></script>
 <script>
 const PROMO=`<div class="promo"><p class="promo-t"><span class="pct" aria-hidden="true">%</span>Promoción: del 5% al 40% de descuento</p><p>El descuento depende del modelo y año de tu vehículo, el material de los asientos y la zona del servicio a domicilio.</p></div>`;
-const DESC=(a)=>`<a class="desc" href="#precio" data-ir-precio><span class="pct" aria-hidden="true">%</span><span><b>¡Descuento disponible!</b> Del 5% al 40% de descuento${a?' en todos los paquetes':''}.<small>${a?'Los precios que verás en cada paquete son sin descuento.':'Ver precios y promoción'}</small></span></a>`;
+const DESC=()=>`<div class="desc"><span class="pct" aria-hidden="true">%</span><span><b>¡Descuento disponible!</b> Del 5% al 40% de descuento.</span></div>`;
 {
 const I={
  car:'<path d="M4 21v-6l4-7h16l4 7v6zM4 15h24M9 8l2-4M17 7l2-4M25 7l2-4"/><circle cx="9" cy="22" r="3"/><circle cx="23" cy="22" r="3"/>',
@@ -212,7 +212,7 @@ const R={
    ${boton('Ver TODOS los productos que usamos para realizar los servicios','productos',{cls:'sec'})}
   </div>`},
  paquete(v){const precio=v.precios.length===1?`<p class="uno">${v.precios[0][1]}<span>MXN</span></p>`:`<div class="ops">${v.precios.map(([d,p])=>`<div class="op"><small>${d}</small><b>${p}</b><em>MXN</em></div>`).join('')}</div>`;
-  return `${cab(v)}<p class="dur">${ico('clock')}${v.duracion}</p>${DESC(0)}
+  return `${cab(v)}<p class="dur">${ico('clock')}${v.duracion}</p>${DESC()}
   <div class="abrir"><p class="aviso-abrir">${ico('down')}Pulsa cada sección para ver toda su información.</p><button type="button" data-todo>Abrir todo</button></div>
   ${v.procedimientos.map((p,i)=>`<details class="tarj proc"><summary>${ico(p.icon)}<div class="tit"><h2><span class="n">${String(i+1).padStart(2,'0')} /</span> ${p.title}</h2><span class="ver"><span class="ver-a">Ver más información</span><span class="ver-c">Ocultar información</span>${ico('down','mas')}</span></div></summary><div class="cuerpo"><p>${p.body}</p></div></details>`).join('')}
   ${v.verCeramicos?`<div class="lista">${boton(v.verCeramicos.texto,v.verCeramicos.a,{icon:'bottle'})}</div>`:''}
