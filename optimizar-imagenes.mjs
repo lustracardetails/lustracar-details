@@ -119,6 +119,18 @@ for (const rel of archivos) {
     continue;
   }
 
+  // Antes y después: 900x1200 (3:4) y versión de 600 px para celulares
+  if (base.startsWith('antes-despues/')) {
+    const grande = path.join(OUT, `${base}.webp`);
+    const chica = path.join(OUT, `${base}-600.webp`);
+    fs.mkdirSync(path.dirname(grande), { recursive: true });
+    await sharp(entrada).rotate().resize(900, 1200, { fit: 'cover' }).webp({ quality: 82, smartSubsample: true }).toFile(grande);
+    await sharp(entrada).rotate().resize(600, 800, { fit: 'cover' }).webp({ quality: 80, smartSubsample: true }).toFile(chica);
+    console.log(`✔ ${path.relative(ROOT, grande)}`);
+    n++;
+    continue;
+  }
+
   if (base.startsWith('carrusel/')) {
     const grande = path.join(OUT, `${base}.webp`);
     const chica = path.join(OUT, `${base}-800.webp`);
