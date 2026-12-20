@@ -590,7 +590,10 @@ ${hero({
   cls: 'hero--inicio',
 })}
 ${seccionResenas()}
-${ANTES_DESPUES.length ? `<div class="antes-despues-cta"><div class="wrap"><a class="btn btn-antes-despues" href="${URL_ANTES_DESPUES}"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 5v22" stroke="currentColor" stroke-width="2.2"/><path d="M2 9a4 4 0 0 1 4-4h10v22H6a4 4 0 0 1-4-4z" fill="currentColor" opacity=".35"/><circle cx="16" cy="16" r="5" fill="#a52b31" stroke="#fff" stroke-width="2"/></svg>Ver fotos de Antes y Después</a></div></div>` : ''}
+${ANTES_DESPUES.length ? `<div class="antes-despues-cta"><div class="wrap"><a class="ad-promo" href="${URL_ANTES_DESPUES}">
+  <span class="ad-promo-img" aria-hidden="true"><img src="/assets/antes-despues/03-rin-vw-antes-600.webp" alt="" width="600" height="800" loading="lazy" decoding="async"><img src="/assets/antes-despues/03-rin-vw-despues-600.webp" alt="" width="600" height="800" loading="lazy" decoding="async" class="ad-promo-desp"><span class="ad-promo-linea"><span></span></span><span class="ad-promo-tag">Antes</span><span class="ad-promo-tag ad-promo-tag--d">Después</span></span>
+  <span class="ad-promo-txt"><span class="ad-promo-eyebrow">Resultados reales</span><strong>Ver fotos de Antes y Después</strong><span class="ad-promo-sub">Desliza la línea y compara cómo quedaron los autos que detallamos.</span><span class="ad-promo-cta">Ver las fotos <span aria-hidden="true">→</span></span></span>
+</a></div></div>` : ''}
 <section class="lema-inicio"><div class="wrap"><p class="lead">Renovamos y protegemos tu vehículo. Llegamos a <strong>toda</strong> el área metropolitana.</p></div></section>
 ${franjaMarcas()}
 <section class="section" id="servicios" aria-label="Servicios">
@@ -981,7 +984,7 @@ ${breadcrumbNav(crumbs)}
   <div class="wrap">
     <p class="eyebrow">Resultados reales</p>
     <h1>Fotos de Antes y Después</h1>
-    <p class="section-lead">Mueve la línea del centro hacia la izquierda o hacia la derecha para comparar cómo estaba cada parte del auto antes y cómo quedó después de nuestro detallado a domicilio en Monterrey. Más trabajos en <a href="${site.instagram}" ${ext}>Instagram</a> y <a href="${site.tiktok}" ${ext}>TikTok</a>.</p>
+    <p class="sr-only">Mueve la línea del centro hacia la izquierda o hacia la derecha para comparar cómo estaba cada parte del auto antes y cómo quedó después de nuestro detallado a domicilio en Monterrey. Más trabajos en <a href="${site.instagram}" ${ext}>Instagram</a> y <a href="${site.tiktok}" ${ext}>TikTok</a>.</p>
     <div class="ba-visor">
       <div class="ba-tabs" role="group" aria-label="Elige qué antes y después ver">${ANTES_DESPUES.map((p, i) => `<button type="button" class="ba-tab" data-ba="${i}" aria-pressed="${i === 0}" aria-controls="comparacion-${i + 1}"><span class="sr-only">Ver comparación </span>${i + 1}<span class="sr-only">: ${esc(p.titulo)}</span></button>`).join('')}</div>
       <div class="ba-grid">${ANTES_DESPUES.map(comparador).join('')}</div>
