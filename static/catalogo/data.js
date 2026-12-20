@@ -71,7 +71,7 @@ const V = {
   "etiqueta": "PAQUETE ÉLITE",
   "titulo": "Detallado y Protección Élite:<br>Solo Exterior",
   "corto": "Élite: Solo Exterior",
-  "duracion": "Servicio hecho en 8 a 9 horas",
+  "duracion": "Servicio hecho en 6 a 7 horas",
   "fotos": [
    "img/04-ceramico-9h.webp",
    "img/14-aplicacion-ceramico.webp",

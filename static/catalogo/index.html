@@ -202,7 +202,7 @@ const R={
   ${DESC(1).replace('<a class="desc" href="#precio" data-ir-precio>','<div class="desc">').replace('</a>','</div>')}
   <p class="pista">Pulsa cada botón para ver el contenido y precio de cada paquete.</p>
   <div class="lista">
-   ${boton('Detallado y Protección Élite:<br>Solo Exterior<br>(Recubrimiento Cerámico de 1, 2, 5 o 7 años de protección)','elite-solo-exterior',{icon:'shield',cls:'paq',small:'Servicio hecho en 8 a 9 horas'})}
+   ${boton('Detallado y Protección Élite:<br>Solo Exterior<br>(Recubrimiento Cerámico de 1, 2, 5 o 7 años de protección)','elite-solo-exterior',{icon:'shield',cls:'paq',small:'Servicio hecho en 6 a 7 horas'})}
    ${boton('Protección con PPF:<br>Zonas seleccionadas','ppf',{icon:'film',cls:'paq',small:'Cotización personalizada con tu asesor'})}
    ${boton('Detallado y Protección Premium:<br>Interior y Exterior','premium-interior-exterior',{icon:'shield',cls:'paq',small:'Servicio hecho en 7 a 8 horas'})}
    ${boton('Detallado y Protección Premium:<br>Solo Interior','premium-solo-interior',{icon:'shield',cls:'paq',small:'Servicio hecho en 6 a 7 horas'})}
@@ -213,14 +213,14 @@ const R={
    ${boton('Ver TODOS los productos que usamos para realizar los servicios','productos',{cls:'sec'})}
   </div>`},
  paquete(v){const precio=v.precios.length===1?`<p class="uno">${v.precios[0][1]}<span>MXN</span></p>`:`<div class="ops">${v.precios.map(([d,p])=>`<div class="op"><small>${d}</small><b>${p}</b><em>MXN</em></div>`).join('')}</div>`;
-  return `${cab(v)}<p class="dur">${ico('clock')}${v.duracion}</p>${carrusel(v.fotos,plano(v.titulo))}${DESC(0)}
+  return `${cab(v)}<p class="dur">${ico('clock')}${v.duracion}</p>${DESC(0)}
   <div class="abrir"><p class="aviso-abrir">${ico('down')}Pulsa cada sección para ver toda su información.</p><button type="button" data-todo>Abrir todo</button></div>
   ${v.procedimientos.map((p,i)=>`<details class="tarj proc"><summary>${ico(p.icon)}<div class="tit"><h2><span class="n">${String(i+1).padStart(2,'0')} /</span> ${p.title}</h2><span class="ver"><span class="ver-a">Ver más información</span><span class="ver-c">Ocultar información</span>${ico('down','mas')}</span></div></summary><div class="cuerpo"><p>${p.body}</p></div></details>`).join('')}
   ${v.verCeramicos?`<div class="lista">${boton(v.verCeramicos.texto,v.verCeramicos.a,{icon:'bottle'})}</div>`:''}
   ${beneficios(v.beneficiosTitulo,v.beneficios,v.nota)}
   <section class="precio" id="precio"><p class="etq">${v.precioTitulo}</p><p class="sin-desc">Precios sin descuento</p>${precio}${PROMO}</section>
   <div class="lista">${boton('Agregar un extra opcional al paquete',v.extras,{cls:'roja'})}${boton('Ver TODOS los productos que usamos para realizar este servicio','productos',{icon:'bottle'})}${regresar()}</div>`},
- ppf(v){return `${cab(v)}${carrusel(v.fotos,'PPF')}${v.tarjetas.map(t=>`<section class="tarj"><div class="cab">${ico('film')}<div><h2>${t.titulo}</h2>${t.parrafos.map(p=>`<p>${p}</p>`).join('')}</div></div></section>`).join('')}
+ ppf(v){return `${cab(v)}${v.tarjetas.map(t=>`<section class="tarj"><div class="cab">${ico('film')}<div><h2>${t.titulo}</h2>${t.parrafos.map(p=>`<p>${p}</p>`).join('')}</div></div></section>`).join('')}
   <section class="tarj"><h2>${v.zonasTitulo}</h2><ul class="zonas">${v.zonas.map(z=>`<li>${ico('pin')}<span>${z}</span></li>`).join('')}</ul></section>
   <div class="lista">${whatsapp()}${boton(v.ver.texto,v.ver.a,{icon:'bottle'})}${v.tipo==='extraPpf'?boton('Volver al índice de extras','@extras',{cls:'sec',icon:'left'}):''}${regresar()}</div>`},
  indiceExtras(v){return `${cab(v)}${v.tarjetas.map(tarjeta).join('')}<div class="lista">${v.opciones.map(([i,t,a])=>boton(t,a,{icon:i})).join('')}</div><div class="lista">${v.volver.map(([t,a])=>boton(t,a,{cls:'sec',icon:'left'})).join('')}${regresar()}</div>`},
