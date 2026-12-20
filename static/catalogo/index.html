@@ -199,7 +199,6 @@ const regresar=()=>boton('Regresar a página principal','inicio',{cls:'sec'});
 
 const R={
  inicio(v){return `<h1 class="sr-only">${v.titulo}</h1>
-  ${DESC(1).replace('<a class="desc" href="#precio" data-ir-precio>','<div class="desc">').replace('</a>','</div>')}
   <p class="pista">Pulsa cada botón para ver el contenido y precio de cada paquete.</p>
   <div class="lista">
    ${boton('Detallado y Protección Élite:<br>Solo Exterior<br>(Recubrimiento Cerámico de 1, 2, 5 o 7 años de protección)','elite-solo-exterior',{icon:'shield',cls:'paq',small:'Servicio hecho en 6 a 7 horas'})}
