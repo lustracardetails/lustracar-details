@@ -192,7 +192,7 @@ const V = {
   "etiqueta": "PAQUETE PREMIUM",
   "titulo": "Detallado y Protección Premium:<br>Interior y Exterior",
   "corto": "Premium: Interior y Exterior",
-  "duracion": "Servicio hecho en 7 a 8 horas",
+  "duracion": "Servicio hecho en 6 a 7 horas",
   "fotos": [
    "img/27-espuma-camioneta.webp",
    "img/34-interior-tesla.webp",
