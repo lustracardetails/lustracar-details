@@ -103,12 +103,14 @@ function carruselTrabajo() {
     const i = items.indexOf(c);
     const grande = `carrusel/${c.archivo}.webp`;
     const { w, h } = webpSize(grande);
-    const chica = exists(`carrusel/${c.archivo}-800.webp`) ? `/assets/carrusel/${c.archivo}-800.webp 800w, ` : '';
+    // Versiones ligeras para la página (la de 2400 px solo se abre en el visor)
+    const v800 = exists(`carrusel/${c.archivo}-800.webp`) ? `/assets/carrusel/${c.archivo}-800.webp` : `/assets/${grande}`;
+    const v480 = exists(`carrusel/${c.archivo}-480.webp`) ? `/assets/carrusel/${c.archivo}-480.webp` : v800;
     const load = i < 2 || i === total - 1 ? 'loading="eager"' : 'loading="lazy"';
     return `<li class="slide" data-n="${i + 1}"${i === 0 ? ' data-inicio' : ''}>
       <figure>
         <button type="button" class="slide-abrir" data-full="/assets/${grande}" aria-label="Ver en grande: ${esc(c.alt)} (foto ${i + 1} de ${total})">
-          <img src="/assets/${grande}" srcset="${chica}/assets/${grande} ${w}w" sizes="(min-width: 1100px) 420px, (min-width: 720px) 44vw, 78vw" alt="${esc(c.alt)}" width="${w}" height="${h}" ${load} decoding="async">
+          <img src="${v480}" srcset="${v480} 480w, ${v800} 800w" sizes="(min-width: 1100px) 210px, (min-width: 720px) 190px, 36vw" alt="${esc(c.alt)}" width="${w}" height="${h}" ${load} decoding="async">
         </button>
       </figure>
     </li>`;

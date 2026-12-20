@@ -138,6 +138,7 @@ for (const rel of archivos) {
     await sharp(entrada).rotate().resize({ width: CARRUSEL_MAX, height: CARRUSEL_MAX, fit: 'inside', withoutEnlargement: true })
       .webp({ quality: 90, smartSubsample: true }).toFile(grande);
     await sharp(entrada).rotate().resize({ width: 800, withoutEnlargement: true }).webp({ quality: 85, smartSubsample: true }).toFile(chica);
+    await sharp(entrada).rotate().resize({ width: 480, withoutEnlargement: true }).webp({ quality: 82, smartSubsample: true }).toFile(path.join(OUT, `${base}-480.webp`));
     const m = await sharp(grande).metadata();
     console.log(`✔ ${path.relative(ROOT, grande)}  (${m.width}x${m.height})`);
     n++;
