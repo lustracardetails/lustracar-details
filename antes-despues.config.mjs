@@ -17,4 +17,5 @@ export const antesDespues = [
   { id: '06-motor-audi', titulo: 'Motor', servicio: 'motor', alt: 'motor de un Audi blanco' },
   { id: '07-rin-suv', titulo: 'Rin y llanta', servicio: 'exteriores', alt: 'rin y llanta de una camioneta blanca' },
   { id: '08-rin-honda', titulo: 'Rin y llanta', servicio: 'exteriores', alt: 'rin y llanta de un Honda plateado' },
+  { id: '09-consola', titulo: 'Consola de negro piano', servicio: 'interiores', alt: 'consola central de negro piano de un Audi RS, antes con rayones finos y después pulida' },
 ];
