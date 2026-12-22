@@ -831,3 +831,10 @@ body.visor-abierto .float-stack { display: none; }
 @keyframes adBrillo { 0%, 100% { box-shadow: 0 10px 34px rgba(165, 43, 49, 0.45), 0 0 0 4px rgba(242, 193, 78, 0.15); } 50% { box-shadow: 0 10px 40px rgba(165, 43, 49, 0.7), 0 0 0 7px rgba(242, 193, 78, 0.3); } }
 @media (prefers-reduced-motion: reduce) { .ad-promo, .ad-promo-desp, .ad-promo-linea { animation: none; } }
 .ba-instrucciones { color: var(--text, #f6f5f3); font-weight: 700; font-size: 1.08rem; margin: 6px 0 22px; max-width: 52ch; }
+
+/* Carrusel de fotos en las páginas de servicio (debajo del título) */
+.cta-row--titulo { margin: 14px 0 16px; }
+.hero-carrusel--servicio { margin: 0 0 18px; }
+.hero-carrusel--servicio .carrusel { --slide: 36vw; }
+@media (min-width: 720px) { .hero-carrusel--servicio .carrusel { --slide: 190px; } }
+@media (min-width: 1100px) { .hero-carrusel--servicio .carrusel { --slide: 210px; } }

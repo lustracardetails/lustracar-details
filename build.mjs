@@ -93,8 +93,8 @@ function cintaServicios(textos = [
   return `<div class="cinta${cls ? ' ' + cls : ''}" role="region" aria-label="${esc(etiqueta)}"><div class="cinta-pista">${fila(false)}${fila(true)}</div></div>`;
 }
 
-function carruselTrabajo() {
-  const items = carrusel.filter((c) => exists(`carrusel/${c.archivo}.webp`));
+function carruselTrabajo(lista = carrusel) {
+  const items = lista.filter((c) => exists(`carrusel/${c.archivo}.webp`));
   carrusel.filter((c) => !exists(`carrusel/${c.archivo}.webp`)).forEach((c) => missingImages.add(`assets/carrusel/${c.archivo}.webp`));
   if (!items.length) return '';
   const total = items.length;
@@ -304,7 +304,7 @@ function header(actual) {
       ${waBtn('Cotizar', 'btn btn-primary btn-sm nav-cta')}
     </nav>
   </div>
-  ${cintaServicios(['PPF en zonas específicas', 'Instalación de recubrimientos cerámicos', 'Cerámicos', 'Ceramic Coatings'], { etiqueta: 'Especialidades', repetir: 3, cls: 'cinta--header' })}
+  ${cintaServicios(['PPF en zonas específicas', 'Instalación de recubrimientos cerámicos', 'Cerámicos', 'Ceramic Coatings', 'Detallado de int. y ext.'], { etiqueta: 'Especialidades', repetir: 3, cls: 'cinta--header' })}
 </header>`;
 }
 
@@ -436,7 +436,7 @@ function heroMedia(imagen, alt) {
   return `<picture><source media="(max-width: 719px)" srcset="/assets/${movil}" width="900" height="1200">${base}</picture>`;
 }
 
-function hero({ imagen, alt, eyebrow, h1, lead, titulo = '', ctas, extra = '', cls = '', lateral = '' }) {
+function hero({ imagen, alt, eyebrow, h1, lead, titulo = '', ctas, extra = '', cls = '', lateral = '', trasTitulo = '' }) {
   return `<section class="hero ${cls}">
   <div class="hero-media">${heroMedia(imagen, alt)}</div>
   ${lateral}
@@ -444,7 +444,7 @@ function hero({ imagen, alt, eyebrow, h1, lead, titulo = '', ctas, extra = '', c
     ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}
     ${titulo
       ? `<p class="hero-titulo">${esc(titulo)}</p><h1 class="hero-sub">${esc(h1)}</h1>`
-      : `<h1>${esc(h1)}</h1>${lead ? lead.split(/\n\s*\n/).map((t) => `<p class="lead">${tpl(t.trim())}</p>`).join('') : ''}`}
+      : `<h1>${esc(h1)}</h1>${trasTitulo}${lead ? lead.split(/\n\s*\n/).map((t) => `<p class="lead">${tpl(t.trim())}</p>`).join('') : ''}`}
     <div class="cta-row">${ctas}</div>
     ${extra}
   </div>
@@ -493,6 +493,11 @@ function paginaServicio(s) {
     { name: 'Inicio', url: '/' },
     { name: s.nombre, url },
   ];
+  // Fotos del carrusel principal que corresponden a este servicio
+  const fotos = carrusel.filter((c) => c.servicio === s.key && exists(`carrusel/${c.archivo}.webp`));
+  const trasTitulo = fotos.length >= 2
+    ? `<div class="cta-row cta-row--titulo">${waBtn('Cotizar a domicilio vía WhatsApp')}</div><div class="hero-carrusel hero-carrusel--servicio">${carruselTrabajo(fotos)}</div>`
+    : '';
   const extraChip = s.esExtra
     ? `<p class="chip">Tratamiento adicional: se contrata como complemento de un servicio de detallado</p>`
     : '';
@@ -503,6 +508,7 @@ ${hero({
   eyebrow: s.eyebrow,
   h1: s.h1,
   lead: s.lead,
+  trasTitulo,
   ctas: `${waBtn('Cotizar a domicilio vía WhatsApp')}`,
   extra: extraChip,
   cls: 'hero--servicio',
