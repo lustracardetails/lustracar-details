@@ -23,13 +23,12 @@
 html,body{margin:0;overflow-x:hidden}
 body{min-height:100vh;background:#121314;color:#f6f5f3;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.5;display:flex;flex-direction:column}
 .aviso{background:#a52b31;text-align:center;font:600 .8rem/1 'Montserrat',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:8px 12px;margin:0}
-.flecha{position:absolute;top:2px;right:4px;z-index:5;width:200px;height:215px;pointer-events:none}
-.flecha svg{position:absolute;top:0;right:0;width:176px;height:176px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55));animation:sube 1.2s ease-in-out infinite;transform-origin:100% 0}
-.flecha span{position:absolute;right:6px;bottom:0;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#ffe08a,#f2c14e);color:#121314;font-weight:900;font-size:1.35rem;padding:11px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 3px rgba(18,19,20,.9)}
-.flecha span i{font-style:normal;font-weight:900;letter-spacing:.06em;font-size:1.5rem;line-height:1}
-@keyframes sube{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-7px)}}
+.flecha{position:absolute;top:4px;right:8px;z-index:5;width:220px;height:200px;pointer-events:none}
+.flecha svg{position:absolute;top:0;right:0;width:150px;height:150px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.5));animation:sube 1.4s ease-in-out infinite}
+.flecha span{position:absolute;right:0;bottom:0;background:#f2c14e;color:#121314;font:700 1.2rem/1 'Montserrat',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:14px 20px;border-radius:6px;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+@keyframes sube{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,-6px)}}
 @media (prefers-reduced-motion:reduce){.flecha svg{animation:none}}
-main{flex:1;width:100%;max-width:460px;margin:0 auto;padding:200px 20px 40px;text-align:center}
+main{flex:1;width:100%;max-width:460px;margin:0 auto;padding:216px 20px 40px;text-align:center}
 .logo{width:96px;height:auto;margin:0 auto 14px;display:block}
 .marca{font:600 .78rem/1.4 'Montserrat',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b8b5b0;margin:0 0 22px}
 h1{font-size:clamp(1.5rem,6.6vw,1.9rem);line-height:1.2;margin:0 0 24px}
@@ -57,7 +56,7 @@ h1{font-size:clamp(1.5rem,6.6vw,1.9rem);line-height:1.2;margin:0 0 24px}
 .op svg{width:24px;height:24px;flex:none}
 .op.marca-op{position:relative;background:#fdecec;border-radius:10px;border-bottom-color:transparent;outline:3px solid #e2262f;outline-offset:-3px;animation:brilla 1.2s ease-in-out infinite}
 @keyframes brilla{0%,100%{outline-color:#e2262f}50%{outline-color:rgba(226,38,47,.35)}}
-.dedo{margin-left:auto;font-size:1.5rem;animation:toca 1.2s ease-in-out infinite}
+.dedo{margin-left:auto;width:26px!important;height:26px!important;animation:toca 1.2s ease-in-out infinite}
 @keyframes toca{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
 @media (prefers-reduced-motion:reduce){.aro,.op.marca-op,.dedo{animation:none}}
 .nota{margin:22px 0 0;font-size:.9rem;color:#b8b5b0}
@@ -74,14 +73,8 @@ h1{font-size:clamp(1.5rem,6.6vw,1.9rem);line-height:1.2;margin:0 0 24px}
 <body>
 <p class="aviso">Servicio a domicilio</p>
 <div class="flecha" aria-hidden="true">
-  <svg viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <defs><linearGradient id="oro" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f2c14e"/><stop offset="1" stop-color="#ffe9a6"/></linearGradient></defs>
-    <path d="M22 112C30 66 62 36 108 20" stroke="#121314" stroke-width="17"/>
-    <path d="M82 12 110 19 98 46" stroke="#121314" stroke-width="17"/>
-    <path d="M22 112C30 66 62 36 108 20" stroke="url(#oro)" stroke-width="10"/>
-    <path d="M82 12 110 19 98 46" stroke="url(#oro)" stroke-width="10"/>
-  </svg>
-  <span>Toca aquí <i>•••</i></span>
+  <svg viewBox="0 0 150 150" fill="none"><path d="M28 128 128 28" stroke="#f2c14e" stroke-width="7" stroke-linecap="square"/><path d="M84 22h50v50" stroke="#f2c14e" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+  <span>Presiona aquí</span>
 </div>
 <main>
   <img class="logo" src="/assets/logo.png" alt="Lustracar Details" width="194" height="160">
@@ -102,7 +95,7 @@ h1{font-size:clamp(1.5rem,6.6vw,1.9rem);line-height:1.2;margin:0 0 24px}
     <p class="paso-t"><span class="n" aria-hidden="true">2</span><b>Pícale a “Abrir en el navegador”.</b></p>
     <div class="mock hoja" aria-hidden="true">
       <div class="op"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Denunciar</div>
-      <div class="op marca-op"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" stroke-linejoin="round"/></svg>Abrir en el navegador<span class="dedo">👈</span></div>
+      <div class="op marca-op"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" stroke-linejoin="round"/></svg>Abrir en el navegador<svg class="dedo" viewBox="0 0 24 24" fill="none" stroke="#e2262f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></div>
       <div class="op"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copiar enlace</div>
     </div>
   </div>
