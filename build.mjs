@@ -987,7 +987,7 @@ ${breadcrumbNav(crumbs)}
 <section class="section section--top">
   <div class="wrap">
     <p class="eyebrow">Resultados reales</p>
-    <h1>Fotos de Antes y Después</h1>
+    <h1 class="sr-only">Fotos de Antes y Después</h1>
     <p class="ba-instrucciones">Desliza la línea para ver el antes y el después. Toca los números para cambiar de foto.</p>
     <p class="sr-only">Mueve la línea del centro hacia la izquierda o hacia la derecha para comparar cómo estaba cada parte del auto antes y cómo quedó después de nuestro detallado a domicilio en Monterrey. Más trabajos en <a href="${site.instagram}" ${ext}>Instagram</a> y <a href="${site.tiktok}" ${ext}>TikTok</a>.</p>
     <div class="ba-visor">
