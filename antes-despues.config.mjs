@@ -9,7 +9,8 @@
 // =====================================================================
 
 export const antesDespues = [
-  { id: '10-pulido-gris', titulo: 'Pulido de pintura', servicio: 'pulido', alt: 'pintura gris de un auto, antes con rayones circulares y después pulida' },
+  { id: '10-pulido-gris', titulo: 'Pulido de pintura', servicio: 'pulido', alt: 'pintura gris de un auto, antes con rayones circulares y después pulida',
+    evidencia: 'https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MTAxNjI0MTA1MTU2OTEy?story_media_id=4057360392123694373&dmpr=MWFkdHN4eXY4ZDRncw==' },
   { id: '01-lincoln', titulo: 'Exterior de camioneta', servicio: 'exteriores', alt: 'frente de una camioneta Lincoln gris' },
   { id: '02-asiento', titulo: 'Asiento de piel', servicio: 'interiores', alt: 'asiento de piel blanco y negro' },
   { id: '03-rin-vw', titulo: 'Rin y llanta', servicio: 'exteriores', alt: 'rin y llanta de un Volkswagen negro' },

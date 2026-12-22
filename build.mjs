@@ -972,6 +972,7 @@ function comparador(p, i) {
     <input class="ba-rango" type="range" min="0" max="100" value="50" aria-label="${esc(`Comparar antes y después: ${p.titulo}`)}" aria-valuetext="50% después">
   </div>
   <figcaption><strong>${esc(p.titulo)}</strong>${s ? ` <a href="${urlServicio(p.servicio)}">${esc(s.nombre)}</a>` : ''}</figcaption>
+  ${p.evidencia ? `<a class="ba-evidencia" href="${esc(p.evidencia)}" ${ext}>${redIcono('instagram', 32)}<span><strong>Ver evidencia en nuestras historias</strong><small>Mira el proceso real en Instagram</small></span>${ICON.arrow}</a>` : ''}
 </figure>`;
 }
 
