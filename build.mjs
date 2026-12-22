@@ -501,7 +501,7 @@ function paginaServicio(s) {
     ? `<figure class="servicio-video"><video controls playsinline preload="none" width="720" height="1280" poster="/assets/videos/${vid.archivo}-poster.webp?v=${verA(`videos/${vid.archivo}-poster.webp`)}" aria-label="${esc(vid.titulo)}"><source src="/assets/videos/${vid.archivo}.mp4?v=${verA(`videos/${vid.archivo}.mp4`)}" type="video/mp4"></video><figcaption>${esc(vid.titulo)}</figcaption></figure>`
     : '';
   const trasTitulo = fotos.length >= 2 || vid
-    ? `<div class="cta-row cta-row--titulo">${waBtn('Cotizar a domicilio vía WhatsApp')}</div>${fotos.length >= 2 ? `<div class="hero-carrusel hero-carrusel--servicio${vid ? ' hero-carrusel--chico' : ''}">${carruselTrabajo(fotos)}</div>` : ''}${videoHtml}`
+    ? `<div class="cta-row cta-row--titulo">${waBtn('Cotizar a domicilio vía WhatsApp')}</div>${videoHtml}${fotos.length >= 2 ? `<div class="hero-carrusel hero-carrusel--servicio" id="fotos-servicio">${carruselTrabajo(fotos)}</div>` : ''}${vid ? `<button type="button" class="aviso-desliza" hidden>Desliza para ver fotos e info <span aria-hidden="true">↓</span></button>` : ''}`
     : '';
   const extraChip = s.esExtra
     ? `<p class="chip">Tratamiento adicional: se contrata como complemento de un servicio de detallado</p>`
