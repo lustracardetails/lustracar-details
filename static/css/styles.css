@@ -846,13 +846,14 @@ body.visor-abierto .float-stack { display: none; }
 
 /* aviso "desliza hacia abajo" en servicios con video */
 .aviso-desliza {
-  position: fixed; left: 14px; bottom: 26px; z-index: 55; transform: translateY(12px);
+  position: fixed; left: 50%; bottom: 26px; z-index: 55; transform: translate(-50%, 12px);
   display: inline-flex; align-items: center; gap: 6px; max-width: calc(100vw - 96px); white-space: nowrap;
   padding: 9px 13px; border: 0; border-radius: 999px; cursor: pointer;
   background: var(--text, #f6f5f3); color: #111; font: inherit; font-size: 0.84rem; font-weight: 700; line-height: 1.2;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5); opacity: 0; transition: opacity 0.3s, transform 0.3s;
 }
-.aviso-desliza.activo { opacity: 1; transform: none; }
+.aviso-desliza.activo { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 370px) { .aviso-desliza { left: calc(50% - 40px); font-size: 0.78rem; } }
 .aviso-desliza span { animation: aviso-rebote 1.4s ease-in-out infinite; }
 @keyframes aviso-rebote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
 #fotos-servicio { scroll-margin-top: 130px; }
