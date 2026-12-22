@@ -15,6 +15,8 @@ import { servicios, serviciosPrincipales, serviciosAdicionales } from './src/ser
 import { productos } from './src/productos.mjs';
 import crypto from 'node:crypto';
 // Versión por contenido: obliga al navegador a descargar CSS/JS nuevos tras cada cambio.
+const verA = (f) => crypto.createHash('md5').update(fs.readFileSync(new URL('./assets/' + f, import.meta.url))).digest('hex').slice(0, 8);
+const imgAD = (id, lado, sufijo = '') => `/assets/antes-despues/${id}-${lado}${sufijo}.webp?v=${verA(`antes-despues/${id}-${lado}${sufijo}.webp`)}`;
 const ver = (f) => crypto.createHash('md5').update(fs.readFileSync(new URL('./static/' + f, import.meta.url))).digest('hex').slice(0, 8);
 
 const URL_PRODUCTOS = '/productos-para-detallado-automotriz/';
@@ -593,7 +595,7 @@ ${hero({
 })}
 ${seccionResenas()}
 ${ANTES_DESPUES.length ? `<div class="antes-despues-cta"><div class="wrap"><a class="ad-promo" href="${URL_ANTES_DESPUES}">
-  <span class="ad-promo-img" aria-hidden="true"><img src="/assets/antes-despues/${ANTES_DESPUES[0].id}-antes-600.webp" alt="" width="600" height="800" loading="lazy" decoding="async"><img src="/assets/antes-despues/${ANTES_DESPUES[0].id}-despues-600.webp" alt="" width="600" height="800" loading="lazy" decoding="async" class="ad-promo-desp"><span class="ad-promo-linea"><span></span></span><span class="ad-promo-tag">Antes</span><span class="ad-promo-tag ad-promo-tag--d">Después</span></span>
+  <span class="ad-promo-img" aria-hidden="true"><img src="${imgAD(ANTES_DESPUES[0].id, 'antes', '-600')}" alt="" width="600" height="800" loading="lazy" decoding="async"><img src="${imgAD(ANTES_DESPUES[0].id, 'despues', '-600')}" alt="" width="600" height="800" loading="lazy" decoding="async" class="ad-promo-desp"><span class="ad-promo-linea"><span></span></span><span class="ad-promo-tag">Antes</span><span class="ad-promo-tag ad-promo-tag--d">Después</span></span>
   <span class="ad-promo-txt"><span class="ad-promo-eyebrow">Resultados reales</span><strong>Ver fotos de Antes y Después</strong><span class="ad-promo-sub">Desliza la línea y compara cómo quedaron los autos que detallamos.</span><span class="ad-promo-cta">Ver las fotos <span aria-hidden="true">→</span></span></span>
 </a></div></div>` : ''}
 <section class="lema-inicio"><div class="wrap"><p class="lead">Renovamos y protegemos tu vehículo. Llegamos a <strong>toda</strong> el área metropolitana.</p></div></section>
@@ -958,9 +960,8 @@ ${ctaFinal('¿Quieres este resultado en tu auto?')}`;
 // ---------------------------------------------------------------- antes y después
 function comparador(p, i) {
   const s = p.servicio && S[p.servicio];
-  const src = (lado) => `/assets/antes-despues/${p.id}-${lado}`;
   const foto = (lado, cls) =>
-    `<img src="${src(lado)}.webp" srcset="${src(lado)}-600.webp 600w, ${src(lado)}.webp 900w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 92vw" alt="${esc(`${lado === 'antes' ? 'Antes' : 'Después'}: ${p.alt}`)}" width="900" height="1200" ${i < 2 ? '' : 'loading="lazy" '}decoding="async" class="${cls}" draggable="false">`;
+    `<img src="${imgAD(p.id, lado)}" srcset="${imgAD(p.id, lado, '-600')} 600w, ${imgAD(p.id, lado)} 900w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 92vw" alt="${esc(`${lado === 'antes' ? 'Antes' : 'Después'}: ${p.alt}`)}" width="900" height="1200" ${i < 2 ? '' : 'loading="lazy" '}decoding="async" class="${cls}" draggable="false">`;
   return `<figure class="ba${i === 0 ? ' activo' : ''}" id="comparacion-${i + 1}">
   <div class="ba-cmp" style="--pos:50%">
     ${foto('antes', 'ba-img')}

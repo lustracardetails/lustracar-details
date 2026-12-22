@@ -155,9 +155,9 @@ main:focus{outline:none}
 <main id="main" tabindex="-1"><p>Cargando catálogo…</p></main>
 <footer><b>LUSTRACAR DETAILS</b><span id="aviso-pie"></span></footer>
 <div class="sr" aria-live="polite" id="anuncio"></div>
-<script src="data.js?v=2c62e6d8"></script>
+<script src="data.js?v=69b83d8e"></script>
 <script>
-const PROMO=`<div class="promo"><p class="promo-t"><span class="pct" aria-hidden="true">%</span>Promoción: del 5% al 40% de descuento</p><p>El descuento depende del modelo y año de tu vehículo, el material de los asientos, cuántos paquetes agendes y la zona del servicio a domicilio.</p></div>`;
+const PROMO=(sinAsientos)=>`<div class="promo"><p class="promo-t"><span class="pct" aria-hidden="true">%</span>Promoción: del 5% al 40% de descuento</p><p>El descuento depende del modelo y año de tu vehículo, ${sinAsientos?'':'el material de los asientos, '}cuántos paquetes agendes y la zona del servicio a domicilio.</p></div>`;
 const DESC=()=>`<div class="desc"><span class="pct" aria-hidden="true">%</span><span><b>¡Descuento disponible!</b> Del 5% al 40% de descuento.</span></div>`;
 {
 const I={
@@ -217,7 +217,7 @@ const R={
   ${v.procedimientos.map((p,i)=>`<details class="tarj proc"><summary>${ico(p.icon)}<div class="tit"><h2><span class="n">${String(i+1).padStart(2,'0')} /</span> ${p.title}</h2><span class="ver"><span class="ver-a">Ver más información</span><span class="ver-c">Ocultar información</span>${ico('down','mas')}</span></div></summary><div class="cuerpo"><p>${p.body}</p></div></details>`).join('')}
   ${v.verCeramicos?`<div class="lista">${boton(v.verCeramicos.texto,v.verCeramicos.a,{icon:'bottle'})}</div>`:''}
   ${beneficios(v.beneficiosTitulo,v.beneficios,v.nota)}
-  <section class="precio" id="precio"><p class="etq">${v.precioTitulo}</p><p class="sin-desc">Precios sin descuento</p>${precio}${PROMO}</section>
+  <section class="precio" id="precio"><p class="etq">${v.precioTitulo}</p><p class="sin-desc">Precios sin descuento</p>${precio}${PROMO(/solo-exterior/.test(v.id))}</section>
   <div class="lista">${boton('Agregar un extra opcional al paquete',v.extras,{cls:'roja'})}${boton('Ver TODOS los productos que usamos para realizar este servicio','productos',{icon:'bottle'})}${regresar()}</div>`},
  ppf(v){return `${cab(v)}${v.tarjetas.map(t=>`<section class="tarj"><div class="cab">${ico('film')}<div><h2>${t.titulo}</h2>${t.parrafos.map(p=>`<p>${p}</p>`).join('')}</div></div></section>`).join('')}
   <section class="tarj"><h2>${v.zonasTitulo}</h2><ul class="zonas">${v.zonas.map(z=>`<li>${ico('pin')}<span>${z}</span></li>`).join('')}</ul></section>
