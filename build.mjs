@@ -593,7 +593,7 @@ ${hero({
 })}
 ${seccionResenas()}
 ${ANTES_DESPUES.length ? `<div class="antes-despues-cta"><div class="wrap"><a class="ad-promo" href="${URL_ANTES_DESPUES}">
-  <span class="ad-promo-img" aria-hidden="true"><img src="/assets/antes-despues/03-rin-vw-antes-600.webp" alt="" width="600" height="800" loading="lazy" decoding="async"><img src="/assets/antes-despues/03-rin-vw-despues-600.webp" alt="" width="600" height="800" loading="lazy" decoding="async" class="ad-promo-desp"><span class="ad-promo-linea"><span></span></span><span class="ad-promo-tag">Antes</span><span class="ad-promo-tag ad-promo-tag--d">Después</span></span>
+  <span class="ad-promo-img" aria-hidden="true"><img src="/assets/antes-despues/${ANTES_DESPUES[0].id}-antes-600.webp" alt="" width="600" height="800" loading="lazy" decoding="async"><img src="/assets/antes-despues/${ANTES_DESPUES[0].id}-despues-600.webp" alt="" width="600" height="800" loading="lazy" decoding="async" class="ad-promo-desp"><span class="ad-promo-linea"><span></span></span><span class="ad-promo-tag">Antes</span><span class="ad-promo-tag ad-promo-tag--d">Después</span></span>
   <span class="ad-promo-txt"><span class="ad-promo-eyebrow">Resultados reales</span><strong>Ver fotos de Antes y Después</strong><span class="ad-promo-sub">Desliza la línea y compara cómo quedaron los autos que detallamos.</span><span class="ad-promo-cta">Ver las fotos <span aria-hidden="true">→</span></span></span>
 </a></div></div>` : ''}
 <section class="lema-inicio"><div class="wrap"><p class="lead">Renovamos y protegemos tu vehículo. Llegamos a <strong>toda</strong> el área metropolitana.</p></div></section>
