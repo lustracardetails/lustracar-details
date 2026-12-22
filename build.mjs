@@ -11,6 +11,7 @@ import { antesDespues } from './antes-despues.config.mjs';
 import { resenas, urlGoogle } from './resenas.config.mjs';
 import { bitacora } from './bitacora.config.mjs';
 import { carrusel } from './carrusel.config.mjs';
+import { videos } from './videos.config.mjs';
 import { servicios, serviciosPrincipales, serviciosAdicionales } from './src/servicios.mjs';
 import { productos } from './src/productos.mjs';
 import crypto from 'node:crypto';
@@ -495,8 +496,12 @@ function paginaServicio(s) {
   ];
   // Fotos del carrusel principal que corresponden a este servicio
   const fotos = carrusel.filter((c) => c.servicio === s.key && exists(`carrusel/${c.archivo}.webp`));
-  const trasTitulo = fotos.length >= 2
-    ? `<div class="cta-row cta-row--titulo">${waBtn('Cotizar a domicilio vía WhatsApp')}</div><div class="hero-carrusel hero-carrusel--servicio">${carruselTrabajo(fotos)}</div>`
+  const vid = videos[s.key] && exists(`videos/${videos[s.key].archivo}.mp4`) ? videos[s.key] : null;
+  const videoHtml = vid
+    ? `<figure class="servicio-video"><video controls playsinline preload="none" width="720" height="1280" poster="/assets/videos/${vid.archivo}-poster.webp?v=${verA(`videos/${vid.archivo}-poster.webp`)}" aria-label="${esc(vid.titulo)}"><source src="/assets/videos/${vid.archivo}.mp4?v=${verA(`videos/${vid.archivo}.mp4`)}" type="video/mp4"></video><figcaption>${esc(vid.titulo)}</figcaption></figure>`
+    : '';
+  const trasTitulo = fotos.length >= 2 || vid
+    ? `<div class="cta-row cta-row--titulo">${waBtn('Cotizar a domicilio vía WhatsApp')}</div>${fotos.length >= 2 ? `<div class="hero-carrusel hero-carrusel--servicio${vid ? ' hero-carrusel--chico' : ''}">${carruselTrabajo(fotos)}</div>` : ''}${videoHtml}`
     : '';
   const extraChip = s.esExtra
     ? `<p class="chip">Tratamiento adicional: se contrata como complemento de un servicio de detallado</p>`
