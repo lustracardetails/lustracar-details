@@ -169,19 +169,19 @@ const V = {
   "precios": [
    [
     "1 año de duración",
-    "$8,650"
+    "$7,850"
    ],
    [
     "2 años de duración",
-    "$10,450"
+    "$9,650"
    ],
    [
     "5 años de duración",
-    "$15,150"
+    "$14,350"
    ],
    [
     "7 años de duración",
-    "$17,650"
+    "$16,850"
    ]
   ],
   "extras": "extras-elite"
