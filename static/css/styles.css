@@ -760,8 +760,9 @@ body.visor-abierto .float-stack { display: none; }
 .btn-logo { height: 40px; width: auto; aspect-ratio: 194 / 160; border-radius: 0; object-fit: contain; }
 /* Inicio: logo de Lustracar y logo de WhatsApp alineados (mismo centro a la izquierda) */
 .btn-logo { height: 32px; }
-.hero--inicio .cta-row .btn-wa, .hero--inicio .btn-servicios { position: relative; padding-left: 62px; padding-right: 62px; }
-.hero--inicio .cta-row .btn-wa svg, .hero--inicio .btn-servicios .btn-logo { position: absolute; top: 50%; left: 34px; transform: translate(-50%, -50%); }
+/* texto a la izquierda, en la misma línea que el del botón de Mercado Libre */
+.hero--inicio .cta-row .btn-wa, .hero--inicio .btn-servicios { position: relative; justify-content: flex-start; text-align: left; padding-left: 76px; padding-right: 16px; }
+.hero--inicio .cta-row .btn-wa svg, .hero--inicio .btn-servicios .btn-logo { position: absolute; top: 50%; left: 39px; transform: translate(-50%, -50%); }
 @media (max-width: 370px) { .header-lema { font-size: .62rem; } }
 
 /* ---------- Fotos de antes y después (comparador deslizable) ---------- */
