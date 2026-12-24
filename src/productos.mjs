@@ -60,8 +60,8 @@ export const productos = [
   },
   {
     titulo: 'Claybar/pads, descontaminantes férricos, ácidos automotrices y solventes',
-    descripcion: 'Descontaminadores de TODO tipo de contaminación para TODO el exterior, con opciones Vonixx.',
-    seo: 'Clay bar, barra de arcilla, descontaminante férrico, removedor de manchas de agua, chapopote y savia.',
+    descripcion: 'Descontaminadores de TODO tipo de contaminación para TODO el exterior, con opciones Vonixx. También todo para restaurar faros.',
+    seo: 'Clay bar, barra de arcilla, descontaminante férrico, removedor de manchas de agua, chapopote y savia. Restauración de faros opacos o amarillentos.',
     enlace: 'https://meli.la/1xXK5FY',
   },
   {

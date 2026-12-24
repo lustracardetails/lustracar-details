@@ -234,23 +234,17 @@ document.querySelectorAll('[data-resenas]').forEach((sec) => {
   }));
 })();
 
-// Aviso "desliza hacia abajo" en servicios con video: se quita al llegar a las fotos e info
+// Aviso "desliza para ver video" en servicios con video: se quita al llegar al video
 (() => {
   const aviso = document.querySelector('.aviso-desliza');
   const video = document.querySelector('.servicio-video');
-  if (!aviso || !video) return;
-  let destino = video.nextElementSibling;
-  while (destino && destino === aviso) destino = destino.nextElementSibling;
-  if (!destino || !('IntersectionObserver' in window)) return;
-  let visto = false;
+  if (!aviso || !video || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver((entradas) => {
-    entradas.forEach((e) => {
-      const yaPaso = e.isIntersecting || e.boundingClientRect.top < 0;
-      if (yaPaso) { visto = true; aviso.classList.remove('activo'); setTimeout(() => { aviso.hidden = true; }, 300); io.disconnect(); }
-    });
-  }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
-  aviso.hidden = false;
-  requestAnimationFrame(() => { if (!visto) aviso.classList.add('activo'); });
-  io.observe(destino);
-  aviso.addEventListener('click', () => destino.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    const llego = entradas.some((e) => e.isIntersecting || e.boundingClientRect.top < 0);
+    if (!llego) { aviso.hidden = false; requestAnimationFrame(() => aviso.classList.add('activo')); return; }
+    aviso.classList.remove('activo');
+    setTimeout(() => { aviso.hidden = true; }, 300);
+    io.disconnect();
+  }, { threshold: 0, rootMargin: '0px 0px -130px 0px' });
+  io.observe(video);
 })();

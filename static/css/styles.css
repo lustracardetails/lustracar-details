@@ -844,16 +844,27 @@ body.visor-abierto .float-stack { display: none; }
 .servicio-video figcaption { margin-top: 8px; font-size: 0.92rem; font-weight: 600; }
 @media (max-width: 719px) { .servicio-video { margin-inline: auto; } }
 
-/* aviso "desliza hacia abajo" en servicios con video */
+/* aviso "desliza para ver video" en servicios con video: no es botón, se quita al llegar al video */
 .aviso-desliza {
-  position: fixed; left: 50%; bottom: 26px; z-index: 55; transform: translate(-50%, 12px);
-  display: inline-flex; align-items: center; gap: 6px; max-width: calc(100vw - 96px); white-space: nowrap;
-  padding: 9px 13px; border: 0; border-radius: 999px; cursor: pointer;
-  background: var(--text, #f6f5f3); color: #111; font: inherit; font-size: 0.84rem; font-weight: 700; line-height: 1.2;
+  position: fixed; left: 50%; bottom: 26px; z-index: 55; transform: translate(-50%, 12px); pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: 4px; width: max-content; max-width: 190px; margin: 0;
+  padding: 10px 14px 12px; border: 3px solid #111; border-radius: 10px; outline: 2px solid #fff;
+  background: #fff; color: #111; font-size: 0.95rem; font-weight: 800; line-height: 1.2; text-align: center; text-shadow: none;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5); opacity: 0; transition: opacity 0.3s, transform 0.3s;
 }
+.aviso-desliza[hidden] { display: none; }
 .aviso-desliza.activo { opacity: 1; transform: translate(-50%, 0); }
-@media (max-width: 370px) { .aviso-desliza { left: calc(50% - 40px); font-size: 0.78rem; } }
-.aviso-desliza span { animation: aviso-rebote 1.4s ease-in-out infinite; }
-@keyframes aviso-rebote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+.aviso-desliza svg { display: block; animation: aviso-rebote 1.1s ease-in-out infinite; }
+@keyframes aviso-rebote { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(6px); } }
 #fotos-servicio { scroll-margin-top: 130px; }
+
+/* Tarjetas del catálogo un poco más pequeñas (misma información) */
+.catalogo-grid { gap: 12px; }
+.producto-img { width: 96px; flex-basis: 96px; min-height: 0; padding: 6px; }
+.producto-img img { height: 120px; }
+.producto-copy { padding: 11px 12px; }
+.producto-copy h2 { font-size: .94rem; line-height: 1.25; margin-bottom: 4px; }
+.producto-copy p { font-size: .82rem; line-height: 1.35; margin-bottom: 5px; }
+.producto-copy .producto-seo { font-size: .75rem; line-height: 1.35; margin-bottom: 8px; }
+.producto-link { padding: 6px 12px; }
+@media (max-width: 360px) { .producto-img { width: 84px; flex-basis: 84px; } }

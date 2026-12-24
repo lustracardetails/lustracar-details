@@ -437,7 +437,7 @@ function heroMedia(imagen, alt) {
   return `<picture><source media="(max-width: 719px)" srcset="/assets/${movil}" width="900" height="1200">${base}</picture>`;
 }
 
-function hero({ imagen, alt, eyebrow, h1, lead, titulo = '', ctas, extra = '', cls = '', lateral = '', trasTitulo = '' }) {
+function hero({ imagen, alt, eyebrow, h1, lead, titulo = '', ctas, extra = '', cls = '', lateral = '', trasTitulo = '', trasTexto = '' }) {
   return `<section class="hero ${cls}">
   <div class="hero-media">${heroMedia(imagen, alt)}</div>
   ${lateral}
@@ -445,7 +445,7 @@ function hero({ imagen, alt, eyebrow, h1, lead, titulo = '', ctas, extra = '', c
     ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}
     ${titulo
       ? `<p class="hero-titulo">${esc(titulo)}</p><h1 class="hero-sub">${esc(h1)}</h1>`
-      : `<h1>${esc(h1)}</h1>${trasTitulo}${lead ? lead.split(/\n\s*\n/).map((t) => `<p class="lead">${tpl(t.trim())}</p>`).join('') : ''}`}
+      : `<h1>${esc(h1)}</h1>${trasTitulo}${lead ? lead.split(/\n\s*\n/).map((t) => `<p class="lead">${tpl(t.trim())}</p>`).join('') : ''}${trasTexto}`}
     <div class="cta-row">${ctas}</div>
     ${extra}
   </div>
@@ -501,7 +501,11 @@ function paginaServicio(s) {
     ? `<figure class="servicio-video"><video controls playsinline preload="none" width="720" height="1280" poster="/assets/videos/${vid.archivo}-poster.webp?v=${verA(`videos/${vid.archivo}-poster.webp`)}" aria-label="${esc(vid.titulo)}"><source src="/assets/videos/${vid.archivo}.mp4?v=${verA(`videos/${vid.archivo}.mp4`)}" type="video/mp4"></video><figcaption>${esc(vid.titulo)}</figcaption></figure>`
     : '';
   const trasTitulo = fotos.length >= 2 || vid
-    ? `<div class="cta-row cta-row--titulo">${waBtn('Cotizar a domicilio vía WhatsApp')}</div>${videoHtml}${fotos.length >= 2 ? `<div class="hero-carrusel hero-carrusel--servicio" id="fotos-servicio">${carruselTrabajo(fotos)}</div>` : ''}${vid ? `<button type="button" class="aviso-desliza" hidden>Desliza para ver fotos e info <span aria-hidden="true">↓</span></button>` : ''}`
+    ? `<div class="cta-row cta-row--titulo">${waBtn('Cotizar a domicilio vía WhatsApp')}</div>${fotos.length >= 2 ? `<div class="hero-carrusel hero-carrusel--servicio" id="fotos-servicio">${carruselTrabajo(fotos)}</div>` : ''}`
+    : '';
+  // Servicios con video: botón → carrusel → texto → video, con un aviso fijo que se quita al llegar al video
+  const trasTexto = vid
+    ? `${videoHtml}<p class="aviso-desliza" hidden>Desliza para ver video de instalación <svg aria-hidden="true" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M4.5 13 12 20.5 19.5 13"/></svg></p>`
     : '';
   const extraChip = s.esExtra
     ? `<p class="chip">Tratamiento adicional: se contrata como complemento de un servicio de detallado</p>`
@@ -514,6 +518,7 @@ ${hero({
   h1: s.h1,
   lead: s.lead,
   trasTitulo,
+  trasTexto,
   ctas: `${waBtn('Cotizar a domicilio vía WhatsApp')}`,
   extra: extraChip,
   cls: 'hero--servicio',
