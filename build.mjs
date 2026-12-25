@@ -1198,7 +1198,7 @@ ${productos.map((p) => `<p><strong>${esc(p.titulo)}.</strong> ${esc(p.descripcio
     </div>
   </div>
 </div>
-<script src="/js/productos.js?v=${ver('js/productos.js')}" defer></script>`;
+<script src="/js/productos.js?v=${ver('js/productos.js')}" data-indice="/js/productos-indice.json?v=${ver('js/productos-indice.json')}" defer></script>`;
   const lista = {
     '@type': 'CollectionPage',
     '@id': `${BASE}${url}#catalogo`,
