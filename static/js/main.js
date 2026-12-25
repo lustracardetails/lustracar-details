@@ -233,18 +233,3 @@ document.querySelectorAll('[data-resenas]').forEach((sec) => {
     if (sig) sig.querySelectorAll('img[loading="lazy"]').forEach((im) => { im.loading = 'eager'; });
   }));
 })();
-
-// Aviso "desliza para ver video" en servicios con video: se quita al llegar al video
-(() => {
-  const aviso = document.querySelector('.aviso-desliza');
-  const video = document.querySelector('.servicio-video');
-  if (!aviso || !video || !('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver((entradas) => {
-    const llego = entradas.some((e) => e.isIntersecting || e.boundingClientRect.top < 0);
-    if (!llego) { aviso.hidden = false; requestAnimationFrame(() => aviso.classList.add('activo')); return; }
-    aviso.classList.remove('activo');
-    setTimeout(() => { aviso.hidden = true; }, 300);
-    io.disconnect();
-  }, { threshold: 0, rootMargin: '0px 0px -130px 0px' });
-  io.observe(video);
-})();

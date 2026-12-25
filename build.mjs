@@ -503,10 +503,8 @@ function paginaServicio(s) {
   const trasTitulo = fotos.length >= 2 || vid
     ? `<div class="cta-row cta-row--titulo">${waBtn('Cotizar a domicilio vía WhatsApp')}</div>${fotos.length >= 2 ? `<div class="hero-carrusel hero-carrusel--servicio" id="fotos-servicio">${carruselTrabajo(fotos)}</div>` : ''}`
     : '';
-  // Servicios con video: botón → carrusel → texto → video, con un aviso fijo que se quita al llegar al video
-  const trasTexto = vid
-    ? `${videoHtml}<p class="aviso-desliza" hidden>Desliza para ver video de instalación <svg aria-hidden="true" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M4.5 13 12 20.5 19.5 13"/></svg></p>`
-    : '';
+  // Servicios con video: botón → carrusel → texto → video (sin aviso flotante)
+  const trasTexto = videoHtml;
   const extraChip = s.esExtra
     ? `<p class="chip">Tratamiento adicional: se contrata como complemento de un servicio de detallado</p>`
     : '';
