@@ -437,12 +437,12 @@ function heroMedia(imagen, alt) {
   return `<picture><source media="(max-width: 719px)" srcset="/assets/${movil}" width="900" height="1200">${base}</picture>`;
 }
 
-function hero({ imagen, alt, eyebrow, h1, lead, titulo = '', ctas, extra = '', cls = '', lateral = '', trasTitulo = '', trasTexto = '' }) {
+function hero({ imagen, alt, eyebrow, h1, lead, titulo = '', ctas, extra = '', cls = '', lateral = '', sobreTitulo = '', trasTitulo = '', trasTexto = '' }) {
   return `<section class="hero ${cls}">
   <div class="hero-media">${heroMedia(imagen, alt)}</div>
   ${lateral}
   <div class="wrap hero-content">
-    ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}
+    ${sobreTitulo}${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}
     ${titulo
       ? `<p class="hero-titulo">${esc(titulo)}</p><h1 class="hero-sub">${esc(h1)}</h1>`
       : `<h1>${esc(h1)}</h1>${trasTitulo}${lead ? lead.split(/\n\s*\n/).map((t) => `<p class="lead">${tpl(t.trim())}</p>`).join('') : ''}${trasTexto}`}
@@ -500,8 +500,10 @@ function paginaServicio(s) {
   const videoHtml = vid
     ? `<figure class="servicio-video"><video controls playsinline preload="none" width="720" height="1280" poster="/assets/videos/${vid.archivo}-poster.webp?v=${verA(`videos/${vid.archivo}-poster.webp`)}" aria-label="${esc(vid.titulo)}"><source src="/assets/videos/${vid.archivo}.mp4?v=${verA(`videos/${vid.archivo}.mp4`)}" type="video/mp4"></video><figcaption>${esc(vid.titulo)}</figcaption></figure>`
     : '';
+  // En TODAS las páginas de servicio el botón de WhatsApp va arriba del título, en el espacio que quedaba vacío
+  const sobreTitulo = `<div class="cta-row cta-row--titulo">${waBtn('Cotizar a domicilio vía WhatsApp')}</div>`;
   const trasTitulo = fotos.length >= 2 || vid
-    ? `<div class="cta-row cta-row--titulo">${waBtn('Cotizar a domicilio vía WhatsApp')}</div>${fotos.length >= 2 ? `<div class="hero-carrusel hero-carrusel--servicio" id="fotos-servicio">${carruselTrabajo(fotos)}</div>` : ''}`
+    ? `${fotos.length >= 2 ? `<div class="hero-carrusel hero-carrusel--servicio" id="fotos-servicio">${carruselTrabajo(fotos)}</div>` : ''}`
     : '';
   // Servicios con video: botón → carrusel → texto → video (sin aviso flotante)
   const trasTexto = videoHtml;
@@ -515,11 +517,12 @@ ${hero({
   eyebrow: s.eyebrow,
   h1: s.h1,
   lead: s.lead,
+  sobreTitulo,
   trasTitulo,
   trasTexto,
   ctas: `${waBtn('Cotizar a domicilio vía WhatsApp')}`,
   extra: extraChip,
-  cls: 'hero--servicio',
+  cls: 'hero--servicio hero--wa-arriba',
 })}
 ${breadcrumbNav(crumbs)}
 <div class="wrap layout-servicio">

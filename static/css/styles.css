@@ -834,7 +834,8 @@ body.visor-abierto .float-stack { display: none; }
 .ba-instrucciones { color: var(--text, #f6f5f3); font-weight: 700; font-size: 1.08rem; margin: 6px 0 22px; max-width: 52ch; }
 
 /* Carrusel de fotos en las páginas de servicio (debajo del título) */
-.cta-row--titulo { margin: 14px 0 16px; }
+.cta-row--titulo { margin: 0 0 12px; }
+.hero--wa-arriba { padding-top: 12px; }
 .hero-carrusel--servicio { margin: 0 0 18px; }
 .hero-carrusel--servicio .carrusel { --slide: 36vw; }
 @media (min-width: 720px) { .hero-carrusel--servicio .carrusel { --slide: 190px; } }
