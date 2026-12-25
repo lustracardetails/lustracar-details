@@ -177,11 +177,11 @@ const V = {
    ],
    [
     "5 años de duración",
-    "$14,350"
+    "$13,000"
    ],
    [
     "7 años de duración",
-    "$16,850"
+    "$15,350"
    ]
   ],
   "extras": "extras-elite"
@@ -395,7 +395,7 @@ const V = {
   "etiqueta": "PAQUETE PREMIUM",
   "titulo": "Detallado y Protección Premium:<br>Solo Exterior",
   "corto": "Premium: Solo Exterior",
-  "duracion": "Servicio hecho en 5 a 6 horas",
+  "duracion": "Servicio hecho en 4 a 5 horas",
   "fotos": [
    "img/43-bmw-m4-espuma.webp",
    "img/22-rueda-espuma.webp",
