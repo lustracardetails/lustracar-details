@@ -1154,12 +1154,11 @@ function paginaProductos() {
   ];
   const tarjetas = productos
     .map(
-      (p) => `<article class="producto-card">
+      (p) => `<article class="producto-card" data-busca="${esc(`${p.descripcion} ${p.seo}`)}">
   <div class="producto-img"><img src="/assets/${p.imagen}" alt="${esc(p.titulo)} para detallado automotriz" loading="lazy" decoding="async"></div>
   <div class="producto-copy">
     <h2>${esc(p.titulo)}</h2>
-    <p>${esc(p.descripcion)}</p>
-    <p class="producto-seo">${esc(p.seo)}</p>
+    <p>${esc(p.resumen)}</p>
     <a class="producto-link" href="${esc(p.enlace)}" target="_blank" rel="sponsored noopener" aria-label="Ver catálogo: ${esc(p.titulo)}">Ver catálogo <span aria-hidden="true">↗</span></a>
   </div>
 </article>`
@@ -1193,6 +1192,9 @@ ${tarjetas}
     <div class="narrow">
       <p class="texto-seo">Productos de detailing, productos para lavar carros y productos de detallado automotriz que usamos y recomendamos: shampoo y jabón para carro, ceras, selladores y recubrimientos cerámicos, pulimentos, microfibras, abrillantadores de llantas y plásticos, limpiadores de interiores, vidrios y piel, y máquinas como hidrolavadoras, pulidoras, aspiradoras y limpiadoras a vapor. Todo en Mercado Libre, con envío a todo México.</p>
       ${faqBlock(faqs)}
+      <details class="faq-item catalogo-detalle"><summary>Más información de cada categoría</summary><div class="faq-a">
+${productos.map((p) => `<p><strong>${esc(p.titulo)}.</strong> ${esc(p.descripcion)} ${esc(p.seo)}</p>`).join('\n')}
+      </div></details>
     </div>
   </div>
 </div>

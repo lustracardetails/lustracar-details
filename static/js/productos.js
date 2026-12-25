@@ -24,7 +24,7 @@
   const status = document.querySelector('.catalogo-estado');
   const empty = document.querySelector('.catalogo-vacio');
   const cards = [...document.querySelectorAll('.producto-card')];
-  const texts = cards.map((c) => c.querySelector('.producto-copy').textContent);
+  const texts = cards.map((c) => `${c.querySelector('.producto-copy').textContent} ${c.dataset.busca || ''}`);
 
   function filter() {
     let visible = 0;
