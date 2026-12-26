@@ -140,10 +140,10 @@ main:focus{outline:none}
 @media(max-width:420px){.lema{font-size:.6rem;letter-spacing:.03em}.nav button{padding:0 10px;font-size:.8rem}.top img{height:42px}}
 .vista:not(.v-inicio) h1{font-size:clamp(1.05rem,4.4vw,1.3rem);line-height:1.25;margin-bottom:8px}.vista:not(.v-inicio) .etq{font-size:.66rem;margin-bottom:4px}
 /* Aviso fijo abajo al centro, solo en los paquetes con precio; se quita al llegar al precio */
-.aviso-precio{position:fixed;z-index:30;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:12px;min-height:50px;padding:9px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.85);background:rgba(165,43,49,.62);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75);font:700 clamp(.9rem,3.9vw,1rem)/1.2 var(--font);white-space:nowrap;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:opacity .2s,visibility .2s}
+.aviso-precio{position:fixed;z-index:30;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:clamp(10px,3.6vw,16px);min-height:66px;padding:13px clamp(14px,5vw,24px);border-radius:20px;border:1px solid rgba(255,255,255,.85);background:rgba(165,43,49,.62);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75);font:700 clamp(1rem,4.9vw,1.25rem)/1.2 var(--font);white-space:nowrap;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:opacity .2s,visibility .2s}
 .aviso-precio[hidden]{display:none}
 .aviso-precio.fuera{opacity:0;visibility:hidden;pointer-events:none}
-.aviso-precio svg{width:20px;height:26px;flex:none;overflow:visible;animation:baja 1.1s ease-in-out infinite}
+.aviso-precio svg{width:26px;height:34px;flex:none;overflow:visible;animation:baja 1.1s ease-in-out infinite}
 .aviso-precio path{fill:#ff3d45;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
 @keyframes baja{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
 @media(prefers-reduced-motion:reduce){.aviso-precio svg{animation:none}}
@@ -273,7 +273,7 @@ const avisoPrecio=document.getElementById('aviso-precio');let vigia=null;
 function activarAviso(){
  if(vigia)vigia.disconnect();
  const x=document.getElementById('precio');avisoPrecio.hidden=!x;if(!x)return;
- vigia=new IntersectionObserver(es=>{const e=es[es.length-1];avisoPrecio.classList.toggle('fuera',e.isIntersecting||e.boundingClientRect.top<0)},{rootMargin:'0px 0px -90px 0px'});
+ vigia=new IntersectionObserver(es=>{const e=es[es.length-1];avisoPrecio.classList.toggle('fuera',e.isIntersecting||e.boundingClientRect.top<0)},{rootMargin:'0px 0px -106px 0px'});
  vigia.observe(x);
 }
 avisoPrecio.onclick=()=>{const x=document.getElementById('precio');if(!x)return;x.scrollIntoView({behavior:quieto?'auto':'smooth',block:'start'});x.setAttribute('tabindex','-1');x.focus({preventScroll:true})};
