@@ -188,19 +188,19 @@ const V = {
   "precioTitulo": "PRECIO DEL PAQUETE SEGÚN DURACIÓN DEL RECUBRIMIENTO CERÁMICO",
   "precios": [
    [
-    "1 año de duración",
+    "1 año de protección",
     "$7,850"
    ],
    [
-    "2 años de duración",
+    "2 años de protección",
     "$9,650"
    ],
    [
-    "5 años de duración",
+    "5 años de protección",
     "$13,000"
    ],
    [
-    "7 años de duración",
+    "7 años de protección",
     "$15,350"
    ]
   ],
