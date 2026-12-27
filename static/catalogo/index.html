@@ -63,6 +63,7 @@ p{margin:0 0 10px}
 .opc>svg{width:28px;height:28px;flex:none;color:#fff}
 .opc span{flex:1}
 .opc small{display:block;font-weight:400;color:var(--muted);font-size:.88rem;margin-top:4px}
+.opc.paq small{font-size:.8rem;font-weight:500}
 .opc>.flecha{width:30px;height:30px;padding:7px;border-radius:50%;background:var(--red)}
 .opc .num{flex:none;align-self:stretch;display:grid;place-items:center;width:30px;padding-right:10px;border-right:1px solid rgba(255,255,255,.2);font-size:1.3rem;font-weight:800;line-height:1}
 .opc.roja{--c1:#bb3b42;--c2:#992329;--borde:#e58a8e;--canto:#641519}
@@ -249,7 +250,7 @@ const R={
  inicio(v){return `<h1 class="sr-only">${v.titulo}</h1>
   ${carrusel(FOTOS_WEB,'Fotos de nuestro trabajo. Desliza para ver más.')}
   <div class="lista">
-   ${boton('Detallado y Protección con Recubrimiento Cerámico: Instalado en exterior&nbsp;COMPLETO','elite-solo-exterior',{icon:'paqCeramico',cls:'paq',n:1})}
+   ${boton('Detallado y Protección con Recubrimiento Cerámico','elite-solo-exterior',{icon:'paqCeramico',cls:'paq',n:1,small:'Instalado en exterior COMPLETO'})}
    ${boton('Protección con PPF:<br>Zonas seleccionadas','ppf',{icon:'paqPpf',cls:'paq',n:2})}
    ${boton('Detallado y Protección:<br>Interior y Exterior','premium-interior-exterior',{icon:'paqCompleto',cls:'paq',n:3})}
    ${boton('Detallado y Protección:<br>Solo Interior','premium-solo-interior',{icon:'paqInterior',cls:'paq',n:4})}
