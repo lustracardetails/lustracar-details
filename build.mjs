@@ -452,6 +452,47 @@ function hero({ imagen, alt, eyebrow, h1, lead, titulo = '', ctas, extra = '', c
 </section>`;
 }
 
+// Iconos del catálogo: se leen de ahí para que la web y el catálogo usen siempre los mismos
+const catalogoHtml = fs.readFileSync(new URL('./static/catalogo/index.html', import.meta.url), 'utf8');
+const iconoCatalogo = (k, cls = '') => {
+  const m = catalogoHtml.match(new RegExp(`^ ${k}:'(.*?)',?$`, 'm'));
+  if (!m) throw new Error(`No existe el icono "${k}" en el catálogo`);
+  return `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${m[1]}</svg>`;
+};
+// Icono de cada paso, en el mismo orden que "proceso" en src/servicios.mjs
+const ICONOS_PASOS = {
+  interiores: ['seat', 'seat', 'bottle', 'shield'],
+  exteriores: ['car', 'brush', 'wheel', 'polish'],
+  pulido: ['car', 'polish', 'polish'],
+  ceramico: ['car', 'polish', 'shield', 'seat'],
+  ppf: ['pantalla', 'film', 'drop', 'paqPpf', 'shield', 'spark'],
+  faros: ['headlight', 'shield'],
+  motor: ['engine', 'shield'],
+  vestiduras: ['seat', 'bottle', 'brush', 'drop', 'spark'],
+};
+const verMas = `<span class="ver"><span class="ver-a">Ver más información</span><span class="ver-c">Ocultar información</span>${iconoCatalogo('down', 'mas')}</span>`;
+
+// Proceso paso a paso con el mismo formato que los paquetes del catálogo: título del paso y botón "Ver más información".
+// La última tarjeta guarda el resto de la información del servicio (importante para Google: no quitar).
+function procesoServicio(s) {
+  const iconos = ICONOS_PASOS[s.key] || [];
+  if (iconos.length !== s.proceso.length) throw new Error(`Faltan iconos para los pasos de "${s.key}"`);
+  const pasos = s.proceso.map((p, i) => `<details class="paso"><summary>${iconoCatalogo(iconos[i])}<div class="tit"><h3><span class="n">${String(i + 1).padStart(2, '0')} /</span> ${esc(p.t)}</h3>${p.lista ? `<ul class="piezas">${p.lista.map(([ic, t]) => `<li>${iconoCatalogo(ic)}<span>${esc(t)}</span></li>`).join('')}</ul>` : ''}${verMas}</div></summary><div class="cuerpo"><p>${tpl(p.d)}</p></div></details>`);
+  return `<section class="wrap proceso" aria-labelledby="proceso-titulo">
+  <h2 id="proceso-titulo">Proceso paso a paso</h2>
+  <div class="proceso-lista">
+    ${pasos.join('\n    ')}
+    <details class="paso paso--info"><summary>${iconoCatalogo('check')}<div class="tit"><p class="paso-titulo">Qué incluye, para quién es y beneficios</p>${verMas}</div></summary><div class="cuerpo prose">
+      <section><h2>En qué consiste</h2>${tpl(s.queEs)}${s.seo ? `<p class="texto-seo">${tpl(s.seo)}</p>` : ''}</section>
+      <section><h2>¿Para quién es?</h2>${tpl(s.paraQuien)}</section>
+      <section id="incluye"><h2>¿Qué incluye?</h2><ul class="lista-check">${s.incluye.map((i) => `<li>${tpl(i)}</li>`).join('')}</ul></section>
+      <section><h2>Beneficios</h2><ul class="lista-check">${s.beneficios.map((i) => `<li>${tpl(i)}</li>`).join('')}</ul></section>
+      ${s.nota ? `<aside class="nota">${tpl(s.nota)}</aside>` : ''}
+    </div></details>
+  </div>
+</section>`;
+}
+
 function faqBlock(faqs, titulo = 'Preguntas frecuentes') {
   return `<section class="faq" aria-labelledby="faq-titulo">
   <h2 id="faq-titulo">${titulo}</h2>
@@ -524,20 +565,10 @@ ${hero({
   extra: extraChip,
   cls: 'hero--servicio hero--wa-arriba',
 })}
+${procesoServicio(s)}
 ${breadcrumbNav(crumbs)}
 <div class="wrap layout-servicio">
   <article class="prose">
-    <details class="mas-info">
-      <summary>Más información del servicio</summary>
-      <section><h2>Proceso paso a paso</h2><ol class="pasos">${s.proceso
-        .map((p) => `<li><strong>${esc(p.t)}.</strong> ${tpl(p.d)}</li>`)
-        .join('')}</ol></section>
-      <section><h2>En qué consiste</h2>${tpl(s.queEs)}${s.seo ? `<p class="texto-seo">${tpl(s.seo)}</p>` : ''}</section>
-      <section><h2>¿Para quién es?</h2>${tpl(s.paraQuien)}</section>
-      <section id="incluye"><h2>¿Qué incluye?</h2><ul class="lista-check">${s.incluye.map((i) => `<li>${tpl(i)}</li>`).join('')}</ul></section>
-      <section><h2>Beneficios</h2><ul class="lista-check">${s.beneficios.map((i) => `<li>${tpl(i)}</li>`).join('')}</ul></section>
-      ${s.nota ? `<aside class="nota">${tpl(s.nota)}</aside>` : ''}
-    </details>
     ${faqBlock(s.faqs)}
   </article>
   <aside class="sidebar" aria-label="Cotización">
