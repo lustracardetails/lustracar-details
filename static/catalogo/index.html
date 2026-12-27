@@ -58,10 +58,15 @@ p{margin:0 0 10px}
 .opc span{flex:1}
 .opc small{display:block;font-weight:400;color:var(--muted);font-size:.88rem;margin-top:4px}
 .opc .flecha{width:18px;height:18px;flex:none;color:var(--muted)}
-.opc.paq{border:1.5px solid #85878c;color:#fff}
-.opc.paq:hover{border-color:#b4b6ba}
-.opc.paq>svg:first-child{width:28px;height:28px}
-.opc.paq>svg,.opc.paq .flecha{color:#fff}
+/* Paquetes de la página inicial: con relieve, número y flecha en círculo para que se vean como botones */
+.lista:has(>.paq){gap:14px}
+.opc.paq{border:1.5px solid #85878c;color:#fff;padding:14px 12px;background:linear-gradient(#303236,#1f2023);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 0 #55575c,0 9px 16px rgba(0,0,0,.45);transition:transform .1s,box-shadow .1s,border-color .15s;-webkit-tap-highlight-color:transparent}
+.opc.paq:hover{border-color:#b4b6ba;background:linear-gradient(#383a3f,#26272b)}
+.opc.paq:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 #55575c,0 2px 5px rgba(0,0,0,.45)}
+.opc.paq .num{flex:none;align-self:stretch;display:grid;place-items:center;width:30px;padding-right:10px;border-right:1px solid rgba(255,255,255,.2);font-size:1.3rem;font-weight:800;line-height:1}
+.opc.paq>svg{width:28px;height:28px;color:#fff}
+.opc.paq>.flecha{width:30px;height:30px;padding:7px;border-radius:50%;background:var(--red);color:#fff}
+@media(max-width:350px){.opc.paq{gap:8px;padding:13px 10px}.opc.paq .num{width:23px;padding-right:8px}.opc.paq>svg{width:25px;height:25px}.opc.paq>.flecha{width:26px;height:26px;padding:6px}}
 .opc.roja{background:var(--red);border-color:#fff}
 .opc.roja:hover{background:var(--red2)}
 .opc.roja>svg,.opc.roja .flecha{color:#fff}
@@ -232,7 +237,7 @@ document.getElementById('aviso-pie').textContent=AVISO;
 const FOTOS_WEB=/*FOTOS_CARRUSEL*/[];
 const rastro=[];let actual=null;let ultimoIndiceExtras='extras';
 
-const boton=(texto,a,o={})=>`<button type="button" class="opc ${o.cls||''}" data-a="${a}">${ico(o.icon||'check')}<span>${texto}${o.small?`<small>${o.small}</small>`:''}</span>${ico('arrow','flecha')}</button>`;
+const boton=(texto,a,o={})=>`<button type="button" class="opc ${o.cls||''}" data-a="${a}">${o.n?`<b class="num">${o.n}</b>`:''}${ico(o.icon||'check')}<span>${texto}${o.small?`<small>${o.small}</small>`:''}</span>${ico('arrow','flecha')}</button>`;
 const tarjeta=(t)=>`<section class="tarj"><div class="cab">${ico(t.icon||'check')}<div>${t.titulo?`<h2>${t.titulo}</h2>`:''}<p>${t.texto}</p></div></div></section>`;
 // Las fotos van dos veces seguidas para que la vuelta no se note, y al revés para que entren en orden por la izquierda.
 const carrusel=(fotos,alt,cls='')=>{if(!fotos.length)return '';const fila=(oculta)=>[...fotos].reverse().map(([f,t])=>`<figure${oculta?' aria-hidden="true"':''}><img src="${f}" alt="${oculta?'':t}" loading="lazy" decoding="async"></figure>`).join('');return `<div class="carr${cls}" data-carr role="group" aria-label="${alt}"><div class="carr-pista">${fila(false)}${fila(true)}</div></div>`};
@@ -247,11 +252,11 @@ const R={
  inicio(v){return `<h1 class="sr-only">${v.titulo}</h1>
   ${carrusel(FOTOS_WEB,'Fotos de nuestro trabajo. Desliza para ver más.')}
   <div class="lista">
-   ${boton('Detallado con Recubrimiento Cerámico: Instalado en exterior&nbsp;COMPLETO','elite-solo-exterior',{icon:'paqCeramico',cls:'paq'})}
-   ${boton('Protección con PPF:<br>Zonas seleccionadas','ppf',{icon:'paqPpf',cls:'paq'})}
-   ${boton('Detallado y Protección:<br>Interior y Exterior','premium-interior-exterior',{icon:'paqCompleto',cls:'paq'})}
-   ${boton('Detallado y Protección:<br>Solo Interior','premium-solo-interior',{icon:'paqInterior',cls:'paq'})}
-   ${boton('Detallado y Protección:<br>Solo Exterior','premium-solo-exterior',{icon:'paqExterior',cls:'paq'})}
+   ${boton('Detallado con Recubrimiento Cerámico: Instalado en exterior&nbsp;COMPLETO','elite-solo-exterior',{icon:'paqCeramico',cls:'paq',n:1})}
+   ${boton('Protección con PPF:<br>Zonas seleccionadas','ppf',{icon:'paqPpf',cls:'paq',n:2})}
+   ${boton('Detallado y Protección:<br>Interior y Exterior','premium-interior-exterior',{icon:'paqCompleto',cls:'paq',n:3})}
+   ${boton('Detallado y Protección:<br>Solo Interior','premium-solo-interior',{icon:'paqInterior',cls:'paq',n:4})}
+   ${boton('Detallado y Protección:<br>Solo Exterior','premium-solo-exterior',{icon:'paqExterior',cls:'paq',n:5})}
   </div>
   <div class="lista">
    ${boton('Ver TODOS los productos que usamos para realizar los servicios','productos',{cls:'sec'})}
