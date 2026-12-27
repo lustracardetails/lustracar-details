@@ -183,7 +183,7 @@ main:focus{outline:none}
 <footer><b>LUSTRACAR DETAILS</b><span id="aviso-pie"></span></footer>
 <button class="aviso-precio" id="aviso-precio" type="button" hidden><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M6.5 1.5h7v12h5L10 24.5 1.5 13.5h5z"/></svg><span>Desliza para ver precio</span><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M6.5 1.5h7v12h5L10 24.5 1.5 13.5h5z"/></svg></button>
 <div class="sr" aria-live="polite" id="anuncio"></div>
-<script src="data.js?v=8e431953"></script>
+<script src="data.js?v=4db891bd"></script>
 <script>
 {
 const I={
@@ -249,7 +249,7 @@ const R={
  inicio(v){return `<h1 class="sr-only">${v.titulo}</h1>
   ${carrusel(FOTOS_WEB,'Fotos de nuestro trabajo. Desliza para ver más.')}
   <div class="lista">
-   ${boton('Detallado con Recubrimiento Cerámico: Instalado en exterior&nbsp;COMPLETO','elite-solo-exterior',{icon:'paqCeramico',cls:'paq',n:1})}
+   ${boton('Detallado y Protección con Recubrimiento Cerámico: Instalado en exterior&nbsp;COMPLETO','elite-solo-exterior',{icon:'paqCeramico',cls:'paq',n:1})}
    ${boton('Protección con PPF:<br>Zonas seleccionadas','ppf',{icon:'paqPpf',cls:'paq',n:2})}
    ${boton('Detallado y Protección:<br>Interior y Exterior','premium-interior-exterior',{icon:'paqCompleto',cls:'paq',n:3})}
    ${boton('Detallado y Protección:<br>Solo Interior','premium-solo-interior',{icon:'paqInterior',cls:'paq',n:4})}
@@ -274,7 +274,7 @@ const R={
   ${v.elige?tarjeta(ELIGE):''}${tarjeta(v.gratis?{...AGREGA,texto:AGREGA.texto.replace(/El importe se .*?; no se vende/,'No se vende')}:AGREGA)}
   <section class="precio"><p class="etq">PRECIO ADICIONAL AL PAQUETE</p><p class="extra-precio${v.gratis?' es-gratis':''}">${v.precio}</p></section>
   <div class="lista">${boton(v.ver.texto,v.ver.a,{icon:'bottle'})}${boton('Volver al índice de extras','@extras',{cls:'sec',icon:'left'})}${regresar()}</div>`},
- ceramicosElite(v){return `${cab(v)}<div class="prods">${v.productos.map(([m,n,d,f])=>`<article class="prod"><div class="foto"><img src="${f}" alt="${n} de Dimension Car Care" loading="lazy"></div><div class="txt"><div class="marca">${m}</div><h2>${n}</h2><small>${d}</small></div></article>`).join('')}</div>${tarjeta(v.tarjeta)}<div class="lista">${boton('Volver a Detallado con Recubrimiento Cerámico','elite-solo-exterior',{cls:'sec',icon:'left'})}${regresar()}</div>`},
+ ceramicosElite(v){return `${cab(v)}<div class="prods">${v.productos.map(([m,n,d,f])=>`<article class="prod"><div class="foto"><img src="${f}" alt="${n} de Dimension Car Care" loading="lazy"></div><div class="txt"><div class="marca">${m}</div><h2>${n}</h2><small>${d}</small></div></article>`).join('')}</div>${tarjeta(v.tarjeta)}<div class="lista">${boton('Volver a Detallado y Protección con Recubrimiento Cerámico','elite-solo-exterior',{cls:'sec',icon:'left'})}${regresar()}</div>`},
  indiceProductos(v){return `${cab(v)}<section class="tarj"><h2>${v.tarjeta.titulo}</h2><p>${v.tarjeta.texto}</p></section><div class="lista">${v.categorias.map(([t,a])=>boton(t,a,{icon:'bottle'})).join('')}</div><div class="lista">${regresar()}</div>`},
  indiceCeramicos(v){return `${cab(v)}${tarjeta({icon:'shield',titulo:v.tarjeta.titulo,texto:v.tarjeta.texto})}<div class="lista">${v.categorias.map(([t,a])=>boton(t,a,{icon:'bottle'})).join('')}</div><div class="lista">${boton('Ver todos los productos por categoría','productos',{cls:'sec'})}${regresar()}</div>`},
  categoria(v){return `${cab(v)}<section class="tarj"><h2>Uso en el servicio</h2><p>${v.uso}</p></section><div class="prods">${v.productos.map(([n,f])=>`<article class="prod"><div class="foto"><img src="${f}" alt="${n}" loading="lazy"></div><div class="txt"><h2>${n}</h2></div></article>`).join('')}</div>
