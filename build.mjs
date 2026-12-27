@@ -570,7 +570,7 @@ ${hero({
   trasTexto,
   ctas: `${waBtn('Cotizar a domicilio vía WhatsApp')}`,
   extra: extraChip,
-  cls: 'hero--servicio hero--wa-arriba',
+  cls: `hero--servicio hero--wa-arriba${s.fondo ? ' hero--foto' : ''}`,
 })}
 ${procesoServicio(s)}
 ${breadcrumbNav(crumbs)}

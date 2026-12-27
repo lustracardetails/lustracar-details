@@ -918,6 +918,20 @@ body.visor-abierto .float-stack { display: none; }
 .ben svg { width: 28px; height: 28px; flex: none; color: var(--accent-text); }
 .ben-nota { margin: 0; color: var(--muted); font-size: .95rem; }
 @media (min-width: 960px) { .ben { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 28px; } }
-/* Fondo del cerámico: encuadre para que se vea completo el frasco */
-.hero-img[src*="fondo-ceramico"] { object-position: 14% 50%; }
-@media (max-width: 719px) { .hero-img[src*="fondo-ceramico"] { object-position: 37% 50%; } }
+/* Portada con la foto completa de fondo: no se estira a todo lo alto y acompaña al bajar (servicios con "fondo") */
+.hero--foto { overflow: clip; }
+.hero--foto .hero-media picture {
+  position: sticky; top: 128px; width: 100%; height: 133.4vw; margin-top: 130px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 24%, #000 84%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 24%, #000 84%, transparent);
+}
+.hero--foto::after { background: rgba(18, 19, 20, 0.6); }
+@media (min-width: 720px) {
+  .hero--foto .hero-media picture {
+    top: 97px; width: 54%; height: min(72vw, calc(100vh - 110px)); margin: 0 0 0 auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%);
+    mask-image: linear-gradient(90deg, transparent, #000 40%);
+  }
+  .hero--foto .hero-img { -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent); mask-image: linear-gradient(180deg, #000 78%, transparent); }
+  .hero--foto::after { background: rgba(18, 19, 20, 0.5); }
+}

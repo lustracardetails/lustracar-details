@@ -245,8 +245,8 @@ export const servicios = [
     imagen: 'servicio-ceramico.webp',
     imagenAlt: 'Aplicación de recubrimiento cerámico sobre la pintura roja de un carro',
     // Fondo de la página (la tarjeta del inicio sigue usando "imagen")
-    fondo: 'fondo-ceramico.webp',
-    fondoAlt: 'Frasco de recubrimiento cerámico Dimension Car Care 9H+ frente a un auto blanco que se está puliendo',
+    fondo: 'fondo-ceramico-7h.webp',
+    fondoAlt: 'Frasco de recubrimiento cerámico Dimension Car Care 7H+ frente a una BMW X3 gris',
     // Sinónimos y frases de búsqueda (SEO): van al schema.
     alias: ['Cerámico para carro', 'Tratamiento cerámico automotriz', 'Nano cerámico para auto', 'Protección cerámica de pintura de vehículo'],
     esExtra: false,
