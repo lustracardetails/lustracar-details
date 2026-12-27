@@ -201,7 +201,7 @@ const V = {
    ],
    [
     "7 años de protección",
-    "$15,350"
+    "$16,550"
    ]
   ],
   "extras": "extras-elite"
