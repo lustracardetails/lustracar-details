@@ -131,8 +131,12 @@ const V = {
       "Rines"
      ],
      [
-      "vidrios",
-      "Vidrios y faros"
+      "glass",
+      "Vidrios"
+     ],
+     [
+      "headlight",
+      "Faros"
      ],
      [
       "defensa",
@@ -141,10 +145,6 @@ const V = {
      [
       "detalles",
       "Detalles exteriores"
-     ],
-     [
-      "engine",
-      "Motor"
      ]
     ]
    }
@@ -242,8 +242,8 @@ const V = {
    },
    {
     "icon": "wheel",
-    "title": "Protección cerámica de 4 meses en llantas y 10 meses en todos los plásticos, gomas exteriores y motor.",
-    "body": "<b>En llantas:</b> hidratador, abrillantador y protector con base cerámica de <b>4 meses de duración</b>. <b>En todos los plásticos y gomas exteriores, tolvas, defensas, guarda limpiaparabrisas y motor:</b> protector con base cerámica de <b>10 meses de duración</b>, con repelencia al agua y ayuda frente a rayos UV, resequedad, tierra y contaminación."
+    "title": "Protección cerámica de 4 meses en llantas y 10 meses en todos los plásticos y gomas exteriores.",
+    "body": "<b>En llantas:</b> hidratador, abrillantador y protector con base cerámica de <b>4 meses de duración</b>. <b>En todos los plásticos y gomas exteriores, tolvas, defensas y guarda limpiaparabrisas:</b> protector con base cerámica de <b>10 meses de duración</b>, con repelencia al agua y ayuda frente a rayos UV, resequedad, tierra y contaminación."
    },
    {
     "icon": "polish",
@@ -455,8 +455,8 @@ const V = {
    },
    {
     "icon": "wheel",
-    "title": "Protección cerámica de 4 meses en llantas y 10 meses en todos los plásticos, gomas exteriores y motor.",
-    "body": "<b>En llantas:</b> hidratador, abrillantador y protector con base cerámica de <b>4 meses de duración</b>. <b>En todos los plásticos y gomas exteriores, tolvas, defensas, guarda limpiaparabrisas y motor:</b> protector con base cerámica de <b>10 meses de duración</b>, con repelencia al agua y ayuda frente a rayos UV, resequedad, tierra y contaminación."
+    "title": "Protección cerámica de 4 meses en llantas y 10 meses en todos los plásticos y gomas exteriores.",
+    "body": "<b>En llantas:</b> hidratador, abrillantador y protector con base cerámica de <b>4 meses de duración</b>. <b>En todos los plásticos y gomas exteriores, tolvas, defensas y guarda limpiaparabrisas:</b> protector con base cerámica de <b>10 meses de duración</b>, con repelencia al agua y ayuda frente a rayos UV, resequedad, tierra y contaminación."
    },
    {
     "icon": "polish",
