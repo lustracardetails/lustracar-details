@@ -547,55 +547,55 @@ const V = {
     "headlight",
     "Faros delanteros",
     "",
-    "$1,950"
+    "$2,300"
    ],
    [
     "faroTrasero",
     "Faros traseros",
     "",
-    "$1,450"
+    "$1,700"
    ],
    [
     "quemacocos",
     "Quemacocos",
     "",
-    "$2,200"
+    "$2,600"
    ],
    [
     "pantalla",
     "Pantallas interiores",
     "",
-    "$950"
+    "$1,100"
    ],
    [
     "consola",
     "Negro piano interior",
     "Molduras de cualquier tamaño",
-    "$1,400"
+    "$1,650"
    ],
    [
     "puerta",
     "Negro piano exterior",
     "Molduras de cualquier tamaño",
-    "$1,350"
+    "$1,600"
    ],
    [
     "espejo",
     "Espejos y retrovisores",
     "",
-    "$650"
+    "$750"
    ],
    [
     "manija",
     "Insignias y cavidades de manijas",
     "",
-    "$700"
+    "$800"
    ]
   ],
   "kit": {
    "titulo": "Kit completo",
    "texto": "Todas las zonas",
-   "precio": "$10,000"
+   "precio": "$11,350"
   },
   "ver": {
    "texto": "Ver los productos que usamos",
@@ -1096,55 +1096,55 @@ const V = {
     "headlight",
     "Faros delanteros",
     "",
-    "$1,950"
+    "$2,300"
    ],
    [
     "faroTrasero",
     "Faros traseros",
     "",
-    "$1,450"
+    "$1,700"
    ],
    [
     "quemacocos",
     "Quemacocos",
     "",
-    "$2,200"
+    "$2,600"
    ],
    [
     "pantalla",
     "Pantallas interiores",
     "",
-    "$950"
+    "$1,100"
    ],
    [
     "consola",
     "Negro piano interior",
     "Molduras de cualquier tamaño",
-    "$1,400"
+    "$1,650"
    ],
    [
     "puerta",
     "Negro piano exterior",
     "Molduras de cualquier tamaño",
-    "$1,350"
+    "$1,600"
    ],
    [
     "espejo",
     "Espejos y retrovisores",
     "",
-    "$650"
+    "$750"
    ],
    [
     "manija",
     "Insignias y cavidades de manijas",
     "",
-    "$700"
+    "$800"
    ]
   ],
   "kit": {
    "titulo": "Kit completo",
    "texto": "Todas las zonas",
-   "precio": "$10,000"
+   "precio": "$11,350"
   },
   "ver": {
    "texto": "Ver los productos que usamos",
