@@ -122,15 +122,54 @@ const V = {
     "title": "Recubrimiento cerámico de 1, 2, 5 o 7 años de duración instalado en el exterior COMPLETO.",
     "body": "<b>Excepto llantas.</b> Aporta brillo espejo, repelencia al agua, protección UV y barrera frente a contaminación ambiental. Ayuda frente a lluvia ácida y residuos de heces de ave, resina, insectos y depósitos minerales. Reduce la adherencia de polvo, tierra y lodo, facilita el lavado y ayuda a reducir la fricción y los microrayones durante el mantenimiento.",
     "lista": [
-     "Pintura y postes",
-     "Rines",
-     "Vidrios y faros",
-     "Plásticos y gomas de ventana",
-     "Parrilla, cromos e insignias",
-     "Marcos de puerta y entrepuertas",
-     "Placas y escapes",
-     "Cavidades de manijas",
-     "Bahía y marco del motor"
+     [
+      "carroceria",
+      "Pintura y postes"
+     ],
+     [
+      "wheel",
+      "Rines"
+     ],
+     [
+      "glass",
+      "Vidrios"
+     ],
+     [
+      "headlight",
+      "Faros"
+     ],
+     [
+      "parrilla",
+      "Parrilla"
+     ],
+     [
+      "defensa",
+      "Plásticos y gomas"
+     ],
+     [
+      "puerta",
+      "Marcos y entrepuertas"
+     ],
+     [
+      "insignia",
+      "Cromos e insignias"
+     ],
+     [
+      "placa",
+      "Placas"
+     ],
+     [
+      "escape",
+      "Escapes"
+     ],
+     [
+      "manija",
+      "Cavidades de manijas"
+     ],
+     [
+      "engine",
+      "Bahía y marco del motor"
+     ]
     ]
    }
   ],

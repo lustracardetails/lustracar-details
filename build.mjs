@@ -1264,11 +1264,24 @@ function copyDir(src, dst) {
   }
 }
 
+/** El catálogo de paquetes usa las mismas fotos, en el mismo orden, que el carrusel de la página principal. */
+function ponerFotosEnCatalogo() {
+  const f = path.join(DIST, 'catalogo/index.html');
+  const html = fs.readFileSync(f, 'utf8');
+  const marca = '/*FOTOS_CARRUSEL*/[]';
+  if (!html.includes(marca)) throw new Error('Falta la marca de fotos en static/catalogo/index.html');
+  const fotos = carrusel
+    .filter((c) => exists(`carrusel/${c.archivo}.webp`))
+    .map((c) => [`/assets/carrusel/${c.archivo}${exists(`carrusel/${c.archivo}-480.webp`) ? '-480' : ''}.webp`, esc(c.alt)]);
+  fs.writeFileSync(f, html.replace(marca, () => JSON.stringify(fotos).replace(/</g, '\\u003c')));
+}
+
 function build() {
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(DIST, { recursive: true });
   copyDir(path.join(ROOT, 'static'), DIST);
   copyDir(ASSETS, path.join(DIST, 'assets'));
+  ponerFotosEnCatalogo();
 
   const paginas = [
     paginaInicio(),
