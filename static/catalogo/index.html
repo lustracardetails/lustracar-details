@@ -58,7 +58,9 @@ p{margin:0 0 10px}
 .opc span{flex:1}
 .opc small{display:block;font-weight:400;color:var(--muted);font-size:.88rem;margin-top:4px}
 .opc .flecha{width:18px;height:18px;flex:none;color:var(--muted)}
-.opc.paq{border-color:rgba(246,245,243,.55)}
+.opc.paq{background:rgba(165,43,49,.42);border-color:rgba(226,105,110,.75);color:#fff}
+.opc.paq:hover{background:rgba(165,43,49,.6);border-color:#fff}
+.opc.paq>svg,.opc.paq .flecha{color:#fff}.opc.paq small{color:#f0dcdc}
 .opc.roja{background:var(--red);border-color:#fff}
 .opc.roja:hover{background:var(--red2)}
 .opc.roja>svg,.opc.roja .flecha{color:#fff}
@@ -163,7 +165,7 @@ main:focus{outline:none}
 <footer><b>LUSTRACAR DETAILS</b><span id="aviso-pie"></span></footer>
 <button class="aviso-precio" id="aviso-precio" type="button" hidden><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M6.5 1.5h7v12h5L10 24.5 1.5 13.5h5z"/></svg><span>Desliza para ver precio</span><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M6.5 1.5h7v12h5L10 24.5 1.5 13.5h5z"/></svg></button>
 <div class="sr" aria-live="polite" id="anuncio"></div>
-<script src="data.js?v=23d632ec"></script>
+<script src="data.js?v=ac1586bc"></script>
 <script>
 {
 const I={
@@ -216,7 +218,7 @@ const R={
  inicio(v){return `<h1 class="sr-only">${v.titulo}</h1>
   ${carrusel(FOTOS_WEB,'Fotos de nuestro trabajo. Desliza para ver más.')}
   <div class="lista">
-   ${boton('Paquete de Recubrimiento Cerámico:&nbsp;Solo&nbsp;Exterior<br>(1, 2, 5 o 7 años de duración)','elite-solo-exterior',{icon:'shield',cls:'paq'})}
+   ${boton('Paquete de Recubrimiento Cerámico:&nbsp;Solo&nbsp;Exterior<br>(1, 2, 5 o 7 años de protección)','elite-solo-exterior',{icon:'shield',cls:'paq'})}
    ${boton('Protección con PPF:<br>Zonas seleccionadas','ppf',{icon:'film',cls:'paq',small:'Cotización personalizada con tu asesor'})}
    ${boton('Detallado y Protección Premium:<br>Interior y Exterior','premium-interior-exterior',{icon:'shield',cls:'paq'})}
    ${boton('Detallado y Protección Premium:<br>Solo Interior','premium-solo-interior',{icon:'shield',cls:'paq'})}

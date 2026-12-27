@@ -69,7 +69,7 @@ const V = {
   "id": "elite-solo-exterior",
   "tipo": "paquete",
   "etiqueta": "RECUBRIMIENTO CERÁMICO",
-  "titulo": "Paquete de Recubrimiento Cerámico:<br>Solo Exterior<br>(1, 2, 5 o 7 años de duración)",
+  "titulo": "Paquete de Recubrimiento Cerámico:<br>Solo Exterior<br>(1, 2, 5 o 7 años de protección)",
   "corto": "Recubrimiento Cerámico: Solo Exterior",
   "fotos": [
    "img/56-ceramico-aplicador.webp",
