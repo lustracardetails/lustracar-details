@@ -547,55 +547,55 @@ const V = {
     "headlight",
     "Faros delanteros",
     "",
-    "$2,300"
+    "$2,500"
    ],
    [
     "faroTrasero",
     "Faros traseros",
     "",
-    "$1,700"
+    "$1,850"
    ],
    [
     "quemacocos",
     "Quemacocos",
     "",
-    "$2,600"
+    "$2,800"
    ],
    [
     "pantalla",
     "Pantallas interiores",
     "",
-    "$1,100"
+    "$1,200"
    ],
    [
     "consola",
     "Negro piano interior",
     "Molduras de cualquier tamaño",
-    "$1,650"
+    "$1,800"
    ],
    [
     "puerta",
     "Negro piano exterior",
     "Molduras de cualquier tamaño",
-    "$1,600"
+    "$1,700"
    ],
    [
     "espejo",
     "Espejos y retrovisores",
     "",
-    "$750"
+    "$800"
    ],
    [
     "manija",
     "Insignias y cavidades de manijas",
     "",
-    "$800"
+    "$850"
    ]
   ],
   "kit": {
    "titulo": "Kit completo",
    "texto": "Todas las zonas",
-   "precio": "$11,350"
+   "precio": "$12,000"
   },
   "ver": {
    "texto": "Ver los productos que usamos",
@@ -1096,55 +1096,55 @@ const V = {
     "headlight",
     "Faros delanteros",
     "",
-    "$2,300"
+    "$2,500"
    ],
    [
     "faroTrasero",
     "Faros traseros",
     "",
-    "$1,700"
+    "$1,850"
    ],
    [
     "quemacocos",
     "Quemacocos",
     "",
-    "$2,600"
+    "$2,800"
    ],
    [
     "pantalla",
     "Pantallas interiores",
     "",
-    "$1,100"
+    "$1,200"
    ],
    [
     "consola",
     "Negro piano interior",
     "Molduras de cualquier tamaño",
-    "$1,650"
+    "$1,800"
    ],
    [
     "puerta",
     "Negro piano exterior",
     "Molduras de cualquier tamaño",
-    "$1,600"
+    "$1,700"
    ],
    [
     "espejo",
     "Espejos y retrovisores",
     "",
-    "$750"
+    "$800"
    ],
    [
     "manija",
     "Insignias y cavidades de manijas",
     "",
-    "$800"
+    "$850"
    ]
   ],
   "kit": {
    "titulo": "Kit completo",
    "texto": "Todas las zonas",
-   "precio": "$11,350"
+   "precio": "$12,000"
   },
   "ver": {
    "texto": "Ver los productos que usamos",
