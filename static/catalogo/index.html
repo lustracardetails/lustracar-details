@@ -142,11 +142,13 @@ main:focus{outline:none}
 /* Aviso fijo abajo al centro, solo en los paquetes con precio; se quita al llegar al precio */
 .aviso-precio{position:fixed;z-index:30;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:clamp(10px,3.6vw,16px);min-height:66px;padding:13px clamp(14px,5vw,24px);border-radius:20px;border:1px solid rgba(255,255,255,.85);background:rgba(165,43,49,.62);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75);font:700 clamp(1rem,4.9vw,1.25rem)/1.2 var(--font);white-space:nowrap;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:opacity .2s,visibility .2s}
 .aviso-precio[hidden]{display:none}
+.aviso-precio{animation:rebota 1.7s infinite}
+@keyframes rebota{0%,100%{translate:0 0;animation-timing-function:cubic-bezier(.25,.6,.4,1)}40%{translate:0 -14px;animation-timing-function:cubic-bezier(.6,0,.75,.4)}72%{translate:0 0;animation-timing-function:cubic-bezier(.25,.6,.4,1)}86%{translate:0 -4px;animation-timing-function:cubic-bezier(.6,0,.75,.4)}}
 .aviso-precio.fuera{opacity:0;visibility:hidden;pointer-events:none}
 .aviso-precio svg{width:26px;height:34px;flex:none;overflow:visible;animation:baja 1.1s ease-in-out infinite}
 .aviso-precio path{fill:#ff3d45;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
 @keyframes baja{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
-@media(prefers-reduced-motion:reduce){.aviso-precio svg{animation:none}}
+@media(prefers-reduced-motion:reduce){.aviso-precio,.aviso-precio svg{animation:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -164,7 +166,7 @@ main:focus{outline:none}
 <footer><b>LUSTRACAR DETAILS</b><span id="aviso-pie"></span></footer>
 <button class="aviso-precio" id="aviso-precio" type="button" hidden><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M6.5 1.5h7v12h5L10 24.5 1.5 13.5h5z"/></svg><span>Desliza para ver precio</span><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M6.5 1.5h7v12h5L10 24.5 1.5 13.5h5z"/></svg></button>
 <div class="sr" aria-live="polite" id="anuncio"></div>
-<script src="data.js?v=282bc842"></script>
+<script src="data.js?v=05420fb5"></script>
 <script>
 {
 const I={
@@ -222,7 +224,7 @@ const R={
  inicio(v){return `<h1 class="sr-only">${v.titulo}</h1>
   ${carrusel(FOTOS_WEB,'Fotos de nuestro trabajo. Desliza para ver más.')}
   <div class="lista">
-   ${boton('Paquete de Recubrimiento Cerámico: Instalado en exterior&nbsp;COMPLETO','elite-solo-exterior',{icon:'paqCeramico',cls:'paq'})}
+   ${boton('Detallado con Recubrimiento Cerámico: Instalado en exterior&nbsp;COMPLETO','elite-solo-exterior',{icon:'paqCeramico',cls:'paq'})}
    ${boton('Protección con PPF:<br>Zonas seleccionadas','ppf',{icon:'paqPpf',cls:'paq',small:'Cotización personalizada con tu asesor'})}
    ${boton('Detallado y Protección:<br>Interior y Exterior','premium-interior-exterior',{icon:'paqCompleto',cls:'paq'})}
    ${boton('Detallado y Protección:<br>Solo Interior','premium-solo-interior',{icon:'paqInterior',cls:'paq'})}
@@ -249,7 +251,7 @@ const R={
   ${v.elige?tarjeta(ELIGE):''}${tarjeta(v.gratis?{...AGREGA,texto:AGREGA.texto.replace(/El importe se .*?; no se vende/,'No se vende')}:AGREGA)}
   <section class="precio"><p class="etq">PRECIO ADICIONAL AL PAQUETE</p><p class="extra-precio${v.gratis?' es-gratis':''}">${v.precio}</p></section>
   <div class="lista">${boton(v.ver.texto,v.ver.a,{icon:'bottle'})}${boton('Volver al índice de extras','@extras',{cls:'sec',icon:'left'})}${regresar()}</div>`},
- ceramicosElite(v){return `${cab(v)}<div class="prods">${v.productos.map(([m,n,d,f])=>`<article class="prod"><div class="foto"><img src="${f}" alt="${n} de Dimension Car Care" loading="lazy"></div><div class="txt"><div class="marca">${m}</div><h2>${n}</h2><small>${d}</small></div></article>`).join('')}</div>${tarjeta(v.tarjeta)}<div class="lista">${boton('Volver al Paquete de Recubrimiento Cerámico','elite-solo-exterior',{cls:'sec',icon:'left'})}${regresar()}</div>`},
+ ceramicosElite(v){return `${cab(v)}<div class="prods">${v.productos.map(([m,n,d,f])=>`<article class="prod"><div class="foto"><img src="${f}" alt="${n} de Dimension Car Care" loading="lazy"></div><div class="txt"><div class="marca">${m}</div><h2>${n}</h2><small>${d}</small></div></article>`).join('')}</div>${tarjeta(v.tarjeta)}<div class="lista">${boton('Volver a Detallado con Recubrimiento Cerámico','elite-solo-exterior',{cls:'sec',icon:'left'})}${regresar()}</div>`},
  indiceProductos(v){return `${cab(v)}<section class="tarj"><h2>${v.tarjeta.titulo}</h2><p>${v.tarjeta.texto}</p></section><div class="lista">${v.categorias.map(([t,a])=>boton(t,a,{icon:'bottle'})).join('')}</div><div class="lista">${regresar()}</div>`},
  indiceCeramicos(v){return `${cab(v)}${tarjeta({icon:'shield',titulo:v.tarjeta.titulo,texto:v.tarjeta.texto})}<div class="lista">${v.categorias.map(([t,a])=>boton(t,a,{icon:'bottle'})).join('')}</div><div class="lista">${boton('Ver todos los productos por categoría','productos',{cls:'sec'})}${regresar()}</div>`},
  categoria(v){return `${cab(v)}<section class="tarj"><h2>Uso en el servicio</h2><p>${v.uso}</p></section><div class="prods">${v.productos.map(([n,f])=>`<article class="prod"><div class="foto"><img src="${f}" alt="${n}" loading="lazy"></div><div class="txt"><h2>${n}</h2></div></article>`).join('')}</div>
