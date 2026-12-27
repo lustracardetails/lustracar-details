@@ -297,13 +297,15 @@ export const servicios = [
     palabraClave: 'recubrimiento cerámico para interiores Monterrey',
     titulo: 'Recubrimiento cerámico para interiores de auto en Monterrey',
     descripcion:
-      'Protección de interiores con recubrimiento cerámico en piel y plásticos de tu auto: ayuda contra manchas, rayos UV y desgaste. A domicilio en Monterrey.',
+      'Protección de interiores con recubrimiento cerámico en piel, plásticos y gomas: ayuda contra manchas, rayos UV y desgaste. A domicilio en Monterrey.',
     h1: 'Protección de interiores con recubrimiento cerámico en Monterrey',
     eyebrow: 'Cerámicos',
-    lead: "Recubrimiento cerámico de 1 a 7 años instalado en toda la piel y en todos los plásticos del interior.\n\nAyuda frente a agua, manchas, suciedad, contaminación, rayos UV y desgaste por uso diario, y facilita la limpieza y conservación de las superficies.",
-    resumen: 'Recubrimiento cerámico en piel y plásticos del interior. Ayuda frente a manchas, suciedad, rayos UV y desgaste por uso diario.',
+    lead: "Recubrimiento cerámico de 1 a 7 años instalado en la piel, los plásticos y las gomas del interior.\n\nAyuda frente a agua, manchas, suciedad, contaminación, rayos UV y desgaste por uso diario, y facilita la limpieza y conservación de las superficies.",
+    resumen: 'Recubrimiento cerámico en piel, plásticos y gomas del interior. Ayuda frente a manchas, suciedad, rayos UV y desgaste por uso diario.',
     imagen: 'servicio-ceramico-interiores.webp',
-    imagenAlt: 'Instalación de recubrimiento cerámico en el interior de un auto',
+    imagenAlt: 'Asientos de piel roja de un auto convertible, limpios y brillantes',
+    // Fotos del carrusel de esta página (archivos de carrusel.config.mjs)
+    fotos: ['47-interior-lexus', '41-interior-infiniti', '42-consola-infiniti', '34-interior-tesla', '28-pulido-negro-piano', '36-interior-tesla-2', '49-limpieza-tablero', '03-inyeccion-succion'],
     // Sinónimos y frases de búsqueda (SEO): van al schema.
     alias: ['Cerámico para interiores de auto', 'Cerámico para piel de carro', 'Cerámico para asientos de piel', 'Protección cerámica de plásticos interiores'],
     esExtra: false,
@@ -320,18 +322,18 @@ export const servicios = [
       nota: 'Beneficios según superficie y producto. El mantenimiento correcto conserva la protección.',
     },
     proceso: [
-      { t: "Limpieza y preparación de las superficies del interior", d: "Se limpian y preparan la piel y los plásticos del interior antes de instalar el recubrimiento." },
+      { t: "Limpieza y preparación de las superficies del interior", d: "Se limpian y preparan la piel, los plásticos y las gomas del interior antes de instalar el recubrimiento." },
       { t: "Recubrimiento cerámico en piel interior", d: "Recubrimiento en <b>toda la piel del interior</b>, con <b>Dimension Carcare o V-Leather de Vonixx</b>, según la opción seleccionada. <b>1, 2 o 7 años de duración.</b> No hay opción de 5 años para piel. Ayuda frente a agua, manchas, suciedad, contaminación, rayos UV y desgaste por uso diario. <b>No incluye pigmentación.</b>" },
-      { t: "Recubrimiento cerámico en plásticos interiores", d: "Recubrimiento <b>Dimension Carcare en todos los plásticos interiores</b>. Opciones de <b>1, 2, 5 o 7 años de duración</b>. Ayuda frente a manchas y suciedad y facilita la limpieza y conservación de las superficies." },
+      { t: "Recubrimiento cerámico en plásticos y gomas interiores", d: "Recubrimiento <b>Dimension Carcare en todos los plásticos y gomas interiores</b>. Opciones de <b>1, 2, 5 o 7 años de duración</b>. Ayuda frente a manchas y suciedad y facilita la limpieza y conservación de las superficies." },
     ],
     faqs: [
       {
         q: '¿En qué partes del interior se instala el recubrimiento cerámico?',
-        a: 'En toda la piel y en todos los plásticos del interior.',
+        a: 'En toda la piel, los plásticos y las gomas del interior.',
       },
       {
         q: '¿Cuánto dura el recubrimiento cerámico en interiores?',
-        a: 'En piel hay opciones de 1, 2 o 7 años. En plásticos interiores hay opciones de 1, 2, 5 o 7 años. El mantenimiento correcto conserva la protección.',
+        a: 'En piel hay opciones de 1, 2 o 7 años. En plásticos y gomas interiores hay opciones de 1, 2, 5 o 7 años. El mantenimiento correcto conserva la protección.',
       },
       {
         q: '¿El cerámico para piel cambia o repara el color de los asientos?',

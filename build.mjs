@@ -542,7 +542,8 @@ function paginaServicio(s) {
     { name: s.nombre, url },
   ];
   // Fotos del carrusel principal que corresponden a este servicio
-  const fotos = carrusel.filter((c) => c.servicio === s.key && exists(`carrusel/${c.archivo}.webp`));
+  const fotos = (s.fotos ? s.fotos.map((f) => carrusel.find((c) => c.archivo === f)).filter(Boolean) : carrusel.filter((c) => c.servicio === s.key))
+    .filter((c) => exists(`carrusel/${c.archivo}.webp`));
   const vid = videos[s.key] && exists(`videos/${videos[s.key].archivo}.mp4`) ? videos[s.key] : null;
   const videoHtml = vid
     ? `<figure class="servicio-video"><video controls playsinline preload="none" width="720" height="1280" poster="/assets/videos/${vid.archivo}-poster.webp?v=${verA(`videos/${vid.archivo}-poster.webp`)}" aria-label="${esc(vid.titulo)}"><source src="/assets/videos/${vid.archivo}.mp4?v=${verA(`videos/${vid.archivo}.mp4`)}" type="video/mp4"></video><figcaption>${esc(vid.titulo)}</figcaption></figure>`
