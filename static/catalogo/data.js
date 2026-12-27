@@ -71,7 +71,6 @@ const V = {
   "etiqueta": "RECUBRIMIENTO CERÁMICO",
   "titulo": "Paquete de Recubrimiento Cerámico:<br>Solo Exterior<br>(1, 2, 5 o 7 años de duración)",
   "corto": "Recubrimiento Cerámico: Solo Exterior",
-  "duracion": "Servicio hecho en 6 a 7 horas",
   "fotos": [
    "img/56-ceramico-aplicador.webp",
    "img/58-pulido-cofre-bmw.webp",
@@ -213,7 +212,6 @@ const V = {
   "etiqueta": "PAQUETE PREMIUM",
   "titulo": "Detallado y Protección Premium:<br>Interior y Exterior",
   "corto": "Premium: Interior y Exterior",
-  "duracion": "Servicio hecho en 6 a 7 horas",
   "fotos": [
    "img/27-espuma-camioneta.webp",
    "img/34-interior-tesla.webp",
@@ -337,7 +335,6 @@ const V = {
   "etiqueta": "PAQUETE PREMIUM",
   "titulo": "Detallado y Protección Premium:<br>Solo Interior",
   "corto": "Premium: Solo Interior",
-  "duracion": "Servicio hecho en 6 a 7 horas",
   "fotos": [
    "img/34-interior-tesla.webp",
    "img/03-inyeccion-succion.webp",
@@ -418,7 +415,6 @@ const V = {
   "etiqueta": "PAQUETE PREMIUM",
   "titulo": "Detallado y Protección Premium:<br>Solo Exterior",
   "corto": "Premium: Solo Exterior",
-  "duracion": "Servicio hecho en 4 a 5 horas",
   "fotos": [
    "img/43-bmw-m4-espuma.webp",
    "img/22-rueda-espuma.webp",
