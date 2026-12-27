@@ -110,7 +110,8 @@ details.proc .cuerpo{padding:0 16px 16px 58px;color:var(--muted)}
 .ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(min-width:640px){.ops{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .op{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
-.op small{display:block;color:var(--muted);font-size:.82rem;margin-bottom:4px}
+.op small{display:block;color:#fff;font-size:.95rem;font-weight:700;line-height:1.2;margin-bottom:8px}
+.op small strong{display:block;color:var(--ambar);font-size:1.4rem;font-weight:800;line-height:1.15}
 .op b{font-size:1.4rem}
 .gratis{display:inline-block;margin-top:2px;padding:3px 11px;border-radius:999px;background:#f2c14e;color:#1a1b1d;font-weight:800;font-size:.82rem;letter-spacing:.06em}
 .extra-precio.es-gratis{color:#ffd76a}
@@ -221,7 +222,7 @@ const R={
  inicio(v){return `<h1 class="sr-only">${v.titulo}</h1>
   ${carrusel(FOTOS_WEB,'Fotos de nuestro trabajo. Desliza para ver más.')}
   <div class="lista">
-   ${boton('Paquete de Recubrimiento Cerámico: Instalado en exterior&nbsp;COMPLETO<br>(1, 2, 5 o 7 años de protección)','elite-solo-exterior',{icon:'paqCeramico',cls:'paq'})}
+   ${boton('Paquete de Recubrimiento Cerámico: Instalado en exterior&nbsp;COMPLETO','elite-solo-exterior',{icon:'paqCeramico',cls:'paq'})}
    ${boton('Protección con PPF:<br>Zonas seleccionadas','ppf',{icon:'paqPpf',cls:'paq',small:'Cotización personalizada con tu asesor'})}
    ${boton('Detallado y Protección Premium:<br>Interior y Exterior','premium-interior-exterior',{icon:'paqCompleto',cls:'paq'})}
    ${boton('Detallado y Protección Premium:<br>Solo Interior','premium-solo-interior',{icon:'paqInterior',cls:'paq'})}
@@ -230,7 +231,7 @@ const R={
   <div class="lista">
    ${boton('Ver TODOS los productos que usamos para realizar los servicios','productos',{cls:'sec'})}
   </div>`},
- paquete(v){const precio=v.precios.length===1?`<p class="uno">${v.precios[0][1]}<span>MXN</span></p>`:`<div class="ops">${v.precios.map(([d,p])=>`<div class="op"><small>${d}</small><b>${p}</b><em>MXN</em></div>`).join('')}</div>`;
+ paquete(v){const precio=v.precios.length===1?`<p class="uno">${v.precios[0][1]}<span>MXN</span></p>`:`<div class="ops">${v.precios.map(([d,p])=>`<div class="op"><small>${d.replace(/^\d+ años?/,'<strong>$&</strong>')}</small><b>${p}</b><em>MXN</em></div>`).join('')}</div>`;
   return `${cab(v)}${fotosPaquete(v)}
   ${v.procedimientos.map((p,i)=>`<details class="tarj proc"><summary>${ico(p.icon)}<div class="tit"><h2><span class="n">${String(i+1).padStart(2,'0')} /</span> ${p.title}</h2>${p.lista?`<ul class="piezas n${p.lista.length}">${p.lista.map(([i,x])=>`<li>${ico(i)}<span>${x}</span></li>`).join('')}</ul>`:''}<span class="ver"><span class="ver-a">Ver más información</span><span class="ver-c">Ocultar información</span>${ico('down','mas')}</span></div></summary><div class="cuerpo"><p>${p.body}</p></div></details>`).join('')}
   ${v.verCeramicos?`<div class="lista">${boton(v.verCeramicos.texto,v.verCeramicos.a,{icon:'bottle'})}</div>`:''}
