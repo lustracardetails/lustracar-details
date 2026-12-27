@@ -73,23 +73,28 @@ const V = {
   "corto": "Recubrimiento Cerámico: Solo Exterior",
   "duracion": "Servicio hecho en 6 a 7 horas",
   "fotos": [
-   "img/04-ceramico-9h.webp",
-   "img/14-aplicacion-ceramico.webp",
+   "img/56-ceramico-aplicador.webp",
+   "img/58-pulido-cofre-bmw.webp",
    "img/53-bmw-m4-terminado.webp",
+   "img/04-ceramico-9h.webp",
    "img/02-pulido-cajuela.webp",
-   "img/33-ceramico-dimension.webp",
-   "img/27-espuma-camioneta.webp",
-   "img/13-pulido-lamparas.webp",
-   "img/20-aplicacion-ceramico-2.webp",
+   "img/57-ceramico-gotas-cofre.webp",
    "img/38-mercedes-amg.webp",
+   "img/13-pulido-lamparas.webp",
+   "img/14-aplicacion-ceramico.webp",
+   "img/27-espuma-camioneta.webp",
+   "img/59-pulido-bmw-reflejo.webp",
    "img/12-ceramico-7h.webp",
-   "img/45-pulido-amg.webp",
-   "img/31-ceramico-aplicador.webp",
    "img/39-rin-amg.webp",
+   "img/33-ceramico-dimension.webp",
+   "img/45-pulido-amg.webp",
+   "img/20-aplicacion-ceramico-2.webp",
+   "img/35-tesla-terminado.webp",
    "img/23-ceramico-frasco.webp",
+   "img/60-pulido-puerta-blanca.webp",
+   "img/31-ceramico-aplicador.webp",
    "img/05-pulido-cofre.webp",
-   "img/32-ceramico-aplicador-2.webp",
-   "img/35-tesla-terminado.webp"
+   "img/32-ceramico-aplicador-2.webp"
   ],
   "procedimientos": [
    {
@@ -341,8 +346,7 @@ const V = {
    "img/47-interior-lexus.webp",
    "img/28-pulido-negro-piano.webp",
    "img/42-consola-infiniti.webp",
-   "img/36-interior-tesla-2.webp",
-   "img/46-equipo-movil.webp"
+   "img/36-interior-tesla-2.webp"
   ],
   "procedimientos": [
    {
@@ -422,19 +426,18 @@ const V = {
    "img/08-motor-hibrido.webp",
    "img/27-espuma-camioneta.webp",
    "img/29-rin-cepillo.webp",
-   "img/06-pulido-faro.webp",
+   "img/44-pulido-aleron-amg.webp",
    "img/30-rin-espuma.webp",
-   "img/19-motor.webp",
-   "img/28-pulido-negro-piano.webp",
+   "img/38-mercedes-amg.webp",
    "img/24-rueda-espuma-2.webp",
    "img/16-camioneta-lavada.webp",
+   "img/19-motor.webp",
    "img/26-rueda-espuma-3.webp",
    "img/48-rin-bmw.webp",
    "img/39-rin-amg.webp",
+   "img/53-bmw-m4-terminado.webp",
    "img/40-rin-infiniti.webp",
    "img/54-rin-bmw-m4.webp",
-   "img/38-mercedes-amg.webp",
-   "img/53-bmw-m4-terminado.webp",
    "img/37-bmw-x1.webp"
   ],
   "procedimientos": [

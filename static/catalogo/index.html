@@ -45,6 +45,10 @@ p{margin:0 0 10px}
 .carr-pista{display:flex;width:max-content;will-change:transform}
 .carr-pista figure{margin:0 10px 0 0;flex:none;width:25vw;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--bg3)}
 @media(min-width:720px){.carr{margin:6px 0 18px}.carr-pista figure{width:140px}}
+/* Carrusel de cada paquete: mucho más pequeño */
+.carr.mini{margin-top:12px;margin-bottom:14px}
+.carr.mini figure{width:15vw;margin-right:7px;border-radius:8px}
+@media(min-width:720px){.carr.mini figure{width:76px}}
 .carr-pista img{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
@@ -161,7 +165,7 @@ main:focus{outline:none}
 <footer><b>LUSTRACAR DETAILS</b><span id="aviso-pie"></span></footer>
 <button class="aviso-precio" id="aviso-precio" type="button" hidden><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M6.5 1.5h7v12h5L10 24.5 1.5 13.5h5z"/></svg><span>Desliza para ver precio</span><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M6.5 1.5h7v12h5L10 24.5 1.5 13.5h5z"/></svg></button>
 <div class="sr" aria-live="polite" id="anuncio"></div>
-<script src="data.js?v=a868c8c8"></script>
+<script src="data.js?v=0e7bedb2"></script>
 <script>
 {
 const I={
@@ -202,7 +206,9 @@ const rastro=[];let actual=null;let ultimoIndiceExtras='extras';
 const boton=(texto,a,o={})=>`<button type="button" class="opc ${o.cls||''}" data-a="${a}">${ico(o.icon||'check')}<span>${texto}${o.small?`<small>${o.small}</small>`:''}</span>${ico('arrow','flecha')}</button>`;
 const tarjeta=(t)=>`<section class="tarj"><div class="cab">${ico(t.icon||'check')}<div>${t.titulo?`<h2>${t.titulo}</h2>`:''}<p>${t.texto}</p></div></div></section>`;
 // Las fotos van dos veces seguidas para que la vuelta no se note, y al revés para que entren en orden por la izquierda.
-const carrusel=(fotos,alt)=>{if(!fotos.length)return '';const fila=(oculta)=>[...fotos].reverse().map(([f,t])=>`<figure${oculta?' aria-hidden="true"':''}><img src="${f}" alt="${oculta?'':t}" loading="lazy" decoding="async"></figure>`).join('');return `<div class="carr" data-carr role="group" aria-label="${alt}"><div class="carr-pista">${fila(false)}${fila(true)}</div></div>`};
+const carrusel=(fotos,alt,cls='')=>{if(!fotos.length)return '';const fila=(oculta)=>[...fotos].reverse().map(([f,t])=>`<figure${oculta?' aria-hidden="true"':''}><img src="${f}" alt="${oculta?'':t}" loading="lazy" decoding="async"></figure>`).join('');return `<div class="carr${cls}" data-carr role="group" aria-label="${alt}"><div class="carr-pista">${fila(false)}${fila(true)}</div></div>`};
+// Fotos de cada paquete: las elige data.js y se toman del carrusel de la página principal. Si son pocas se repiten para llenar el ancho.
+const fotosPaquete=v=>{const f=(v.fotos||[]).map(x=>FOTOS_WEB.find(([u])=>u.includes('/'+x.replace(/^img\/|\.webp$/g,'')+'-480.'))).filter(Boolean);return carrusel(f.length&&f.length<12?[...f,...f]:f,'Fotos de este servicio. Desliza para ver más.',' mini')};
 const cab=(v)=>`${v.etiqueta?`<p class="etq">${v.etiqueta}</p>`:''}<h1>${v.titulo}</h1>`;
 const beneficios=(titulo,lista,nota)=>`<p class="sub">${titulo}</p><div class="ben">${lista.map(([i,t])=>`<div>${ico(i)}<span>${t}</span></div>`).join('')}</div><p class="nota">${nota}</p>`;
 const whatsapp=()=>`<a class="opc wa" href="https://wa.me/message/KRME7DKJA56XJ1" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg><span>Cotizar PPF a domicilio vía WhatsApp</span>${ico('arrow','flecha')}</a>`;
@@ -223,14 +229,14 @@ const R={
    ${boton('Ver TODOS los productos que usamos para realizar los servicios','productos',{cls:'sec'})}
   </div>`},
  paquete(v){const precio=v.precios.length===1?`<p class="uno">${v.precios[0][1]}<span>MXN</span></p>`:`<div class="ops">${v.precios.map(([d,p])=>`<div class="op"><small>${d}</small><b>${p}</b><em>MXN</em></div>`).join('')}</div>`;
-  return `${cab(v)}<p class="dur">${ico('clock')}${v.duracion}</p>
+  return `${cab(v)}${fotosPaquete(v)}<p class="dur">${ico('clock')}${v.duracion}</p>
   <div class="abrir"><p class="aviso-abrir">${ico('down')}Pulsa cada sección para ver toda su información.</p><button type="button" data-todo>Abrir todo</button></div>
   ${v.procedimientos.map((p,i)=>`<details class="tarj proc"><summary>${ico(p.icon)}<div class="tit"><h2><span class="n">${String(i+1).padStart(2,'0')} /</span> ${p.title}</h2>${p.lista?`<ul class="piezas n${p.lista.length}">${p.lista.map(([i,x])=>`<li>${ico(i)}<span>${x}</span></li>`).join('')}</ul>`:''}<span class="ver"><span class="ver-a">Ver más información</span><span class="ver-c">Ocultar información</span>${ico('down','mas')}</span></div></summary><div class="cuerpo"><p>${p.body}</p></div></details>`).join('')}
   ${v.verCeramicos?`<div class="lista">${boton(v.verCeramicos.texto,v.verCeramicos.a,{icon:'bottle'})}</div>`:''}
   ${beneficios(v.beneficiosTitulo,v.beneficios,v.nota)}
   <section class="precio" id="precio"><p class="etq">${v.precioTitulo}</p>${precio}</section>
   <div class="lista">${boton('Agregar un extra opcional al paquete',v.extras,{cls:'roja'})}${boton('Ver TODOS los productos que usamos para realizar este servicio','productos',{icon:'bottle'})}${regresar()}</div>`},
- ppf(v){return `${cab(v)}${v.tarjetas.map(t=>`<section class="tarj"><div class="cab">${ico('film')}<div><h2>${t.titulo}</h2>${t.parrafos.map(p=>`<p>${p}</p>`).join('')}</div></div></section>`).join('')}
+ ppf(v){return `${cab(v)}${fotosPaquete(v)}${v.tarjetas.map(t=>`<section class="tarj"><div class="cab">${ico('film')}<div><h2>${t.titulo}</h2>${t.parrafos.map(p=>`<p>${p}</p>`).join('')}</div></div></section>`).join('')}
   <section class="tarj"><h2>${v.zonasTitulo}</h2><ul class="zonas">${v.zonas.map(z=>`<li>${ico('pin')}<span>${z}</span></li>`).join('')}</ul></section>
   <div class="lista">${whatsapp()}${boton(v.ver.texto,v.ver.a,{icon:'bottle'})}${v.tipo==='extraPpf'?boton('Volver al índice de extras','@extras',{cls:'sec',icon:'left'}):''}${regresar()}</div>`},
  indiceExtras(v){return `${cab(v)}${v.tarjetas.map(tarjeta).join('')}<div class="lista">${v.opciones.map(([i,t,a,g])=>boton(t,a,{icon:i,small:g?`<b class="gratis">${g}</b>`:''})).join('')}</div><div class="lista">${v.volver.map(([t,a])=>boton(t,a,{cls:'sec',icon:'left'})).join('')}${regresar()}</div>`},
@@ -286,7 +292,7 @@ function activarCarruseles(){
  clearInterval(precarga);
  const c=main.querySelector('[data-carr]');if(!c)return;
  const pista=c.firstElementChild,figs=[...pista.children],n=figs.length/2,vuelta=n*MS_POR_FOTO;
- const paso=()=>figs[0].getBoundingClientRect().width+10;
+ const paso=()=>figs[0].getBoundingClientRect().width+parseFloat(getComputedStyle(figs[0]).marginRight);
  const anim=pista.animate([{transform:'translateX(-50%)'},{transform:'translateX(0)'}],{duration:vuelta,iterations:Infinity,easing:'linear'});
  const mover=ms=>{anim.currentTime=((anim.currentTime+ms)%vuelta+vuelta)%vuelta};
  mover(c.clientWidth/paso()*MS_POR_FOTO);
