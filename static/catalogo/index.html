@@ -58,9 +58,9 @@ p{margin:0 0 10px}
 .opc span{flex:1}
 .opc small{display:block;font-weight:400;color:var(--muted);font-size:.88rem;margin-top:4px}
 .opc .flecha{width:18px;height:18px;flex:none;color:var(--muted)}
-.opc.paq{background:rgba(165,43,49,.42);border-color:#fff;color:#fff}
-.opc.paq:hover{background:rgba(165,43,49,.6);border-color:#fff}
-.opc.paq>svg,.opc.paq .flecha{color:#fff}.opc.paq small{color:#f0dcdc}
+.opc.paq{border-color:#fff;color:#fff}
+.opc.paq:hover{border-color:#fff}
+.opc.paq>svg,.opc.paq .flecha{color:#fff}
 .opc.roja{background:var(--red);border-color:#fff}
 .opc.roja:hover{background:var(--red2)}
 .opc.roja>svg,.opc.roja .flecha{color:#fff}
@@ -222,7 +222,6 @@ const R={
    ${boton('Detallado y Protección Premium:<br>Solo Exterior','premium-solo-exterior',{icon:'shield',cls:'paq'})}
   </div>
   <div class="lista">
-   ${boton('Agregar un extra opcional al paquete','extras',{cls:'roja'})}
    ${boton('Ver TODOS los productos que usamos para realizar los servicios','productos',{cls:'sec'})}
   </div>`},
  paquete(v){const precio=v.precios.length===1?`<p class="uno">${v.precios[0][1]}<span>MXN</span></p>`:`<div class="ops">${v.precios.map(([d,p])=>`<div class="op"><small>${d}</small><b>${p}</b><em>MXN</em></div>`).join('')}</div>`;
