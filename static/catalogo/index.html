@@ -240,7 +240,7 @@ const carrusel=(fotos,alt,cls='')=>{if(!fotos.length)return '';const fila=(ocult
 const fotosPaquete=v=>{const f=(v.fotos||[]).map(x=>FOTOS_WEB.find(([u])=>u.includes('/'+x.replace(/^img\/|\.webp$/g,'')+'-480.'))).filter(Boolean);return carrusel(f.length&&f.length<12?[...f,...f]:f,'Fotos de este servicio. Desliza para ver más.',' mini')};
 const cab=(v)=>`${v.etiqueta?`<p class="etq">${v.etiqueta}</p>`:''}<h1>${v.titulo}</h1>`;
 const beneficios=(titulo,lista,nota)=>`<p class="sub">${titulo}</p><div class="ben">${lista.map(([i,t])=>`<div>${ico(i)}<span>${t}</span></div>`).join('')}</div><p class="nota">${nota}</p>`;
-const whatsapp=()=>`<a class="opc wa" href="https://wa.me/message/KRME7DKJA56XJ1" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg><span>Cotizar PPF a domicilio vía WhatsApp</span>${ico('arrow','flecha')}</a>`;
+const whatsapp=()=>`<a class="opc wa" href="https://wa.me/message/KRME7DKJA56XJ1" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg><span>Volver a WhatsApp</span>${ico('arrow','flecha')}</a>`;
 const regresar=()=>boton('Regresar a página principal','inicio',{cls:'sec'});
 
 const R={
@@ -262,12 +262,14 @@ const R={
   ${v.verCeramicos?`<div class="lista">${boton(v.verCeramicos.texto,v.verCeramicos.a,{icon:'bottle'})}</div>`:''}
   ${beneficios(v.beneficiosTitulo,v.beneficios,v.nota)}
   <section class="precio" id="precio"><p class="etq">${v.precioTitulo}</p>${precio}</section>
+  <div class="lista">${whatsapp()}</div>
   <div class="lista">${boton('Agregar un extra opcional al paquete',v.extras,{cls:'roja'})}${boton('Ver TODOS los productos que usamos para realizar este servicio','productos',{icon:'bottle'})}${regresar()}</div>`},
  ppf(v){return `${cab(v)}${fotosPaquete(v)}
   <section class="precio ppf-precios"><p class="etq">${v.preciosTitulo}</p>
   <ul class="tarifas">${v.precios.map(([i,t,d,p])=>`<li>${ico(i)}<span>${t}${d?`<small>${d}</small>`:''}</span><b>${p}</b></li>`).join('')}</ul>
   <div class="kit">${ico('paqPpf')}<span>${v.kit.titulo}<small>${v.kit.texto}</small></span><b>${v.kit.precio}<em>MXN</em></b></div></section>
-  <div class="lista">${whatsapp()}${boton(v.ver.texto,v.ver.a,{icon:'bottle'})}${v.tipo==='extraPpf'?boton('Volver al índice de extras','@extras',{cls:'sec',icon:'left'}):''}${regresar()}</div>`},
+  <div class="lista">${whatsapp()}</div>
+  <div class="lista">${boton(v.ver.texto,v.ver.a,{icon:'bottle'})}${v.tipo==='extraPpf'?boton('Volver al índice de extras','@extras',{cls:'sec',icon:'left'}):''}${regresar()}</div>`},
  indiceExtras(v){return `${cab(v)}${v.tarjetas.map(tarjeta).join('')}<div class="lista">${v.opciones.map(([i,t,a,g])=>boton(t,a,{icon:i,small:g?`<b class="gratis">${g}</b>`:''})).join('')}</div><div class="lista">${v.volver.map(([t,a])=>boton(t,a,{cls:'sec',icon:'left'})).join('')}${regresar()}</div>`},
  extra(v){return `${cab(v)}
   ${v.incluye?tarjeta({icon:v.icon,titulo:'Qué incluye',texto:v.incluye}):''}
