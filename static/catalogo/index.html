@@ -259,8 +259,8 @@ const R={
 };
 R.extraPpf=R.ppf;
 
-// Enlaces directos con nombre nuevo; el enlace anterior sigue funcionando.
-const ENLACES={'recubrimiento-ceramico':'elite-solo-exterior'};
+// Enlaces directos con nombre nuevo; los enlaces anteriores siguen funcionando.
+const ENLACES={'recubrimiento-ceramico':'elite-solo-exterior','detallado-interior-exterior':'premium-interior-exterior','detallado-solo-interior':'premium-solo-interior','detallado-solo-exterior':'premium-solo-exterior'};
 const idDeEnlace=()=>{const h=location.hash.slice(1);return ENLACES[h]||h};
 const enlaceDe=id=>Object.keys(ENLACES).find(k=>ENLACES[k]===id)||id;
 function ir(id,{recordar=true,scroll=0}={}){
