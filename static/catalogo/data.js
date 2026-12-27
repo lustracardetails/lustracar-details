@@ -119,8 +119,19 @@ const V = {
    },
    {
     "icon": "shield",
-    "title": "Recubrimiento cerámico de 1, 2, 5 o 7 años de duración en TODAS las piezas del exterior (pintura, rines, vidrios, marcos de puerta, entrepuertas, todos los plásticos exteriores, postes, gomas de ventana, cromos, placas, insignias, parrilla, faros, escapes, cavidades de manijas, bahía y marco del motor).",
-    "body": "<b>Piezas donde se instala:</b> pintura, rines, vidrios, marcos de puerta, entrepuertas, todos los plásticos exteriores, postes, gomas de ventana, cromos, placas, insignias, parrilla, faros, escapes, cavidades de manijas, bahía y marco del motor.<br><b>Excepto llantas.</b> Aporta brillo espejo, repelencia al agua, protección UV y barrera frente a contaminación ambiental. Ayuda frente a lluvia ácida y residuos de heces de ave, resina, insectos y depósitos minerales. Reduce la adherencia de polvo, tierra y lodo, facilita el lavado y ayuda a reducir la fricción y los microrayones durante el mantenimiento."
+    "title": "Recubrimiento cerámico de 1, 2, 5 o 7 años de duración instalado en el exterior COMPLETO.",
+    "body": "<b>Excepto llantas.</b> Aporta brillo espejo, repelencia al agua, protección UV y barrera frente a contaminación ambiental. Ayuda frente a lluvia ácida y residuos de heces de ave, resina, insectos y depósitos minerales. Reduce la adherencia de polvo, tierra y lodo, facilita el lavado y ayuda a reducir la fricción y los microrayones durante el mantenimiento.",
+    "lista": [
+     "Pintura y postes",
+     "Rines",
+     "Vidrios y faros",
+     "Plásticos y gomas de ventana",
+     "Parrilla, cromos e insignias",
+     "Marcos de puerta y entrepuertas",
+     "Placas y escapes",
+     "Cavidades de manijas",
+     "Bahía y marco del motor"
+    ]
    }
   ],
   "verCeramicos": {

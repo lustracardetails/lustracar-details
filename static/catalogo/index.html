@@ -85,6 +85,10 @@ details.proc summary>svg{width:30px;height:30px;flex:none;color:var(--redtxt);ma
 details.proc summary .tit{flex:1}details.proc summary h2{margin:0}
 .ver{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border-radius:999px;border:1px solid rgba(226,105,110,.6);color:var(--redtxt);font-weight:700;font-size:.85rem}
 .ver .mas{width:16px;height:16px;color:currentColor}
+.piezas{list-style:none;margin:12px 0 4px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;font-size:.92rem;line-height:1.3}
+.piezas li{display:flex;gap:7px;align-items:flex-start}
+.piezas svg{width:17px;height:17px;flex:none;color:var(--redtxt);margin-top:1px}
+@media(min-width:640px){.piezas{grid-template-columns:repeat(3,minmax(0,1fr))}}
 details.proc .ver-c{display:none}details.proc[open] .ver-c{display:inline}details.proc[open] .ver-a{display:none}
 details.proc summary:hover .ver{background:rgba(165,43,49,.18)}
 .aviso-abrir{flex:1;display:flex;align-items:center;gap:8px;margin:0;color:var(--muted);font-size:.9rem}.aviso-abrir svg{width:18px;height:18px;flex:none;color:var(--redtxt)}
@@ -166,7 +170,7 @@ main:focus{outline:none}
 <footer><b>LUSTRACAR DETAILS</b><span id="aviso-pie"></span></footer>
 <button class="aviso-precio" id="aviso-precio" type="button" hidden><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M6.5 1.5h7v12h5L10 24.5 1.5 13.5h5z"/></svg><span>Desliza para ver precio</span><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M6.5 1.5h7v12h5L10 24.5 1.5 13.5h5z"/></svg></button>
 <div class="sr" aria-live="polite" id="anuncio"></div>
-<script src="data.js?v=3e4389c3"></script>
+<script src="data.js?v=0046380a"></script>
 <script>
 const PROMO=(sinAsientos)=>`<div class="promo"><p class="promo-t"><span class="pct" aria-hidden="true">%</span>Promoción: del 5% al 40% de descuento</p><p>El descuento depende del modelo y año de tu vehículo, ${sinAsientos?'':'el material de los asientos, '}cuántos paquetes agendes y la zona del servicio a domicilio.</p></div>`;
 const DESC=()=>`<div class="desc"><span class="pct" aria-hidden="true">%</span><span><b>¡Descuento disponible!</b> Del 5% al 40% de descuento.</span></div>`;
@@ -227,7 +231,7 @@ const R={
   const precio=v.precios.length===1?`<p class="uno">${v.precios[0][1]}<span>MXN</span></p>`:`<div class="ops">${v.precios.map(([d,p])=>`<div class="op"><small>${d}</small><b>${p}</b><em>MXN</em></div>`).join('')}</div>`;
   return `${cab(v)}<p class="dur">${ico('clock')}${v.duracion}</p>${promo?DESC():''}
   <div class="abrir"><p class="aviso-abrir">${ico('down')}Pulsa cada sección para ver toda su información.</p><button type="button" data-todo>Abrir todo</button></div>
-  ${v.procedimientos.map((p,i)=>`<details class="tarj proc"><summary>${ico(p.icon)}<div class="tit"><h2><span class="n">${String(i+1).padStart(2,'0')} /</span> ${p.title}</h2><span class="ver"><span class="ver-a">Ver más información</span><span class="ver-c">Ocultar información</span>${ico('down','mas')}</span></div></summary><div class="cuerpo"><p>${p.body}</p></div></details>`).join('')}
+  ${v.procedimientos.map((p,i)=>`<details class="tarj proc"><summary>${ico(p.icon)}<div class="tit"><h2><span class="n">${String(i+1).padStart(2,'0')} /</span> ${p.title}</h2>${p.lista?`<ul class="piezas">${p.lista.map(x=>`<li>${ico('pin')}<span>${x}</span></li>`).join('')}</ul>`:''}<span class="ver"><span class="ver-a">Ver más información</span><span class="ver-c">Ocultar información</span>${ico('down','mas')}</span></div></summary><div class="cuerpo"><p>${p.body}</p></div></details>`).join('')}
   ${v.verCeramicos?`<div class="lista">${boton(v.verCeramicos.texto,v.verCeramicos.a,{icon:'bottle'})}</div>`:''}
   ${beneficios(v.beneficiosTitulo,v.beneficios,v.nota)}
   <section class="precio" id="precio"><p class="etq">${v.precioTitulo}</p>${promo?'<p class="sin-desc">Precios sin descuento</p>':''}${precio}${promo?PROMO(/solo-exterior/.test(v.id)):''}</section>
