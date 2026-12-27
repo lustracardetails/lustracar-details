@@ -541,24 +541,62 @@ const V = {
    "img/51-plotter-ppf.webp",
    "img/25-ppf-marco.webp"
   ],
-  "tarjetas": [
-   {
-    "titulo": "Cotización personalizada con tu asesor",
-    "parrafos": [
-     "Elige las zonas del interior o exterior que quieres proteger. Contacta a tu asesor de Lustracar Details para cotizar el servicio según tu vehículo y las piezas seleccionadas.",
-     "Comparte la marca, modelo y año de tu vehículo, junto con fotografías de las zonas que te interesan."
-    ]
-   }
+  "preciosTitulo": "PRECIO POR ZONA (MXN)",
+  "precios": [
+   [
+    "headlight",
+    "Faros delanteros",
+    "",
+    "$1,950"
+   ],
+   [
+    "faroTrasero",
+    "Faros traseros",
+    "",
+    "$1,450"
+   ],
+   [
+    "quemacocos",
+    "Quemacocos",
+    "",
+    "$2,200"
+   ],
+   [
+    "pantalla",
+    "Pantallas interiores",
+    "",
+    "$950"
+   ],
+   [
+    "consola",
+    "Negro piano interior",
+    "Molduras de cualquier tamaño",
+    "$1,400"
+   ],
+   [
+    "puerta",
+    "Negro piano exterior",
+    "Molduras de cualquier tamaño",
+    "$1,350"
+   ],
+   [
+    "espejo",
+    "Espejos y retrovisores",
+    "",
+    "$650"
+   ],
+   [
+    "manija",
+    "Insignias y cavidades de manijas",
+    "",
+    "$700"
+   ]
   ],
-  "zonasTitulo": "Zonas donde instalamos PPF",
-  "zonas": [
-   "Molduras de cualquier tamaño en negro piano interior y exterior.",
-   "Insignias y cavidades de manijas.",
-   "Faros delanteros y traseros.",
-   "Quemacocos.",
-   "Pantallas interiores.",
-   "Espejos y retrovisores."
-  ],
+  "kit": {
+   "titulo": "Kit completo",
+   "texto": "Todas las zonas",
+   "precio": "$10,650"
+  },
   "ver": {
    "texto": "Ver los productos que usamos",
    "a": "productos"
@@ -1052,23 +1090,62 @@ const V = {
    "img/51-plotter-ppf.webp",
    "img/25-ppf-marco.webp"
   ],
-  "tarjetas": [
-   {
-    "titulo": "Cotización personalizada con tu asesor",
-    "parrafos": [
-     "El extra agregable de PPF por zonas del interior y exterior requiere cotización personal con tu asesor de Lustracar Details."
-    ]
-   }
+  "preciosTitulo": "PRECIO POR ZONA (MXN)",
+  "precios": [
+   [
+    "headlight",
+    "Faros delanteros",
+    "",
+    "$1,950"
+   ],
+   [
+    "faroTrasero",
+    "Faros traseros",
+    "",
+    "$1,450"
+   ],
+   [
+    "quemacocos",
+    "Quemacocos",
+    "",
+    "$2,200"
+   ],
+   [
+    "pantalla",
+    "Pantallas interiores",
+    "",
+    "$950"
+   ],
+   [
+    "consola",
+    "Negro piano interior",
+    "Molduras de cualquier tamaño",
+    "$1,400"
+   ],
+   [
+    "puerta",
+    "Negro piano exterior",
+    "Molduras de cualquier tamaño",
+    "$1,350"
+   ],
+   [
+    "espejo",
+    "Espejos y retrovisores",
+    "",
+    "$650"
+   ],
+   [
+    "manija",
+    "Insignias y cavidades de manijas",
+    "",
+    "$700"
+   ]
   ],
-  "zonasTitulo": "Zonas donde instalamos PPF",
-  "zonas": [
-   "Molduras de cualquier tamaño en negro piano interior y exterior.",
-   "Insignias y cavidades de manijas.",
-   "Faros traseros y delanteros.",
-   "Quemacocos.",
-   "Pantallas interiores.",
-   "Espejos y retrovisores."
-  ],
+  "kit": {
+   "titulo": "Kit completo",
+   "texto": "Todas las zonas",
+   "precio": "$10,650"
+  },
   "ver": {
    "texto": "Ver los productos que usamos",
    "a": "productos"
