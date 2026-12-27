@@ -253,9 +253,6 @@ const R={
    ${boton('Detallado y Protección:<br>Interior y Exterior','premium-interior-exterior',{icon:'paqCompleto',cls:'paq',n:3})}
    ${boton('Detallado y Protección:<br>Solo Interior','premium-solo-interior',{icon:'paqInterior',cls:'paq',n:4})}
    ${boton('Detallado y Protección:<br>Solo Exterior','premium-solo-exterior',{icon:'paqExterior',cls:'paq',n:5})}
-  </div>
-  <div class="lista">
-   ${boton('Ver TODOS los productos que usamos para realizar los servicios','productos',{cls:'sec'})}
   </div>`},
  paquete(v){const precio=v.precios.length===1?`<p class="uno">${v.precios[0][1]}<span>MXN</span></p>`:`<div class="ops">${v.precios.map(([d,p])=>`<div class="op"><small>${d.replace(/^\d+ años?/,'<strong>$&</strong>')}</small><b>${p}</b><em>MXN</em></div>`).join('')}</div>`;
   return `${cab(v)}${fotosPaquete(v)}
