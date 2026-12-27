@@ -107,11 +107,7 @@ details.proc .cuerpo{padding:0 16px 16px 58px;color:var(--muted)}
 
 .precio{background:linear-gradient(135deg,#2a1416,var(--bg2) 70%);border:1px solid rgba(226,105,110,.45);border-radius:14px;padding:16px;margin:18px 0 14px}
 .precio .etq{margin-bottom:10px}
-.promo{margin-top:14px;border:2px solid #f2c14e;border-radius:12px;padding:14px;background:linear-gradient(135deg,#a52b31,#6e1c20)}.promo p{margin:0;font-size:.88rem;line-height:1.45;color:#fff}.promo .promo-t{font-weight:800;font-size:1.08rem;margin-bottom:6px;display:flex;align-items:center;gap:10px}
 .precio:focus{outline:none}
-.pct{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f2c14e;color:#1a1b1d;font-weight:900;font-size:.95rem;flex:none}
-.sin-desc{display:inline-block;margin:0 0 12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg3);color:var(--ink);font-size:.8rem;font-weight:700}
-.desc{display:flex;align-items:center;gap:12px;margin:14px 0;padding:12px 14px;border-radius:12px;border:2px solid #f2c14e;background:linear-gradient(135deg,#a52b31,#6e1c20);color:#fff;text-decoration:none;font-size:.95rem;line-height:1.35}.desc b{color:#ffd76a;font-size:1.02rem}.desc small{display:block;margin-top:3px;font-size:.8rem;color:#f3e6e6}a.desc small{text-decoration:underline}
 .precio .uno{font-size:clamp(2rem,9vw,2.6rem);font-weight:800;line-height:1}
 .precio .uno span,.precio .op span{font-size:.5em;color:var(--muted);font-weight:700;margin-left:6px}
 .ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -170,10 +166,8 @@ main:focus{outline:none}
 <footer><b>LUSTRACAR DETAILS</b><span id="aviso-pie"></span></footer>
 <button class="aviso-precio" id="aviso-precio" type="button" hidden><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M6.5 1.5h7v12h5L10 24.5 1.5 13.5h5z"/></svg><span>Desliza para ver precio</span><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M6.5 1.5h7v12h5L10 24.5 1.5 13.5h5z"/></svg></button>
 <div class="sr" aria-live="polite" id="anuncio"></div>
-<script src="data.js?v=0046380a"></script>
+<script src="data.js?v=73764b69"></script>
 <script>
-const PROMO=(sinAsientos)=>`<div class="promo"><p class="promo-t"><span class="pct" aria-hidden="true">%</span>Promoción: del 5% al 40% de descuento</p><p>El descuento depende del modelo y año de tu vehículo, ${sinAsientos?'':'el material de los asientos, '}cuántos paquetes agendes y la zona del servicio a domicilio.</p></div>`;
-const DESC=()=>`<div class="desc"><span class="pct" aria-hidden="true">%</span><span><b>¡Descuento disponible!</b> Del 5% al 40% de descuento.</span></div>`;
 {
 const I={
  car:'<path d="M4 21v-6l4-7h16l4 7v6zM4 15h24M9 8l2-4M17 7l2-4M25 7l2-4"/><circle cx="9" cy="22" r="3"/><circle cx="23" cy="22" r="3"/>',
@@ -214,7 +208,6 @@ const regresar=()=>boton('Regresar a página principal','inicio',{cls:'sec'});
 
 const R={
  inicio(v){return `<h1 class="sr-only">${v.titulo}</h1>
-  ${DESC()}
   <p class="pista">Pulsa cada botón para ver el contenido y precio de cada paquete.</p>
   <div class="lista">
    ${boton('Paquete de Recubrimiento Cerámico:<br>Solo Exterior<br>(1, 2, 5 o 7 años de duración)','elite-solo-exterior',{icon:'shield',cls:'paq',small:'Servicio hecho en 6 a 7 horas'})}
@@ -227,14 +220,13 @@ const R={
    ${boton('Agregar un extra opcional al paquete','extras',{cls:'roja'})}
    ${boton('Ver TODOS los productos que usamos para realizar los servicios','productos',{cls:'sec'})}
   </div>`},
- paquete(v){const promo=v.id!=='elite-solo-exterior'; // el paquete de recubrimiento cerámico no tiene promoción
-  const precio=v.precios.length===1?`<p class="uno">${v.precios[0][1]}<span>MXN</span></p>`:`<div class="ops">${v.precios.map(([d,p])=>`<div class="op"><small>${d}</small><b>${p}</b><em>MXN</em></div>`).join('')}</div>`;
-  return `${cab(v)}<p class="dur">${ico('clock')}${v.duracion}</p>${promo?DESC():''}
+ paquete(v){const precio=v.precios.length===1?`<p class="uno">${v.precios[0][1]}<span>MXN</span></p>`:`<div class="ops">${v.precios.map(([d,p])=>`<div class="op"><small>${d}</small><b>${p}</b><em>MXN</em></div>`).join('')}</div>`;
+  return `${cab(v)}<p class="dur">${ico('clock')}${v.duracion}</p>
   <div class="abrir"><p class="aviso-abrir">${ico('down')}Pulsa cada sección para ver toda su información.</p><button type="button" data-todo>Abrir todo</button></div>
   ${v.procedimientos.map((p,i)=>`<details class="tarj proc"><summary>${ico(p.icon)}<div class="tit"><h2><span class="n">${String(i+1).padStart(2,'0')} /</span> ${p.title}</h2>${p.lista?`<ul class="piezas">${p.lista.map(x=>`<li>${ico('pin')}<span>${x}</span></li>`).join('')}</ul>`:''}<span class="ver"><span class="ver-a">Ver más información</span><span class="ver-c">Ocultar información</span>${ico('down','mas')}</span></div></summary><div class="cuerpo"><p>${p.body}</p></div></details>`).join('')}
   ${v.verCeramicos?`<div class="lista">${boton(v.verCeramicos.texto,v.verCeramicos.a,{icon:'bottle'})}</div>`:''}
   ${beneficios(v.beneficiosTitulo,v.beneficios,v.nota)}
-  <section class="precio" id="precio"><p class="etq">${v.precioTitulo}</p>${promo?'<p class="sin-desc">Precios sin descuento</p>':''}${precio}${promo?PROMO(/solo-exterior/.test(v.id)):''}</section>
+  <section class="precio" id="precio"><p class="etq">${v.precioTitulo}</p>${precio}</section>
   <div class="lista">${boton('Agregar un extra opcional al paquete',v.extras,{cls:'roja'})}${boton('Ver TODOS los productos que usamos para realizar este servicio','productos',{icon:'bottle'})}${regresar()}</div>`},
  ppf(v){return `${cab(v)}${v.tarjetas.map(t=>`<section class="tarj"><div class="cab">${ico('film')}<div><h2>${t.titulo}</h2>${t.parrafos.map(p=>`<p>${p}</p>`).join('')}</div></div></section>`).join('')}
   <section class="tarj"><h2>${v.zonasTitulo}</h2><ul class="zonas">${v.zonas.map(z=>`<li>${ico('pin')}<span>${z}</span></li>`).join('')}</ul></section>
