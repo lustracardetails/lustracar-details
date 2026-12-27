@@ -464,7 +464,7 @@ const ICONOS_PASOS = {
   interiores: ['seat', 'seat', 'bottle', 'shield'],
   exteriores: ['car', 'brush', 'wheel', 'polish'],
   pulido: ['car', 'polish', 'polish'],
-  ceramico: ['car', 'polish', 'shield', 'seat'],
+  ceramico: ['car', 'polish', 'shield'],
   ppf: ['pantalla', 'film', 'drop', 'paqPpf', 'shield', 'spark'],
   faros: ['headlight', 'shield'],
   motor: ['engine', 'shield'],
@@ -472,8 +472,18 @@ const ICONOS_PASOS = {
 };
 const verMas = `<span class="ver"><span class="ver-a">Ver más información</span><span class="ver-c">Ocultar información</span>${iconoCatalogo('down', 'mas')}</span>`;
 
+// Tarjeta final con el resto de la información del servicio (importante para Google: no quitar sin que lo pidan)
+const infoServicio = (s) => `<details class="paso paso--info"><summary>${iconoCatalogo('check')}<div class="tit"><p class="paso-titulo">Qué incluye, para quién es y beneficios</p>${verMas}</div></summary><div class="cuerpo prose">
+      <section><h2>En qué consiste</h2>${tpl(s.queEs)}${s.seo ? `<p class="texto-seo">${tpl(s.seo)}</p>` : ''}</section>
+      <section><h2>¿Para quién es?</h2>${tpl(s.paraQuien)}</section>
+      <section id="incluye"><h2>¿Qué incluye?</h2><ul class="lista-check">${s.incluye.map((i) => `<li>${tpl(i)}</li>`).join('')}</ul></section>
+      <section><h2>Beneficios</h2><ul class="lista-check">${s.beneficios.map((i) => `<li>${tpl(i)}</li>`).join('')}</ul></section>
+      ${s.nota ? `<aside class="nota">${tpl(s.nota)}</aside>` : ''}
+    </div></details>`;
+// Propiedades con iconos, igual que en el catálogo. Los servicios que las tienen no llevan la tarjeta anterior.
+const propiedadesServicio = (p) => `<div class="propiedades"><h2>${esc(p.titulo)}</h2><ul class="ben">${p.lista.map(([ic, t]) => `<li>${iconoCatalogo(ic)}<span>${esc(t)}</span></li>`).join('')}</ul><p class="ben-nota">${esc(p.nota)}</p></div>`;
+
 // Proceso paso a paso con el mismo formato que los paquetes del catálogo: título del paso y botón "Ver más información".
-// La última tarjeta guarda el resto de la información del servicio (importante para Google: no quitar).
 function procesoServicio(s) {
   const iconos = ICONOS_PASOS[s.key] || [];
   if (iconos.length !== s.proceso.length) throw new Error(`Faltan iconos para los pasos de "${s.key}"`);
@@ -482,14 +492,9 @@ function procesoServicio(s) {
   <h2 id="proceso-titulo">Proceso paso a paso</h2>
   <div class="proceso-lista">
     ${pasos.join('\n    ')}
-    <details class="paso paso--info"><summary>${iconoCatalogo('check')}<div class="tit"><p class="paso-titulo">Qué incluye, para quién es y beneficios</p>${verMas}</div></summary><div class="cuerpo prose">
-      <section><h2>En qué consiste</h2>${tpl(s.queEs)}${s.seo ? `<p class="texto-seo">${tpl(s.seo)}</p>` : ''}</section>
-      <section><h2>¿Para quién es?</h2>${tpl(s.paraQuien)}</section>
-      <section id="incluye"><h2>¿Qué incluye?</h2><ul class="lista-check">${s.incluye.map((i) => `<li>${tpl(i)}</li>`).join('')}</ul></section>
-      <section><h2>Beneficios</h2><ul class="lista-check">${s.beneficios.map((i) => `<li>${tpl(i)}</li>`).join('')}</ul></section>
-      ${s.nota ? `<aside class="nota">${tpl(s.nota)}</aside>` : ''}
-    </div></details>
+    ${s.propiedades ? '' : infoServicio(s)}
   </div>
+  ${s.propiedades ? propiedadesServicio(s.propiedades) : ''}
 </section>`;
 }
 

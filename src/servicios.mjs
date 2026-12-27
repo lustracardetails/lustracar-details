@@ -244,46 +244,27 @@ export const servicios = [
     resumen: 'Aporta repelencia intensa al agua, ayuda a reducir la adherencia de suciedad y diversos tipos de contaminación, ofrece protección frente a rayos UV y ayuda a reducir la fricción durante el mantenimiento. En superficies brillantes, realza el acabado espejo.',
     imagen: 'servicio-ceramico.webp',
     imagenAlt: 'Aplicación de recubrimiento cerámico sobre la pintura roja de un carro',
-    // Sinónimos y frases de búsqueda (SEO): van al schema y a un párrafo discreto al final de "En qué consiste".
+    // Sinónimos y frases de búsqueda (SEO): van al schema.
     alias: ['Cerámico para carro', 'Tratamiento cerámico automotriz', 'Nano cerámico para auto', 'Protección cerámica de pintura de vehículo'],
-    seo: 'Si buscas <strong>cerámico para carro</strong>, un tratamiento cerámico o nano cerámico para proteger la pintura de tu auto o camioneta en Monterrey, este es el servicio, aplicado en tu domicilio.',
     esExtra: false,
-    queEs: `
-      <p>Un recubrimiento que al curar forma una <strong>capa ultradura, transparente y de alta densidad</strong> que se une químicamente a la superficie y funciona como un escudo: <strong>reduce la fricción que genera microrrayones</strong>, repele agua, lodo y polvo, bloquea los rayos UV, resiste químicos, calor y contaminantes, evita la oxidación y deja un <strong>brillo espejo con profundidad de color</strong>. Trabajamos con cerámicos <strong>multisuperficie de Dimension Car Care</strong> de 1, 2, 5 o 7 años y con cerámicos específicos para <strong>rines</strong> (repelen el polvo de balatas y resisten altas temperaturas), <strong>vidrios</strong> (el agua de lluvia se va sola y mejora la visibilidad), <strong>piel</strong> (resiste manchas, derrames y desgaste) y <strong>plásticos</strong> (recuperan su color y no se decoloran con el sol). Para un resultado perfecto, lo aplicamos después de un {{link:pulido|pulido}} y lo combinamos con {{link:ppf|PPF}} en las zonas de más riesgo.</p>`,
-    paraQuien: `
-      <ul class="lista-check">
-        <li>Autos nuevos que quieres conservar como de agencia, con su brillo y su valor de reventa.</li>
-        <li>Autos recién pulidos que quieres proteger contra microrrayones, sol y contaminantes.</li>
-        <li>Autos que pasan horas bajo el sol de Monterrey o a la intemperie.</li>
-        <li>Quien quiere lavar menos, más rápido y lucir siempre más.</li>
-      </ul>`,
-    incluye: [
-      'Lavado y descontaminación profunda.',
-      'Pulido de la pintura, según su estado.',
-      'Preparación y desengrasado de la superficie.',
-      'Aplicación del cerámico Dimension Car Care de 1, 2, 5 o 7 años.',
-      'Extras: cerámico para rines (contra polvo de balatas y calor), vidrios (repelencia a la lluvia), piel (contra manchas y desgaste) y plásticos (contra decoloración).',
-    ],
-    beneficios: [
-      'Efecto hidrofóbico extremo y autolimpiante: el agua escurre y se lleva la suciedad.',
-      'Protección contra la fricción que genera microrrayones y marcas de lavado.',
-      'Dureza de hasta 9H: una capa protectora ultradura sobre tu pintura.',
-      'Brillo espejo profundo, color más intenso y acabado de agencia.',
-      'Escudo contra rayos UV, decoloración, oxidación y corrosión.',
-      'Resistencia a químicos, excremento de ave, savia, insectos, chapopote y lluvia ácida.',
-      'Resistencia a las altas temperaturas del sol de Monterrey.',
-      'Menos marcas de agua, manchas de cal, polvo y lodo adheridos.',
-      'Tu auto se limpia en minutos y se mantiene limpio por más tiempo.',
-      'Conserva mejor el valor de reventa de tu auto.',
-      'Protección de 1 hasta 7 años.',
-    ],
+    // Se muestra después de los pasos, con los mismos iconos y textos que el catálogo
+    propiedades: {
+      titulo: 'Propiedades del recubrimiento cerámico',
+      lista: [
+        ['drop', 'Repelencia INTENSA al agua'],
+        ['sun', 'Protección INTENSA contra rayos UV'],
+        ['shield', 'Repelencia INTENSA a contaminación ambiental de todo tipo'],
+        ['spark', 'Brillo espejo y acabado suave'],
+        ['car', 'Menor adherencia de suciedad; lavado más fácil'],
+        ['polish', 'Ayuda a reducir fricción y microrayones'],
+      ],
+      nota: 'Protección sostenida durante años. Acabado espejo y menor adherencia de suciedad.',
+    },
     proceso: [
       { t: "Lavado y descontaminación profunda y detallada de todas las piezas del exterior", d: "<b>Qué retiramos:</b> contaminación férrica, manchas de agua, oxidación superficial, chapopote, insectos, heces de ave, residuos grasos y suciedad adherida.<br><b>Dónde:</b> pintura, cristales, rines, llantas, plásticos, parrilla, insignias, faros, calipers, birlos, estribos, espejos, placas, gomas, manijas, escapes, tapa de gasolina, tolvas, entrepuertas y defensas delanteras, traseras y laterales, de plástico u otros materiales.<br><b>Cómo:</b> prelavado alcalino y lavado de contacto con shampoo pH neutro; ácido automotriz cuando es adecuado, descontaminante férrico y clay pad suave. Hidrolavadora, espumadora, aire a presión, microfibras, brochas y aplicadores suaves para trabajar los rincones." },
       { t: "Corrección, pulido y abrillantado de pintura y molduras de negro piano con máquinas pulidoras", d: "Pulido con máquina para corregir del <b>90 al 95%</b> de microrayones y defectos corregibles, tratar rayones, opacidad y oxidación superficial y recuperar <b>brillo espejo</b>. El resultado depende del estado de la pintura." },
       { t: "Recubrimiento cerámico de 1, 2, 5 o 7 años de duración en TODAS las piezas del exterior", lista: [['carroceria', 'Toda la pintura'], ['wheel', 'Rines'], ['glass', 'Vidrios'], ['headlight', 'Faros'], ['defensa', 'Plásticos y gomas'], ['detalles', 'Detalles exteriores']], d: "<b>Piezas donde se instala:</b> pintura, rines, vidrios, marcos de puerta, entrepuertas, todos los plásticos exteriores, postes, gomas de ventana, cromos, placas, insignias, parrilla, faros, escapes y cavidades de manijas.<br><b>Excepto llantas.</b> Aporta brillo espejo, repelencia al agua, protección UV y barrera frente a contaminación ambiental. Ayuda frente a lluvia ácida y residuos de heces de ave, resina, insectos y depósitos minerales. Reduce la adherencia de polvo, tierra y lodo, facilita el lavado y ayuda a reducir la fricción y los microrayones durante el mantenimiento." },
-      { t: "Recubrimiento cerámico en piel y plásticos interiores", d: "Recubrimiento en <b>toda la piel del interior</b>, con <b>Dimension Carcare o V-Leather de Vonixx</b>, según la opción seleccionada. <b>1, 2 o 7 años de duración.</b> No hay opción de 5 años para piel. Ayuda frente a agua, manchas, suciedad, contaminación, rayos UV y desgaste por uso diario. <b>No incluye pigmentación.</b><br>Recubrimiento <b>Dimension Carcare en todos los plásticos interiores</b>. Opciones de <b>1, 2, 5 o 7 años de duración</b>. Ayuda frente a manchas y suciedad y facilita la limpieza y conservación de las superficies." },
     ],
-    nota: `<p>Para mantenerlo, usa shampoo de pH neutro y microfibras limpias. Consigue tus productos en {{promo}}.</p>`,
     faqs: [
       {
         q: '¿Cuánto dura realmente un recubrimiento cerámico?',

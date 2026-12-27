@@ -911,3 +911,10 @@ body.visor-abierto .float-stack { display: none; }
 .piezas li { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
 .piezas svg { width: 38px; height: 38px; flex: none; color: var(--accent-text); }
 @media (max-width: 350px) { .piezas { font-size: .72rem; gap: 12px 4px; } .paso .cuerpo { padding-left: 16px; } }
+.propiedades { margin-top: 34px; }
+.propiedades h2 { margin: 0 0 16px; }
+.ben { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
+.ben li { display: flex; gap: 10px; align-items: flex-start; font-weight: 700; font-size: .95rem; line-height: 1.3; }
+.ben svg { width: 28px; height: 28px; flex: none; color: var(--accent-text); }
+.ben-nota { margin: 0; color: var(--muted); font-size: .95rem; }
+@media (min-width: 960px) { .ben { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 28px; } }
