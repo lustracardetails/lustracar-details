@@ -281,7 +281,7 @@ const V = {
    },
    {
     "icon": "seat",
-    "title": "Detallado profundo y desinfección de hasta el último rincón del interior.",
+    "title": "Detallado, desinfección y limpieza profunda de hasta el último rincón del interior completo.",
     "body": "Detallado, aspirado, lavado y desinfección de <b>asientos de piel o vinil</b>; alfombra, tapetes, cielo, postes y cinturones; consolas, tablero, volante, botones, rincones, rieles, puertas, cajuela, portavasos, rejillas de ventilación, marcos, entrepuertas y gomas de puertas.<br><b>Equipo:</b> jabón desinfectante/bactericida, vapor, aspiradoras, brochas, cepillos giratorios y pistola de aire conectada a compresor. Incluye limpieza y tratamiento de piel para recuperar su apariencia, <b>sin pigmentación.</b>"
    },
    {
@@ -353,7 +353,7 @@ const V = {
   "procedimientos": [
    {
     "icon": "seat",
-    "title": "Detallado profundo y desinfección de hasta el último rincón del interior.",
+    "title": "Detallado, desinfección y limpieza profunda de hasta el último rincón del interior completo.",
     "body": "Detallado, aspirado, lavado y desinfección de <b>asientos de piel o vinil</b>; alfombra, tapetes, cielo, postes y cinturones; consolas, tablero, volante, botones, rincones, rieles, puertas, cajuela, portavasos, rejillas de ventilación, marcos, entrepuertas y gomas de puertas.<br><b>Equipo:</b> jabón desinfectante/bactericida, vapor, aspiradoras, brochas, cepillos giratorios y pistola de aire conectada a compresor. Incluye limpieza y tratamiento de piel para recuperar su apariencia, <b>sin pigmentación.</b>"
    },
    {
