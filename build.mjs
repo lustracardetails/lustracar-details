@@ -465,6 +465,7 @@ const ICONOS_PASOS = {
   exteriores: ['car', 'brush', 'wheel', 'polish'],
   pulido: ['car', 'polish', 'polish'],
   ceramico: ['car', 'polish', 'shield'],
+  ceramicoInteriores: ['brush', 'seat', 'consola'],
   ppf: ['pantalla', 'film', 'drop', 'paqPpf', 'shield', 'spark'],
   faros: ['headlight', 'shield'],
   motor: ['engine', 'shield'],
@@ -660,7 +661,7 @@ ${franjaMarcas()}
         <p class="paquetes-titulo">Manejamos paquetes de servicio que incluyen lo siguiente:</p>
       </div>
     </aside>
-    <div class="grid grid-3">${['ceramico', ...serviciosPrincipales.filter((k) => k !== 'ceramico')].map((k) => tarjetaServicio(k)).join('')}</div>
+    <div class="grid grid-3">${['ceramico', 'ceramicoInteriores', ...serviciosPrincipales.filter((k) => !k.startsWith('ceramico'))].map((k) => tarjetaServicio(k)).join('')}</div>
     <h2 class="subhead">Tratamientos adicionales</h2>
     <p class="muted">Se contratan como complemento de un servicio de detallado.</p>
     <div class="grid grid-3">${serviciosAdicionales.map((k) => tarjetaServicio(k)).join('')}</div>

@@ -29,6 +29,7 @@ const TAMANOS = {
   'servicio-exteriores': [1200, 800],
   'servicio-pulido': [1200, 800],
   'servicio-ceramico': [1200, 800],
+  'servicio-ceramico-interiores': [1200, 800],
   'servicio-ppf': [1200, 800],
   'servicio-faros': [1200, 800],
   'servicio-motor': [1200, 800],

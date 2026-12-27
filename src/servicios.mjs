@@ -58,7 +58,7 @@ export const servicios = [
       { t: "Piel limpia, acondicionada y mate", d: "Limpieza y tratamiento para recuperar la apariencia y el color visible de la piel. Incluye acondicionado de piel. <b>No incluye pigmentación ni reteñido.</b>" },
       { t: "Protección cerámica de 10 meses de duración en todos los plásticos y gomas del interior", d: "Protección cerámica, hidratación y acondicionado de <b>todos los plásticos, vinil y gomas interiores durante 10 meses</b>. Ayuda frente a rayos UV, agua, suciedad y contaminación. Incluye <b>acondicionado de piel</b>, acabado <b>mate</b> en plásticos, piel y vinil y <b>aromatizante de regalo.</b>" },
     ],
-    nota: `<p>¿Asientos de piel? Agrega un {{link:ceramico|cerámico para piel}} y mantenlos como nuevos por más tiempo.</p>`,
+    nota: `<p>¿Asientos de piel? Agrega un {{link:ceramicoInteriores|cerámico para piel}} y mantenlos como nuevos por más tiempo.</p>`,
     faqs: [
       {
         q: '¿Cuánto dura la protección del interior?',
@@ -284,6 +284,65 @@ export const servicios = [
       },
     ],
     relacionados: ['pulido', 'ppf', 'exteriores'],
+  },
+
+  // -------------------------------------------------------------------
+  {
+    key: 'ceramicoInteriores',
+    slug: 'recubrimiento-ceramico-interiores-monterrey',
+    nombre: 'Protección de interiores con cerámico',
+    tituloTarjeta: 'Protección de interiores con recubrimiento cerámico',
+    nombreSchema: 'Protección de interiores con recubrimiento cerámico en piel y plásticos',
+    serviceType: 'Recubrimiento cerámico para interiores de auto',
+    palabraClave: 'recubrimiento cerámico para interiores Monterrey',
+    titulo: 'Recubrimiento cerámico para interiores de auto en Monterrey',
+    descripcion:
+      'Protección de interiores con recubrimiento cerámico en piel y plásticos de tu auto: ayuda contra manchas, rayos UV y desgaste. A domicilio en Monterrey.',
+    h1: 'Protección de interiores con recubrimiento cerámico en Monterrey',
+    eyebrow: 'Cerámicos',
+    lead: "Recubrimiento cerámico de 1 a 7 años instalado en toda la piel y en todos los plásticos del interior.\n\nAyuda frente a agua, manchas, suciedad, contaminación, rayos UV y desgaste por uso diario, y facilita la limpieza y conservación de las superficies.",
+    resumen: 'Recubrimiento cerámico en piel y plásticos del interior. Ayuda frente a manchas, suciedad, rayos UV y desgaste por uso diario.',
+    imagen: 'servicio-ceramico-interiores.webp',
+    imagenAlt: 'Instalación de recubrimiento cerámico en el interior de un auto',
+    // Sinónimos y frases de búsqueda (SEO): van al schema.
+    alias: ['Cerámico para interiores de auto', 'Cerámico para piel de carro', 'Cerámico para asientos de piel', 'Protección cerámica de plásticos interiores'],
+    esExtra: false,
+    propiedades: {
+      titulo: 'Propiedades del recubrimiento cerámico en interiores',
+      lista: [
+        ['drop', 'Repelencia al agua'],
+        ['sun', 'Protección INTENSA contra rayos UV'],
+        ['shield', 'Repelencia INTENSA a contaminación ambiental de todo tipo'],
+        ['spark', 'Brillo y acabado cuidado'],
+        ['car', 'Limpieza más fácil'],
+        ['polish', 'Ayuda a reducir fricción y microrayones'],
+      ],
+      nota: 'Beneficios según superficie y producto. El mantenimiento correcto conserva la protección.',
+    },
+    proceso: [
+      { t: "Limpieza y preparación de las superficies del interior", d: "Se limpian y preparan la piel y los plásticos del interior antes de instalar el recubrimiento." },
+      { t: "Recubrimiento cerámico en piel interior", d: "Recubrimiento en <b>toda la piel del interior</b>, con <b>Dimension Carcare o V-Leather de Vonixx</b>, según la opción seleccionada. <b>1, 2 o 7 años de duración.</b> No hay opción de 5 años para piel. Ayuda frente a agua, manchas, suciedad, contaminación, rayos UV y desgaste por uso diario. <b>No incluye pigmentación.</b>" },
+      { t: "Recubrimiento cerámico en plásticos interiores", d: "Recubrimiento <b>Dimension Carcare en todos los plásticos interiores</b>. Opciones de <b>1, 2, 5 o 7 años de duración</b>. Ayuda frente a manchas y suciedad y facilita la limpieza y conservación de las superficies." },
+    ],
+    faqs: [
+      {
+        q: '¿En qué partes del interior se instala el recubrimiento cerámico?',
+        a: 'En toda la piel y en todos los plásticos del interior.',
+      },
+      {
+        q: '¿Cuánto dura el recubrimiento cerámico en interiores?',
+        a: 'En piel hay opciones de 1, 2 o 7 años. En plásticos interiores hay opciones de 1, 2, 5 o 7 años. El mantenimiento correcto conserva la protección.',
+      },
+      {
+        q: '¿El cerámico para piel cambia o repara el color de los asientos?',
+        a: 'No. El recubrimiento protege la piel, pero no incluye pigmentación.',
+      },
+      {
+        q: '¿Cuánto cuesta el recubrimiento cerámico para interiores?',
+        a: 'Depende de la duración que elijas y de las superficies que quieras proteger. Escríbenos por WhatsApp para cotizar.',
+      },
+    ],
+    relacionados: ['ceramico', 'interiores', 'vestiduras'],
   },
 
   // -------------------------------------------------------------------
@@ -528,7 +587,7 @@ export const servicios = [
       { t: "Enjuague y extracción durante la limpieza", d: "Se enjuaga con <b>agua destilada</b> y se utiliza extractor de líquidos para retirar suciedad y humedad durante las etapas de limpieza. La extracción reduce la humedad; no equivale a secado absoluto." },
       { t: "Suavidad y acabado sanitizante", d: "Aplicación de <b>Sanitizante Finalizador de Vonixx</b> para devolver suavidad a las fibras y complementar el tratamiento de higiene. La extracción final se realiza <b>sin enjuague</b> para conservar su acción residual." },
     ],
-    nota: `<p>¿Asientos de piel? Se limpian e hidratan en el {{link:interiores|detallado de interiores}} y se protegen con un {{link:ceramico|cerámico para piel}}.</p>`,
+    nota: `<p>¿Asientos de piel? Se limpian e hidratan en el {{link:interiores|detallado de interiores}} y se protegen con un {{link:ceramicoInteriores|cerámico para piel}}.</p>`,
     faqs: [
       {
         q: '¿Cuánto tardan en secar los asientos?',
@@ -552,5 +611,5 @@ export const servicios = [
 
 ];
 
-export const serviciosPrincipales = ['interiores', 'exteriores', 'pulido', 'ceramico', 'ppf'];
+export const serviciosPrincipales = ['interiores', 'exteriores', 'pulido', 'ceramico', 'ceramicoInteriores', 'ppf'];
 export const serviciosAdicionales = ['faros', 'motor', 'vestiduras'];
