@@ -68,9 +68,9 @@ const V = {
  "elite-solo-exterior": {
   "id": "elite-solo-exterior",
   "tipo": "paquete",
-  "etiqueta": "PAQUETE ÉLITE",
+  "etiqueta": "RECUBRIMIENTO CERÁMICO",
   "titulo": "Paquete de Recubrimiento Cerámico:<br>Solo Exterior<br>(1, 2, 5 o 7 años de duración)",
-  "corto": "Élite: Solo Exterior",
+  "corto": "Recubrimiento Cerámico: Solo Exterior",
   "duracion": "Servicio hecho en 6 a 7 horas",
   "fotos": [
    "img/04-ceramico-9h.webp",
@@ -121,16 +121,6 @@ const V = {
     "icon": "shield",
     "title": "Recubrimiento cerámico de 1, 2, 5 o 7 años de duración en TODAS las piezas del exterior (pintura, rines, vidrios, marcos de puerta, entrepuertas, todos los plásticos exteriores, postes, gomas de ventana, cromos, placas, insignias, parrilla, faros, escapes, cavidades de manijas, bahía y marco del motor).",
     "body": "<b>Piezas donde se instala:</b> pintura, rines, vidrios, marcos de puerta, entrepuertas, todos los plásticos exteriores, postes, gomas de ventana, cromos, placas, insignias, parrilla, faros, escapes, cavidades de manijas, bahía y marco del motor.<br><b>Excepto llantas.</b> Aporta brillo espejo, repelencia al agua, protección UV y barrera frente a contaminación ambiental. Ayuda frente a lluvia ácida y residuos de heces de ave, resina, insectos y depósitos minerales. Reduce la adherencia de polvo, tierra y lodo, facilita el lavado y ayuda a reducir la fricción y los microrayones durante el mantenimiento."
-   },
-   {
-    "icon": "headlight",
-    "title": "Pulido y restauración de faros (en caso de aplicar).",
-    "body": "Utilizamos lijas, pulidoras y restauradores según el estado de los faros para retirar oxidación superficial y recuperar su transparencia y apariencia. Al finalizar, se protegen con el recubrimiento cerámico de la duración escogida. El resultado depende del deterioro; no repara daños internos ni grietas."
-   },
-   {
-    "icon": "pigment",
-    "title": "Restauración de color de plásticos o gomas exteriores con hidratador pigmentado (en caso de aplicar).",
-    "body": "Limpieza y aplicación de hidratador pigmentado en plásticos y gomas exteriores compatibles para recuperar profundidad y uniformidad del color y mejorar su apariencia. Se realiza una prueba previa; el resultado y la duración dependen del material, su deterioro y el mantenimiento. No repara grietas ni garantiza un cambio permanente."
    }
   ],
   "verCeramicos": {
@@ -253,16 +243,6 @@ const V = {
     "icon": "polish",
     "title": "Corrección, pulido y abrillantado y protección con cerámico de molduras de negro piano del interior o exterior.",
     "body": "Se corrigen de un <b>90 a un 95% de microrayones, rayones e imperfecciones corregibles</b>, obteniendo un acabado espejo brillante. Estas piezas también se protegen con sellador cerámico de hasta <b>7 meses de duración</b>. El resultado depende del estado de las piezas; se trabajan las molduras correspondientes al interior o exterior contratado."
-   },
-   {
-    "icon": "headlight",
-    "title": "Pulido y restauración de faros con protección cerámica (en caso de aplicar).",
-    "body": "Utilizamos lijas, pulidoras y restauradores según el estado de los faros para retirar oxidación superficial y recuperar su transparencia y apariencia. Al finalizar, se protegen con sellador cerámico de hasta <b>7 meses de duración</b>. El resultado depende del deterioro; no repara daños internos ni grietas."
-   },
-   {
-    "icon": "pigment",
-    "title": "Restauración de color de plásticos o gomas exteriores con hidratador pigmentado (en caso de aplicar).",
-    "body": "Limpieza y aplicación de hidratador pigmentado en plásticos y gomas exteriores compatibles para recuperar profundidad y uniformidad del color y mejorar su apariencia. Se realiza una prueba previa; el resultado y la duración dependen del material, su deterioro y el mantenimiento. No repara grietas ni garantiza un cambio permanente."
    }
   ],
   "beneficiosTitulo": "BENEFICIOS DE LA PROTECCIÓN CERÁMICA",
@@ -345,11 +325,6 @@ const V = {
     "icon": "polish",
     "title": "Pulido, corrección y abrillantado de molduras de negro piano o cromos.",
     "body": "Se corrigen del <b>90 al 95% de microrayones e imperfecciones corregibles</b>, dejando un <b>acabado espejo</b>. El resultado depende del estado y del acabado de la pieza; solo se pulen superficies compatibles. Las molduras de negro piano conservan la protección con sellador cerámico de hasta <b>7 meses de duración</b>."
-   },
-   {
-    "icon": "pigment",
-    "title": "Restauración de color de plásticos o gomas interiores con hidratador pigmentado (en caso de aplicar).",
-    "body": "Limpieza y aplicación de hidratador pigmentado en plásticos y gomas interiores compatibles para recuperar profundidad y uniformidad del color y mejorar su apariencia. Se realiza una prueba previa; el resultado y la duración dependen del material, su deterioro y el mantenimiento. No repara grietas ni garantiza un cambio permanente."
    }
   ],
   "beneficiosTitulo": "BENEFICIOS DE LA PROTECCIÓN CERÁMICA",
@@ -453,16 +428,6 @@ const V = {
     "icon": "polish",
     "title": "Corrección, pulido y abrillantado y protección con cerámico de molduras de negro piano del interior o exterior.",
     "body": "Se corrigen de un <b>90 a un 95% de microrayones, rayones e imperfecciones corregibles</b>, obteniendo un acabado espejo brillante. Estas piezas también se protegen con sellador cerámico de hasta <b>7 meses de duración</b>. El resultado depende del estado de las piezas; se trabajan las molduras correspondientes al interior o exterior contratado."
-   },
-   {
-    "icon": "headlight",
-    "title": "Pulido y restauración de faros con protección cerámica (en caso de aplicar).",
-    "body": "Utilizamos lijas, pulidoras y restauradores según el estado de los faros para retirar oxidación superficial y recuperar su transparencia y apariencia. Al finalizar, se protegen con sellador cerámico de hasta <b>7 meses de duración</b>. El resultado depende del deterioro; no repara daños internos ni grietas."
-   },
-   {
-    "icon": "pigment",
-    "title": "Restauración de color de plásticos o gomas exteriores con hidratador pigmentado (en caso de aplicar).",
-    "body": "Limpieza y aplicación de hidratador pigmentado en plásticos y gomas exteriores compatibles para recuperar profundidad y uniformidad del color y mejorar su apariencia. Se realiza una prueba previa; el resultado y la duración dependen del material, su deterioro y el mantenimiento. No repara grietas ni garantiza un cambio permanente."
    }
   ],
   "beneficiosTitulo": "BENEFICIOS DE LA PROTECCIÓN CERÁMICA",
@@ -557,6 +522,18 @@ const V = {
   ],
   "opciones": [
    [
+    "headlight",
+    "Pulido y restauración de faros con protección cerámica (en caso de aplicar)",
+    "extra-faros",
+    "GRATIS"
+   ],
+   [
+    "pigment",
+    "Restauración de color de plásticos o gomas exteriores con hidratador pigmentado (en caso de aplicar)",
+    "extra-restauracion-plasticos",
+    "GRATIS"
+   ],
+   [
     "film",
     "Protección con PPF por zonas",
     "extra-ppf"
@@ -622,6 +599,12 @@ const V = {
   ],
   "opciones": [
    [
+    "pigment",
+    "Restauración de color de plásticos o gomas interiores con hidratador pigmentado (en caso de aplicar)",
+    "extra-restauracion-plasticos-interior",
+    "GRATIS"
+   ],
+   [
     "film",
     "Protección con PPF por zonas",
     "extra-ppf"
@@ -648,7 +631,7 @@ const V = {
   "id": "extras-elite",
   "tipo": "indiceExtras",
   "etiqueta": "ÍNDICE DE EXTRAS",
-  "titulo": "Extras opcionales para Élite Solo Exterior",
+  "titulo": "Extras opcionales para Recubrimiento Cerámico: Solo Exterior",
   "tarjetas": [
    {
     "icon": "check",
@@ -662,6 +645,18 @@ const V = {
    }
   ],
   "opciones": [
+   [
+    "headlight",
+    "Pulido y restauración de faros (en caso de aplicar)",
+    "extra-faros-ceramico",
+    "GRATIS"
+   ],
+   [
+    "pigment",
+    "Restauración de color de plásticos o gomas exteriores con hidratador pigmentado (en caso de aplicar)",
+    "extra-restauracion-plasticos",
+    "GRATIS"
+   ],
    [
     "film",
     "Protección con PPF por zonas",
@@ -690,7 +685,7 @@ const V = {
   ],
   "volver": [
    [
-    "Volver a Élite: Solo Exterior",
+    "Volver a Recubrimiento Cerámico: Solo Exterior",
     "elite-solo-exterior"
    ]
   ]
@@ -1022,7 +1017,7 @@ const V = {
   "id": "ceramicos-elite",
   "tipo": "ceramicosElite",
   "etiqueta": "RECUBRIMIENTOS CERÁMICOS",
-  "titulo": "Los cerámicos que instalamos en tu paquete Élite",
+  "titulo": "Los cerámicos que instalamos en tu Paquete de Recubrimiento Cerámico",
   "productos": [
    [
     "DIMENSION CARCARE",
@@ -1439,5 +1434,73 @@ const V = {
   ],
   "ant": "p-ceramico-5",
   "sig": null
+ },
+ "extra-faros-ceramico": {
+  "id": "extra-faros-ceramico",
+  "tipo": "extra",
+  "icon": "headlight",
+  "titulo": "Pulido y restauración de faros (en caso de aplicar)",
+  "etiqueta": "EXTRA GRATIS",
+  "incluye": "Utilizamos lijas, pulidoras y restauradores según el estado de los faros para retirar oxidación superficial y recuperar su transparencia y apariencia. Al finalizar, se protegen con el recubrimiento cerámico de la duración escogida. El resultado depende del deterioro; no repara daños internos ni grietas.",
+  "beneficios": null,
+  "elige": false,
+  "gratis": true,
+  "precio": "GRATIS",
+  "ver": {
+   "texto": "Ver TODOS los productos que usamos para realizar los servicios",
+   "a": "productos"
+  },
+  "pasos": null
+ },
+ "extra-restauracion-plasticos": {
+  "id": "extra-restauracion-plasticos",
+  "tipo": "extra",
+  "icon": "pigment",
+  "titulo": "Restauración de color de plásticos o gomas exteriores con hidratador pigmentado (en caso de aplicar)",
+  "etiqueta": "EXTRA GRATIS",
+  "incluye": "Limpieza y aplicación de hidratador pigmentado en plásticos y gomas exteriores compatibles para recuperar profundidad y uniformidad del color y mejorar su apariencia. Se realiza una prueba previa; el resultado y la duración dependen del material, su deterioro y el mantenimiento. No repara grietas ni garantiza un cambio permanente.",
+  "beneficios": null,
+  "elige": false,
+  "gratis": true,
+  "precio": "GRATIS",
+  "ver": {
+   "texto": "Ver TODOS los productos que usamos para realizar los servicios",
+   "a": "productos"
+  },
+  "pasos": null
+ },
+ "extra-faros": {
+  "id": "extra-faros",
+  "tipo": "extra",
+  "icon": "headlight",
+  "titulo": "Pulido y restauración de faros con protección cerámica (en caso de aplicar)",
+  "etiqueta": "EXTRA GRATIS",
+  "incluye": "Utilizamos lijas, pulidoras y restauradores según el estado de los faros para retirar oxidación superficial y recuperar su transparencia y apariencia. Al finalizar, se protegen con sellador cerámico de hasta <b>7 meses de duración</b>. El resultado depende del deterioro; no repara daños internos ni grietas.",
+  "beneficios": null,
+  "elige": false,
+  "gratis": true,
+  "precio": "GRATIS",
+  "ver": {
+   "texto": "Ver TODOS los productos que usamos para realizar los servicios",
+   "a": "productos"
+  },
+  "pasos": null
+ },
+ "extra-restauracion-plasticos-interior": {
+  "id": "extra-restauracion-plasticos-interior",
+  "tipo": "extra",
+  "icon": "pigment",
+  "titulo": "Restauración de color de plásticos o gomas interiores con hidratador pigmentado (en caso de aplicar)",
+  "etiqueta": "EXTRA GRATIS",
+  "incluye": "Limpieza y aplicación de hidratador pigmentado en plásticos y gomas interiores compatibles para recuperar profundidad y uniformidad del color y mejorar su apariencia. Se realiza una prueba previa; el resultado y la duración dependen del material, su deterioro y el mantenimiento. No repara grietas ni garantiza un cambio permanente.",
+  "beneficios": null,
+  "elige": false,
+  "gratis": true,
+  "precio": "GRATIS",
+  "ver": {
+   "texto": "Ver TODOS los productos que usamos para realizar los servicios",
+   "a": "productos"
+  },
+  "pasos": null
  }
 };

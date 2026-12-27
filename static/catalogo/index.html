@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catálogo de servicios Lustracar Details</title>
-<meta name="claude:search" content="Catálogo interactivo de paquetes de detallado y protección automotriz a domicilio en Monterrey: Élite, Premium, PPF por zonas, extras opcionales y productos utilizados. Botones para navegar entre paquetes, precios, carruseles de fotos de trabajos reales y fichas de productos. Fondo oscuro con acento rojo, como un menú de servicios o folleto digital.">
+<meta name="claude:search" content="Catálogo interactivo de paquetes de detallado y protección automotriz a domicilio en Monterrey: Recubrimiento Cerámico, Premium, PPF por zonas, extras opcionales y productos utilizados. Botones para navegar entre paquetes, precios, carruseles de fotos de trabajos reales y fichas de productos. Fondo oscuro con acento rojo, como un menú de servicios o folleto digital.">
 <meta name="theme-color" content="#121314">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.png">
@@ -115,6 +115,8 @@ details.proc .cuerpo{padding:0 16px 16px 58px;color:var(--muted)}
 .op{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
 .op small{display:block;color:var(--muted);font-size:.82rem;margin-bottom:4px}
 .op b{font-size:1.4rem}
+.gratis{display:inline-block;margin-top:2px;padding:3px 11px;border-radius:999px;background:#f2c14e;color:#1a1b1d;font-weight:800;font-size:.82rem;letter-spacing:.06em}
+.extra-precio.es-gratis{color:#ffd76a}
 .extra-precio{font-size:clamp(1.6rem,7vw,2.1rem);font-weight:800}
 
 .zonas{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
@@ -164,7 +166,7 @@ main:focus{outline:none}
 <footer><b>LUSTRACAR DETAILS</b><span id="aviso-pie"></span></footer>
 <button class="aviso-precio" id="aviso-precio" type="button" hidden><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M6.5 1.5h7v12h5L10 24.5 1.5 13.5h5z"/></svg><span>Desliza para ver precio</span><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M6.5 1.5h7v12h5L10 24.5 1.5 13.5h5z"/></svg></button>
 <div class="sr" aria-live="polite" id="anuncio"></div>
-<script src="data.js?v=34cf0bf9"></script>
+<script src="data.js?v=3e4389c3"></script>
 <script>
 const PROMO=(sinAsientos)=>`<div class="promo"><p class="promo-t"><span class="pct" aria-hidden="true">%</span>Promoción: del 5% al 40% de descuento</p><p>El descuento depende del modelo y año de tu vehículo, ${sinAsientos?'':'el material de los asientos, '}cuántos paquetes agendes y la zona del servicio a domicilio.</p></div>`;
 const DESC=()=>`<div class="desc"><span class="pct" aria-hidden="true">%</span><span><b>¡Descuento disponible!</b> Del 5% al 40% de descuento.</span></div>`;
@@ -232,15 +234,15 @@ const R={
  ppf(v){return `${cab(v)}${v.tarjetas.map(t=>`<section class="tarj"><div class="cab">${ico('film')}<div><h2>${t.titulo}</h2>${t.parrafos.map(p=>`<p>${p}</p>`).join('')}</div></div></section>`).join('')}
   <section class="tarj"><h2>${v.zonasTitulo}</h2><ul class="zonas">${v.zonas.map(z=>`<li>${ico('pin')}<span>${z}</span></li>`).join('')}</ul></section>
   <div class="lista">${whatsapp()}${boton(v.ver.texto,v.ver.a,{icon:'bottle'})}${v.tipo==='extraPpf'?boton('Volver al índice de extras','@extras',{cls:'sec',icon:'left'}):''}${regresar()}</div>`},
- indiceExtras(v){return `${cab(v)}${v.tarjetas.map(tarjeta).join('')}<div class="lista">${v.opciones.map(([i,t,a])=>boton(t,a,{icon:i})).join('')}</div><div class="lista">${v.volver.map(([t,a])=>boton(t,a,{cls:'sec',icon:'left'})).join('')}${regresar()}</div>`},
+ indiceExtras(v){return `${cab(v)}${v.tarjetas.map(tarjeta).join('')}<div class="lista">${v.opciones.map(([i,t,a,g])=>boton(t,a,{icon:i,small:g?`<b class="gratis">${g}</b>`:''})).join('')}</div><div class="lista">${v.volver.map(([t,a])=>boton(t,a,{cls:'sec',icon:'left'})).join('')}${regresar()}</div>`},
  extra(v){return `${cab(v)}
   ${v.incluye?tarjeta({icon:v.icon,titulo:'Qué incluye',texto:v.incluye}):''}
   ${v.pasos?v.pasos.map(([i,t,x])=>tarjeta({icon:i,titulo:t,texto:x})).join(''):''}
   ${v.beneficios?`<section class="tarj">${beneficios('BENEFICIOS DE LA PROTECCIÓN CERÁMICA',v.beneficios,NOTA_BEN)}</section>`:''}
-  ${v.elige?tarjeta(ELIGE):''}${tarjeta(AGREGA)}
-  <section class="precio"><p class="etq">PRECIO ADICIONAL AL PAQUETE</p><p class="extra-precio">${v.precio}</p></section>
+  ${v.elige?tarjeta(ELIGE):''}${tarjeta(v.gratis?{...AGREGA,texto:AGREGA.texto.replace(/El importe se .*?; no se vende/,'No se vende')}:AGREGA)}
+  <section class="precio"><p class="etq">PRECIO ADICIONAL AL PAQUETE</p><p class="extra-precio${v.gratis?' es-gratis':''}">${v.precio}</p></section>
   <div class="lista">${boton(v.ver.texto,v.ver.a,{icon:'bottle'})}${boton('Volver al índice de extras','@extras',{cls:'sec',icon:'left'})}${regresar()}</div>`},
- ceramicosElite(v){return `${cab(v)}<div class="prods">${v.productos.map(([m,n,d,f])=>`<article class="prod"><div class="foto"><img src="${f}" alt="${n} de Dimension Car Care" loading="lazy"></div><div class="txt"><div class="marca">${m}</div><h2>${n}</h2><small>${d}</small></div></article>`).join('')}</div>${tarjeta(v.tarjeta)}<div class="lista">${boton('Volver al paquete Élite','elite-solo-exterior',{cls:'sec',icon:'left'})}${regresar()}</div>`},
+ ceramicosElite(v){return `${cab(v)}<div class="prods">${v.productos.map(([m,n,d,f])=>`<article class="prod"><div class="foto"><img src="${f}" alt="${n} de Dimension Car Care" loading="lazy"></div><div class="txt"><div class="marca">${m}</div><h2>${n}</h2><small>${d}</small></div></article>`).join('')}</div>${tarjeta(v.tarjeta)}<div class="lista">${boton('Volver al Paquete de Recubrimiento Cerámico','elite-solo-exterior',{cls:'sec',icon:'left'})}${regresar()}</div>`},
  indiceProductos(v){return `${cab(v)}<section class="tarj"><h2>${v.tarjeta.titulo}</h2><p>${v.tarjeta.texto}</p></section><div class="lista">${v.categorias.map(([t,a])=>boton(t,a,{icon:'bottle'})).join('')}</div><div class="lista">${regresar()}</div>`},
  indiceCeramicos(v){return `${cab(v)}${tarjeta({icon:'shield',titulo:v.tarjeta.titulo,texto:v.tarjeta.texto})}<div class="lista">${v.categorias.map(([t,a])=>boton(t,a,{icon:'bottle'})).join('')}</div><div class="lista">${boton('Ver todos los productos por categoría','productos',{cls:'sec'})}${regresar()}</div>`},
  categoria(v){return `${cab(v)}<section class="tarj"><h2>Uso en el servicio</h2><p>${v.uso}</p></section><div class="prods">${v.productos.map(([n,f])=>`<article class="prod"><div class="foto"><img src="${f}" alt="${n}" loading="lazy"></div><div class="txt"><h2>${n}</h2></div></article>`).join('')}</div>
