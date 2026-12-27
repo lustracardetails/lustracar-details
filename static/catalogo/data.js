@@ -124,51 +124,27 @@ const V = {
     "lista": [
      [
       "carroceria",
-      "Pintura y postes"
+      "Toda la pintura"
      ],
      [
       "wheel",
       "Rines"
      ],
      [
-      "glass",
-      "Vidrios"
-     ],
-     [
-      "headlight",
-      "Faros"
-     ],
-     [
-      "parrilla",
-      "Parrilla"
+      "vidrios",
+      "Vidrios y faros"
      ],
      [
       "defensa",
       "Plásticos y gomas"
      ],
      [
-      "puerta",
-      "Marcos y entrepuertas"
-     ],
-     [
-      "insignia",
-      "Cromos e insignias"
-     ],
-     [
-      "placa",
-      "Placas"
-     ],
-     [
-      "escape",
-      "Escapes"
-     ],
-     [
-      "manija",
-      "Cavidades de manijas"
+      "detalles",
+      "Detalles exteriores"
      ],
      [
       "engine",
-      "Bahía y marco del motor"
+      "Motor"
      ]
     ]
    }
@@ -277,7 +253,25 @@ const V = {
    {
     "icon": "shield",
     "title": "Sellador cerámico de 7 meses de protección en todas las piezas del exterior.",
-    "body": "<b>Piezas donde se instala:</b> pintura, rines, vidrios, faros, marcos de puerta, entrepuertas, parrilla, insignias, cromos, placas, cavidades de manijas y escapes.<br>Aporta <b>brillo espejo, repelencia al agua y protección frente a rayos UV y contaminación de distintos tipos</b>. Facilita la limpieza y deja un acabado suave; ayuda a reducir la fricción y los microrayones durante un mantenimiento correcto."
+    "body": "<b>Piezas donde se instala:</b> pintura, rines, vidrios, faros, marcos de puerta, entrepuertas, parrilla, insignias, cromos, placas, cavidades de manijas y escapes.<br>Aporta <b>brillo espejo, repelencia al agua y protección frente a rayos UV y contaminación de distintos tipos</b>. Facilita la limpieza y deja un acabado suave; ayuda a reducir la fricción y los microrayones durante un mantenimiento correcto.",
+    "lista": [
+     [
+      "carroceria",
+      "Toda la pintura"
+     ],
+     [
+      "wheel",
+      "Rines"
+     ],
+     [
+      "vidrios",
+      "Vidrios y faros"
+     ],
+     [
+      "detalles",
+      "Detalles exteriores"
+     ]
+    ]
    },
    {
     "icon": "seat",
@@ -472,7 +466,25 @@ const V = {
    {
     "icon": "shield",
     "title": "Sellador cerámico de 7 meses de protección en todas las piezas del exterior.",
-    "body": "<b>Piezas donde se instala:</b> pintura, rines, vidrios, faros, marcos de puerta, entrepuertas, parrilla, insignias, cromos, placas, cavidades de manijas y escapes.<br>Aporta <b>brillo espejo, repelencia al agua y protección frente a rayos UV y contaminación de distintos tipos</b>. Facilita la limpieza y deja un acabado suave; ayuda a reducir la fricción y los microrayones durante un mantenimiento correcto."
+    "body": "<b>Piezas donde se instala:</b> pintura, rines, vidrios, faros, marcos de puerta, entrepuertas, parrilla, insignias, cromos, placas, cavidades de manijas y escapes.<br>Aporta <b>brillo espejo, repelencia al agua y protección frente a rayos UV y contaminación de distintos tipos</b>. Facilita la limpieza y deja un acabado suave; ayuda a reducir la fricción y los microrayones durante un mantenimiento correcto.",
+    "lista": [
+     [
+      "carroceria",
+      "Toda la pintura"
+     ],
+     [
+      "wheel",
+      "Rines"
+     ],
+     [
+      "vidrios",
+      "Vidrios y faros"
+     ],
+     [
+      "detalles",
+      "Detalles exteriores"
+     ]
+    ]
    },
    {
     "icon": "polish",
