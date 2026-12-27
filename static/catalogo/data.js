@@ -595,7 +595,7 @@ const V = {
   "kit": {
    "titulo": "Kit completo",
    "texto": "Todas las zonas",
-   "precio": "$9,650"
+   "precio": "$10,000"
   },
   "ver": {
    "texto": "Ver los productos que usamos",
@@ -1144,7 +1144,7 @@ const V = {
   "kit": {
    "titulo": "Kit completo",
    "texto": "Todas las zonas",
-   "precio": "$9,650"
+   "precio": "$10,000"
   },
   "ver": {
    "texto": "Ver los productos que usamos",
