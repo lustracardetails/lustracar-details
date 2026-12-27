@@ -90,12 +90,9 @@ details.proc summary .tit{flex:1}details.proc summary h2{margin:0}
 @media(min-width:640px){.piezas{grid-template-columns:repeat(6,minmax(0,1fr))}.piezas.n4{font-size:.8rem}}
 details.proc .ver-c{display:none}details.proc[open] .ver-c{display:inline}details.proc[open] .ver-a{display:none}
 details.proc summary:hover .ver{background:rgba(165,43,49,.18)}
-.aviso-abrir{flex:1;display:flex;align-items:center;gap:8px;margin:0;color:var(--muted);font-size:.9rem}.aviso-abrir svg{width:18px;height:18px;flex:none;color:var(--redtxt)}
 details.proc summary .mas{flex:none;transition:transform .2s}
 details.proc[open] summary .mas{transform:rotate(180deg)}
 details.proc .cuerpo{padding:0 16px 16px 58px;color:var(--muted)}
-.abrir{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:-4px 0 8px}
-.abrir button{background:none;border:0;color:var(--redtxt);font-weight:700;font-size:.88rem;cursor:pointer;min-height:44px;padding:0 4px}
 .sub{font:600 .78rem/1.3 var(--mont);letter-spacing:.12em;color:var(--redtxt);text-transform:uppercase;margin:22px 0 10px}
 
 .ben{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin:4px 0 10px}
@@ -230,7 +227,6 @@ const R={
   </div>`},
  paquete(v){const precio=v.precios.length===1?`<p class="uno">${v.precios[0][1]}<span>MXN</span></p>`:`<div class="ops">${v.precios.map(([d,p])=>`<div class="op"><small>${d}</small><b>${p}</b><em>MXN</em></div>`).join('')}</div>`;
   return `${cab(v)}${fotosPaquete(v)}
-  <div class="abrir"><p class="aviso-abrir">${ico('down')}Pulsa cada sección para ver toda su información.</p><button type="button" data-todo>Abrir todo</button></div>
   ${v.procedimientos.map((p,i)=>`<details class="tarj proc"><summary>${ico(p.icon)}<div class="tit"><h2><span class="n">${String(i+1).padStart(2,'0')} /</span> ${p.title}</h2>${p.lista?`<ul class="piezas n${p.lista.length}">${p.lista.map(([i,x])=>`<li>${ico(i)}<span>${x}</span></li>`).join('')}</ul>`:''}<span class="ver"><span class="ver-a">Ver más información</span><span class="ver-c">Ocultar información</span>${ico('down','mas')}</span></div></summary><div class="cuerpo"><p>${p.body}</p></div></details>`).join('')}
   ${v.verCeramicos?`<div class="lista">${boton(v.verCeramicos.texto,v.verCeramicos.a,{icon:'bottle'})}</div>`:''}
   ${beneficios(v.beneficiosTitulo,v.beneficios,v.nota)}
@@ -274,7 +270,6 @@ function ir(id,{recordar=true,scroll=0}={}){
 }
 main.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(b){ir(b.dataset.a);return}
- const t=e.target.closest('[data-todo]');if(t){const ds=[...main.querySelectorAll('details.proc')];const abrir=ds.some(d=>!d.open);ds.forEach(d=>d.open=abrir);t.textContent=abrir?'Cerrar todo':'Abrir todo'}
 });
 volver.onclick=()=>{const p=rastro.pop();if(p)ir(p.id,{recordar:false,scroll:p.scroll})};
 inicio.onclick=()=>{rastro.length=0;ir('inicio',{recordar:false})};
