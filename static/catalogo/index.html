@@ -255,6 +255,10 @@ const R={
 };
 R.extraPpf=R.ppf;
 
+// Enlaces directos con nombre nuevo; el enlace anterior sigue funcionando.
+const ENLACES={'recubrimiento-ceramico':'elite-solo-exterior'};
+const idDeEnlace=()=>{const h=location.hash.slice(1);return ENLACES[h]||h};
+const enlaceDe=id=>Object.keys(ENLACES).find(k=>ENLACES[k]===id)||id;
 function ir(id,{recordar=true,scroll=0}={}){
  if(id==='@extras')id=ultimoIndiceExtras;
  const v=V[id];if(!v)return ir('inicio',{recordar:false});
@@ -265,7 +269,7 @@ function ir(id,{recordar=true,scroll=0}={}){
  const t=plano(v.titulo);document.title=(id==='inicio'?'Catálogo de servicios':t)+' | Lustracar Details';
  ruta.textContent=id==='inicio'?'Catálogo de servicios':t;document.getElementById('anuncio').textContent=t;
  volver.disabled=!rastro.length;inicio.disabled=id==='inicio';
- if(location.hash!=='#'+id){try{history.replaceState(null,'','#'+id)}catch(e){}}
+ const enlace='#'+enlaceDe(id);if(location.hash!==enlace){try{history.replaceState(null,'',enlace)}catch(e){}}
  activarCarruseles();activarAviso();window.scrollTo({top:scroll,behavior:'instant'});main.focus({preventScroll:true});
 }
 main.addEventListener('click',e=>{
@@ -274,7 +278,7 @@ main.addEventListener('click',e=>{
 });
 volver.onclick=()=>{const p=rastro.pop();if(p)ir(p.id,{recordar:false,scroll:p.scroll})};
 inicio.onclick=()=>{rastro.length=0;ir('inicio',{recordar:false})};
-addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id&&id!==actual&&V[id])ir(id)});
+addEventListener('hashchange',()=>{const id=idDeEnlace();if(id&&id!==actual&&V[id])ir(id)});
 
 // Aviso «Desliza para ver precio»: visible mientras el precio siga más abajo de la pantalla.
 const avisoPrecio=document.getElementById('aviso-precio');let vigia=null;
@@ -306,7 +310,7 @@ function activarCarruseles(){
  c.addEventListener('pointermove',e=>{if(x===null)return;mover((e.clientX-x)/paso()*MS_POR_FOTO);x=e.clientX});
  ['pointerup','pointercancel'].forEach(t=>c.addEventListener(t,()=>{x=null}));
 }
-ir(V[location.hash.slice(1)]?location.hash.slice(1):'inicio',{recordar:false});
+ir(V[idDeEnlace()]?idDeEnlace():'inicio',{recordar:false});
 }
 </script>
 </body>
