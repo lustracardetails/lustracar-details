@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catálogo de servicios Lustracar Details</title>
-<meta name="claude:search" content="Catálogo interactivo de paquetes de detallado y protección automotriz a domicilio en Monterrey: Recubrimiento Cerámico, Premium, PPF por zonas, extras opcionales y productos utilizados. Botones para navegar entre paquetes, precios, carruseles de fotos de trabajos reales y fichas de productos. Fondo oscuro con acento rojo, como un menú de servicios o folleto digital.">
+<meta name="claude:search" content="Catálogo interactivo de paquetes de detallado y protección automotriz a domicilio en Monterrey: Recubrimiento Cerámico, PPF por zonas, extras opcionales y productos utilizados. Botones para navegar entre paquetes, precios, carruseles de fotos de trabajos reales y fichas de productos. Fondo oscuro con acento rojo, como un menú de servicios o folleto digital.">
 <meta name="theme-color" content="#121314">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.png">
@@ -155,7 +155,7 @@ main:focus{outline:none}
 <header>
   <div class="top">
     <img src="img/logo.png" alt="Lustracar Details" width="194" height="160">
-    <div class="lema">Detallado &amp; Protección<br>Automotriz Premium</div>
+    <div class="lema">Detallado &amp; Protección<br>Automotriz</div>
     <div class="nav"><button id="volver" type="button" disabled>Volver</button><button id="inicio" type="button" disabled>Inicio</button></div>
   </div>
   <div class="ruta" id="ruta">Catálogo de servicios</div>
@@ -164,7 +164,7 @@ main:focus{outline:none}
 <footer><b>LUSTRACAR DETAILS</b><span id="aviso-pie"></span></footer>
 <button class="aviso-precio" id="aviso-precio" type="button" hidden><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M6.5 1.5h7v12h5L10 24.5 1.5 13.5h5z"/></svg><span>Desliza para ver precio</span><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M6.5 1.5h7v12h5L10 24.5 1.5 13.5h5z"/></svg></button>
 <div class="sr" aria-live="polite" id="anuncio"></div>
-<script src="data.js?v=ac1586bc"></script>
+<script src="data.js?v=282bc842"></script>
 <script>
 {
 const I={
@@ -224,9 +224,9 @@ const R={
   <div class="lista">
    ${boton('Paquete de Recubrimiento Cerámico: Instalado en exterior&nbsp;COMPLETO','elite-solo-exterior',{icon:'paqCeramico',cls:'paq'})}
    ${boton('Protección con PPF:<br>Zonas seleccionadas','ppf',{icon:'paqPpf',cls:'paq',small:'Cotización personalizada con tu asesor'})}
-   ${boton('Detallado y Protección Premium:<br>Interior y Exterior','premium-interior-exterior',{icon:'paqCompleto',cls:'paq'})}
-   ${boton('Detallado y Protección Premium:<br>Solo Interior','premium-solo-interior',{icon:'paqInterior',cls:'paq'})}
-   ${boton('Detallado y Protección Premium:<br>Solo Exterior','premium-solo-exterior',{icon:'paqExterior',cls:'paq'})}
+   ${boton('Detallado y Protección:<br>Interior y Exterior','premium-interior-exterior',{icon:'paqCompleto',cls:'paq'})}
+   ${boton('Detallado y Protección:<br>Solo Interior','premium-solo-interior',{icon:'paqInterior',cls:'paq'})}
+   ${boton('Detallado y Protección:<br>Solo Exterior','premium-solo-exterior',{icon:'paqExterior',cls:'paq'})}
   </div>
   <div class="lista">
    ${boton('Ver TODOS los productos que usamos para realizar los servicios','productos',{cls:'sec'})}

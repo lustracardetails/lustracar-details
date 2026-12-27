@@ -209,9 +209,9 @@ const V = {
  "premium-interior-exterior": {
   "id": "premium-interior-exterior",
   "tipo": "paquete",
-  "etiqueta": "PAQUETE PREMIUM",
-  "titulo": "Detallado y Protección Premium:<br>Interior y Exterior",
-  "corto": "Premium: Interior y Exterior",
+  "etiqueta": "PAQUETE",
+  "titulo": "Detallado y Protección:<br>Interior y Exterior",
+  "corto": "Detallado y Protección: Interior y Exterior",
   "fotos": [
    "img/27-espuma-camioneta.webp",
    "img/34-interior-tesla.webp",
@@ -332,9 +332,9 @@ const V = {
  "premium-solo-interior": {
   "id": "premium-solo-interior",
   "tipo": "paquete",
-  "etiqueta": "PAQUETE PREMIUM",
-  "titulo": "Detallado y Protección Premium:<br>Solo Interior",
-  "corto": "Premium: Solo Interior",
+  "etiqueta": "PAQUETE",
+  "titulo": "Detallado y Protección:<br>Solo Interior",
+  "corto": "Detallado y Protección: Solo Interior",
   "fotos": [
    "img/34-interior-tesla.webp",
    "img/03-inyeccion-succion.webp",
@@ -412,9 +412,9 @@ const V = {
  "premium-solo-exterior": {
   "id": "premium-solo-exterior",
   "tipo": "paquete",
-  "etiqueta": "PAQUETE PREMIUM",
-  "titulo": "Detallado y Protección Premium:<br>Solo Exterior",
-  "corto": "Premium: Solo Exterior",
+  "etiqueta": "PAQUETE",
+  "titulo": "Detallado y Protección:<br>Solo Exterior",
+  "corto": "Detallado y Protección: Solo Exterior",
   "fotos": [
    "img/43-bmw-m4-espuma.webp",
    "img/22-rueda-espuma.webp",
@@ -578,7 +578,7 @@ const V = {
    {
     "icon": "check",
     "titulo": "Compatibilidad",
-    "texto": "Para Premium Interior y Exterior o Premium Solo Exterior. Para otros paquetes, usa su índice específico."
+    "texto": "Para Interior y Exterior o Solo Exterior. Para otros paquetes, usa su índice específico."
    }
   ],
   "opciones": [
@@ -632,11 +632,11 @@ const V = {
   ],
   "volver": [
    [
-    "Volver a Premium: Interior y Exterior",
+    "Volver a: Interior y Exterior",
     "premium-interior-exterior"
    ],
    [
-    "Volver a Premium: Solo Exterior",
+    "Volver a: Solo Exterior",
     "premium-solo-exterior"
    ]
   ]
@@ -683,7 +683,7 @@ const V = {
   ],
   "volver": [
    [
-    "Volver a Premium: Solo Interior",
+    "Volver a: Solo Interior",
     "premium-solo-interior"
    ]
   ]
@@ -1441,7 +1441,7 @@ const V = {
   "tipo": "categoria",
   "etiqueta": "PRODUCTOS / 12 DE 15",
   "titulo": "Cerámico de 1 año de duración",
-  "uso": "Opción de Dimension Carcare para servicios con protección de mayor duración. No está incluida automáticamente en Premium.",
+  "uso": "Opción de Dimension Carcare para servicios con protección de mayor duración. No está incluida automáticamente en los paquetes de Detallado y Protección.",
   "productos": [
    [
     "Soft Touch",
@@ -1456,7 +1456,7 @@ const V = {
   "tipo": "categoria",
   "etiqueta": "PRODUCTOS / 13 DE 15",
   "titulo": "Cerámico de 2 años de duración",
-  "uso": "Opción de Dimension Carcare para servicios con protección de mayor duración. No está incluida automáticamente en Premium.",
+  "uso": "Opción de Dimension Carcare para servicios con protección de mayor duración. No está incluida automáticamente en los paquetes de Detallado y Protección.",
   "productos": [
    [
     "7H",
@@ -1471,7 +1471,7 @@ const V = {
   "tipo": "categoria",
   "etiqueta": "PRODUCTOS / 14 DE 15",
   "titulo": "Cerámico de 5 años de duración",
-  "uso": "Opción de Dimension Carcare para servicios con protección de mayor duración. No está incluida automáticamente en Premium.",
+  "uso": "Opción de Dimension Carcare para servicios con protección de mayor duración. No está incluida automáticamente en los paquetes de Detallado y Protección.",
   "productos": [
    [
     "9H+",
@@ -1486,7 +1486,7 @@ const V = {
   "tipo": "categoria",
   "etiqueta": "PRODUCTOS / 15 DE 15",
   "titulo": "Cerámico de 7 años de duración",
-  "uso": "Opción de Dimension Carcare para servicios con protección de mayor duración. No está incluida automáticamente en Premium.",
+  "uso": "Opción de Dimension Carcare para servicios con protección de mayor duración. No está incluida automáticamente en los paquetes de Detallado y Protección.",
   "productos": [
    [
     "10H",
