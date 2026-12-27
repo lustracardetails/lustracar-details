@@ -41,20 +41,13 @@ p{margin:0 0 10px}
 .dur svg{width:18px;height:18px;color:var(--redtxt)}
 .pista{background:var(--red);border-radius:12px;padding:14px 16px;font-weight:700;margin:6px 0 16px}
 
-/* Carrusel de fotos */
-.carr{position:relative;margin:6px -16px 18px}
-.pista-fotos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px;scrollbar-width:none;scroll-behavior:smooth}
-.pista-fotos::-webkit-scrollbar{display:none}
-.pista-fotos figure{margin:0;flex:0 0 21vw;scroll-snap-align:center;border-radius:10px;overflow:hidden;background:var(--bg3);aspect-ratio:4/5}
-@media(min-width:720px){.pista-fotos figure{flex-basis:120px}}@media(min-width:1100px){.pista-fotos figure{flex-basis:135px}}
-.carr-btn{width:34px;height:34px}
-.v-inicio .pista-fotos figure{flex-basis:25vw}@media(min-width:720px){.v-inicio .pista-fotos figure{flex-basis:140px}}
+/* Carrusel de fotos: avanza sin pausas hacia la derecha; se puede arrastrar con el dedo */
+.carr{margin:6px -16px 18px;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.carr-pista{display:flex;width:max-content;will-change:transform}
+.carr-pista figure{margin:0 10px 0 0;flex:none;width:25vw;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--bg3)}
+@media(min-width:720px){.carr{margin:6px 0 18px}.carr-pista figure{width:140px}}
+.carr-pista img{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.pista-fotos img{width:100%;height:100%;object-fit:cover}
-.carr-btn{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(18,19,20,.75);cursor:pointer;display:grid;place-items:center}
-.carr-btn svg{width:18px;height:18px}
-.carr-btn.ant{left:8px}.carr-btn.sig{right:8px}
-@media(max-width:719px){.carr-btn{display:none}}
 
 /* Botones de navegación */
 .lista{display:grid;gap:10px;margin:8px 0 16px}
@@ -138,7 +131,7 @@ footer{max-width:860px;margin:0 auto;padding:16px 16px 40px;border-top:1px solid
 footer b{font:600 .74rem/1.4 var(--mont);letter-spacing:.12em;color:var(--redtxt)}
 .vista{animation:entra .25s ease}
 @keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.vista{animation:none}.pista-fotos{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.vista{animation:none}}
 main:focus{outline:none}
 .op b{display:block;font-size:clamp(1.25rem,5.6vw,1.5rem);line-height:1.1}.op em{font-style:normal;color:var(--muted);font-size:.8rem;font-weight:700}
 @media(max-width:420px){.lema{font-size:.6rem;letter-spacing:.03em}.nav button{padding:0 10px;font-size:.8rem}.top img{height:42px}}
@@ -212,7 +205,8 @@ const rastro=[];let actual=null;let ultimoIndiceExtras='extras';
 
 const boton=(texto,a,o={})=>`<button type="button" class="opc ${o.cls||''}" data-a="${a}">${ico(o.icon||'check')}<span>${texto}${o.small?`<small>${o.small}</small>`:''}</span>${ico('arrow','flecha')}</button>`;
 const tarjeta=(t)=>`<section class="tarj"><div class="cab">${ico(t.icon||'check')}<div>${t.titulo?`<h2>${t.titulo}</h2>`:''}<p>${t.texto}</p></div></div></section>`;
-const carrusel=(fotos,alt)=>!fotos.length?'':`<div class="carr" data-carr><div class="pista-fotos" tabindex="0" aria-label="${alt}">${fotos.map(([f,t],i)=>`<figure><img src="${f}" alt="${t}" loading="${i<6?'eager':'lazy'}" decoding="async"></figure>`).join('')}</div><button class="carr-btn ant" type="button" aria-label="Foto anterior">${ico('left')}</button><button class="carr-btn sig" type="button" aria-label="Foto siguiente">${ico('arrow')}</button></div>`;
+// Las fotos van dos veces seguidas para que la vuelta no se note, y al revés para que entren en orden por la izquierda.
+const carrusel=(fotos,alt)=>{if(!fotos.length)return '';const fila=(oculta)=>[...fotos].reverse().map(([f,t])=>`<figure${oculta?' aria-hidden="true"':''}><img src="${f}" alt="${oculta?'':t}" loading="lazy" decoding="async"></figure>`).join('');return `<div class="carr" data-carr role="group" aria-label="${alt}"><div class="carr-pista">${fila(false)}${fila(true)}</div></div>`};
 const cab=(v)=>`${v.etiqueta?`<p class="etq">${v.etiqueta}</p>`:''}<h1>${v.titulo}</h1>`;
 const beneficios=(titulo,lista,nota)=>`<p class="sub">${titulo}</p><div class="ben">${lista.map(([i,t])=>`<div>${ico(i)}<span>${t}</span></div>`).join('')}</div><p class="nota">${nota}</p>`;
 const whatsapp=()=>`<a class="opc wa" href="https://wa.me/message/KRME7DKJA56XJ1" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg><span>Cotizar PPF a domicilio vía WhatsApp</span>${ico('arrow','flecha')}</a>`;
@@ -223,7 +217,7 @@ const R={
   ${carrusel(FOTOS_WEB,'Fotos de nuestro trabajo. Desliza para ver más.')}
   <p class="pista">Pulsa cada botón para ver el contenido y precio de cada paquete.</p>
   <div class="lista">
-   ${boton('Paquete de Recubrimiento Cerámico:<br>Solo Exterior<br>(1, 2, 5 o 7 años de duración)','elite-solo-exterior',{icon:'shield',cls:'paq',small:'Servicio hecho en 6 a 7 horas'})}
+   ${boton('Paquete de Recubrimiento Cerámico:&nbsp;Solo&nbsp;Exterior<br>(1, 2, 5 o 7 años de duración)','elite-solo-exterior',{icon:'shield',cls:'paq',small:'Servicio hecho en 6 a 7 horas'})}
    ${boton('Protección con PPF:<br>Zonas seleccionadas','ppf',{icon:'film',cls:'paq',small:'Cotización personalizada con tu asesor'})}
    ${boton('Detallado y Protección Premium:<br>Interior y Exterior','premium-interior-exterior',{icon:'shield',cls:'paq',small:'Servicio hecho en 6 a 7 horas'})}
    ${boton('Detallado y Protección Premium:<br>Solo Interior','premium-solo-interior',{icon:'shield',cls:'paq',small:'Servicio hecho en 6 a 7 horas'})}
@@ -290,19 +284,26 @@ function activarAviso(){
  vigia.observe(x);
 }
 avisoPrecio.onclick=()=>{const x=document.getElementById('precio');if(!x)return;x.scrollIntoView({behavior:quieto?'auto':'smooth',block:'start'});x.setAttribute('tabindex','-1');x.focus({preventScroll:true})};
-let timers=[];
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MS_POR_FOTO=1500; // misma velocidad que el carrusel de la página principal: una foto cada 1.5 segundos
+let precarga=null;
 function activarCarruseles(){
- timers.forEach(clearInterval);timers=[];
- main.querySelectorAll('[data-carr]').forEach(c=>{
-  const p=c.querySelector('.pista-fotos');
-  const paso=d=>{const w=p.querySelector('figure').offsetWidth+10;const fin=p.scrollLeft+p.clientWidth>=p.scrollWidth-4;if(d>0&&fin)p.scrollTo({left:0});else if(d<0&&p.scrollLeft<=4)p.scrollTo({left:p.scrollWidth});else p.scrollBy({left:d*w})};
-  // Misma velocidad que el carrusel de la página principal (1.5 s); al tocarlo descansa 3 s y sigue.
-  let pausa=false,t;const descansa=()=>{pausa=true;clearTimeout(t);t=setTimeout(()=>pausa=false,3000)};
-  c.querySelector('.ant').onclick=()=>{descansa();paso(-1)};c.querySelector('.sig').onclick=()=>{descansa();paso(1)};
-  p.addEventListener('pointerdown',descansa);p.addEventListener('touchend',descansa,{passive:true});p.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();descansa();paso(1)}if(e.key==='ArrowLeft'){e.preventDefault();descansa();paso(-1)}});
-  if(!quieto)timers.push(setInterval(()=>{if(!pausa&&!document.hidden)paso(1)},1500));
- });
+ clearInterval(precarga);
+ const c=main.querySelector('[data-carr]');if(!c)return;
+ const pista=c.firstElementChild,figs=[...pista.children],n=figs.length/2,vuelta=n*MS_POR_FOTO;
+ const paso=()=>figs[0].getBoundingClientRect().width+10;
+ const anim=pista.animate([{transform:'translateX(-50%)'},{transform:'translateX(0)'}],{duration:vuelta,iterations:Infinity,easing:'linear'});
+ const mover=ms=>{anim.currentTime=((anim.currentTime+ms)%vuelta+vuelta)%vuelta};
+ mover(c.clientWidth/paso()*MS_POR_FOTO);
+ if(quieto)anim.pause();
+ // Carga unas fotos antes de que entren a la pantalla
+ const cargar=()=>{const k=2*n-Math.floor(anim.currentTime%vuelta/MS_POR_FOTO)-n,ver=Math.ceil(c.clientWidth/paso());for(let i=k-5;i<=k+ver+1;i++){const f=figs[(i+2*n)%(2*n)];f.firstElementChild.loading='eager'}};
+ cargar();precarga=setInterval(cargar,700);
+ // Arrastrar con el dedo o el mouse: la foto sigue al dedo y al soltar continúa
+ let x=null;
+ c.addEventListener('pointerdown',e=>{x=e.clientX;c.setPointerCapture(e.pointerId)});
+ c.addEventListener('pointermove',e=>{if(x===null)return;mover((e.clientX-x)/paso()*MS_POR_FOTO);x=e.clientX});
+ ['pointerup','pointercancel'].forEach(t=>c.addEventListener(t,()=>{x=null}));
 }
 ir(V[location.hash.slice(1)]?location.hash.slice(1):'inicio',{recordar:false});
 }
