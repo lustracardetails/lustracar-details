@@ -244,6 +244,9 @@ export const servicios = [
     resumen: 'Aporta repelencia intensa al agua, ayuda a reducir la adherencia de suciedad y diversos tipos de contaminación, ofrece protección frente a rayos UV y ayuda a reducir la fricción durante el mantenimiento. En superficies brillantes, realza el acabado espejo.',
     imagen: 'servicio-ceramico.webp',
     imagenAlt: 'Aplicación de recubrimiento cerámico sobre la pintura roja de un carro',
+    // Fondo de la página (la tarjeta del inicio sigue usando "imagen")
+    fondo: 'fondo-ceramico.webp',
+    fondoAlt: 'Frasco de recubrimiento cerámico Dimension Car Care 9H+ frente a un auto blanco que se está puliendo',
     // Sinónimos y frases de búsqueda (SEO): van al schema.
     alias: ['Cerámico para carro', 'Tratamiento cerámico automotriz', 'Nano cerámico para auto', 'Protección cerámica de pintura de vehículo'],
     esExtra: false,

@@ -560,8 +560,8 @@ function paginaServicio(s) {
     : '';
   const cuerpo = `
 ${hero({
-  imagen: s.imagen,
-  alt: s.imagenAlt,
+  imagen: s.fondo || s.imagen,
+  alt: s.fondoAlt || s.imagenAlt,
   eyebrow: s.eyebrow,
   h1: s.h1,
   lead: s.lead,
@@ -610,7 +610,7 @@ ${ctaFinal()}`;
       descripcion: s.descripcion,
       cuerpo,
       ogImg: s.imagen,
-      preloadImg: s.imagen,
+      preloadImg: s.fondo || s.imagen,
       graph: [schemaServicio(s), schemaFAQ(s.faqs), schemaBreadcrumb(crumbs)],
     }),
   };

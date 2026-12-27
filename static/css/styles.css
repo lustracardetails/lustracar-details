@@ -918,3 +918,6 @@ body.visor-abierto .float-stack { display: none; }
 .ben svg { width: 28px; height: 28px; flex: none; color: var(--accent-text); }
 .ben-nota { margin: 0; color: var(--muted); font-size: .95rem; }
 @media (min-width: 960px) { .ben { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 28px; } }
+/* Fondo del cerámico: encuadre para que se vea completo el frasco */
+.hero-img[src*="fondo-ceramico"] { object-position: 14% 50%; }
+@media (max-width: 719px) { .hero-img[src*="fondo-ceramico"] { object-position: 37% 50%; } }
