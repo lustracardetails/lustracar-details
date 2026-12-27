@@ -260,14 +260,12 @@ const R={
   ${v.verCeramicos?`<div class="lista">${boton(v.verCeramicos.texto,v.verCeramicos.a,{icon:'bottle'})}</div>`:''}
   ${beneficios(v.beneficiosTitulo,v.beneficios,v.nota)}
   <section class="precio" id="precio"><p class="etq">${v.precioTitulo}</p>${precio}</section>
-  <div class="lista">${whatsapp()}</div>
-  <div class="lista">${boton('Agregar un extra opcional al paquete',v.extras,{cls:'roja'})}${boton('Ver TODOS los productos que usamos para realizar este servicio','productos',{icon:'bottle'})}${regresar()}</div>`},
+  <div class="lista">${whatsapp()}${boton('Ver TODOS los productos que usamos para realizar este servicio','productos',{icon:'bottle'})}${boton('Agregar un extra opcional al paquete',v.extras,{cls:'roja'})}${regresar()}</div>`},
  ppf(v){return `${cab(v)}${fotosPaquete(v)}
   <section class="precio ppf-precios"><p class="etq">${v.preciosTitulo}</p>
   <ul class="tarifas">${v.precios.map(([i,t,d,p])=>`<li>${ico(i)}<span>${t}${d?`<small>${d}</small>`:''}</span><b>${p}</b></li>`).join('')}</ul>
   <div class="kit">${ico('paqPpf')}<span>${v.kit.titulo}<small>${v.kit.texto}</small></span><b>${v.kit.precio}<em>MXN</em></b></div></section>
-  <div class="lista">${whatsapp()}</div>
-  <div class="lista">${boton(v.ver.texto,v.ver.a,{icon:'bottle'})}${v.tipo==='extraPpf'?boton('Volver al índice de extras','@extras',{cls:'sec',icon:'left'}):''}${regresar()}</div>`},
+  <div class="lista">${whatsapp()}${boton(v.ver.texto,v.ver.a,{icon:'bottle'})}${v.tipo==='extraPpf'?boton('Volver al índice de extras','@extras',{cls:'sec',icon:'left'}):''}${regresar()}</div>`},
  indiceExtras(v){return `${cab(v)}${v.tarjetas.map(tarjeta).join('')}<div class="lista">${v.opciones.map(([i,t,a,g])=>boton(t,a,{icon:i,small:g?`<b class="gratis">${g}</b>`:''})).join('')}</div><div class="lista">${v.volver.map(([t,a])=>boton(t,a,{cls:'sec',icon:'left'})).join('')}${regresar()}</div>`},
  extra(v){return `${cab(v)}
   ${v.incluye?tarjeta({icon:v.icon,titulo:'Qué incluye',texto:v.incluye}):''}
