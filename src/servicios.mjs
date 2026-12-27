@@ -346,7 +346,6 @@ export const servicios = [
       'Combinado con cerámico, la protección más completa.',
     ],
     proceso: [
-      { t: "Cotización personalizada con tu asesor", d: "Elige las zonas del interior o exterior que quieres proteger. Contacta a tu asesor de Lustracar Details para cotizar el servicio según tu vehículo y las piezas seleccionadas." },
       { t: "Zonas donde instalamos PPF", d: "Molduras de cualquier tamaño en negro piano interior y exterior. Insignias y cavidades de manijas. Faros delanteros y traseros. Quemacocos. Pantallas interiores. Espejos y retrovisores." },
       { t: "Corte a la medida", d: "Cortamos la película a la medida de cada pieza con un plotter de corte de precisión." },
       { t: "Limpieza y descontaminación", d: "Lavamos, descontaminamos y desengrasamos cada zona para que no quede ni una partícula debajo de la película." },
