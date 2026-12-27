@@ -164,7 +164,7 @@ main:focus{outline:none}
 <footer><b>LUSTRACAR DETAILS</b><span id="aviso-pie"></span></footer>
 <button class="aviso-precio" id="aviso-precio" type="button" hidden><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M6.5 1.5h7v12h5L10 24.5 1.5 13.5h5z"/></svg><span>Desliza para ver precio</span><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M6.5 1.5h7v12h5L10 24.5 1.5 13.5h5z"/></svg></button>
 <div class="sr" aria-live="polite" id="anuncio"></div>
-<script src="data.js?v=6ea18bb7"></script>
+<script src="data.js?v=34cf0bf9"></script>
 <script>
 const PROMO=(sinAsientos)=>`<div class="promo"><p class="promo-t"><span class="pct" aria-hidden="true">%</span>Promoción: del 5% al 40% de descuento</p><p>El descuento depende del modelo y año de tu vehículo, ${sinAsientos?'':'el material de los asientos, '}cuántos paquetes agendes y la zona del servicio a domicilio.</p></div>`;
 const DESC=()=>`<div class="desc"><span class="pct" aria-hidden="true">%</span><span><b>¡Descuento disponible!</b> Del 5% al 40% de descuento.</span></div>`;
@@ -211,7 +211,7 @@ const R={
   ${DESC()}
   <p class="pista">Pulsa cada botón para ver el contenido y precio de cada paquete.</p>
   <div class="lista">
-   ${boton('Detallado y Protección Élite:<br>Solo Exterior<br>(Recubrimiento Cerámico de 1, 2, 5 o 7 años de protección)','elite-solo-exterior',{icon:'shield',cls:'paq',small:'Servicio hecho en 6 a 7 horas'})}
+   ${boton('Paquete de Recubrimiento Cerámico:<br>Solo Exterior<br>(1, 2, 5 o 7 años de duración)','elite-solo-exterior',{icon:'shield',cls:'paq',small:'Servicio hecho en 6 a 7 horas'})}
    ${boton('Protección con PPF:<br>Zonas seleccionadas','ppf',{icon:'film',cls:'paq',small:'Cotización personalizada con tu asesor'})}
    ${boton('Detallado y Protección Premium:<br>Interior y Exterior','premium-interior-exterior',{icon:'shield',cls:'paq',small:'Servicio hecho en 6 a 7 horas'})}
    ${boton('Detallado y Protección Premium:<br>Solo Interior','premium-solo-interior',{icon:'shield',cls:'paq',small:'Servicio hecho en 6 a 7 horas'})}

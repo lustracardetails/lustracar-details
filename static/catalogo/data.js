@@ -69,7 +69,7 @@ const V = {
   "id": "elite-solo-exterior",
   "tipo": "paquete",
   "etiqueta": "PAQUETE ÉLITE",
-  "titulo": "Detallado y Protección Élite:<br>Solo Exterior",
+  "titulo": "Paquete de Recubrimiento Cerámico:<br>Solo Exterior<br>(1, 2, 5 o 7 años de duración)",
   "corto": "Élite: Solo Exterior",
   "duracion": "Servicio hecho en 6 a 7 horas",
   "fotos": [
