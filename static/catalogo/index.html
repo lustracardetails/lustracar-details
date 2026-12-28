@@ -259,7 +259,7 @@ const R={
    ${boton('Detallado y Protección Premium con Sellador&nbsp;Cerámico:<br><i class="cual">Interior y Exterior</i>','premium-interior-exterior',{icon:'paqCompleto',cls:'paq auto',n:2,small:'Instalado en exterior COMPLETO'})}
    ${boton('Protección Premium con&nbsp;PPF:<br>Zonas seleccionadas','ppf',{icon:'paqPpfReal',cls:'paq real',n:3})}
    ${boton('Detallado y Protección Premium:<br><i class="cual">Solo Interior</i>','premium-solo-interior',{icon:'paqInterior',cls:'paq real',n:4})}
-   ${boton('Detallado y Protección Premium con Sellador Cerámico:<br><i class="cual">Solo Exterior</i>','premium-solo-exterior',{icon:'paqExterior',cls:'paq auto',n:5,small:'Instalado en exterior COMPLETO'})}
+   ${boton('Detallado y Protección Premium con Sellador&nbsp;Cerámico:<br><i class="cual">Solo Exterior</i>','premium-solo-exterior',{icon:'paqExterior',cls:'paq auto',n:5,small:'Instalado en exterior COMPLETO'})}
   </div>`},
  paquete(v){const precio=v.precios.length===1?`<p class="uno">${v.precios[0][1]}<span>MXN</span></p>`:`<div class="ops">${v.precios.map(([d,p])=>`<div class="op"><small>${d.replace(/^\d+ años?/,'<strong>$&</strong>')}</small><b>${p}</b><em>MXN</em></div>`).join('')}</div>`;
   return `${cab(v)}${fotosPaquete(v)}
