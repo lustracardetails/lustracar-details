@@ -329,7 +329,7 @@ const V = {
   "precios": [
    [
     null,
-    "$4,350"
+    "$4,650"
    ]
   ],
   "extras": "extras"
