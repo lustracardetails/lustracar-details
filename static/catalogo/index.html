@@ -41,8 +41,8 @@ p{margin:0 0 10px}
 /* Carrusel de fotos: avanza sin pausas hacia la derecha; se puede arrastrar con el dedo */
 .carr{margin:6px -16px 18px;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
 .carr-pista{display:flex;width:max-content;will-change:transform}
-.carr-pista figure{margin:0 10px 0 0;flex:none;width:25vw;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--bg3)}
-@media(min-width:720px){.carr{margin:6px 0 18px}.carr-pista figure{width:140px}}
+.carr-pista figure{margin:0 9px 0 0;flex:none;width:20vw;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--bg3)}
+@media(min-width:720px){.carr{margin:6px 0 18px}.carr-pista figure{width:112px}}
 /* Carrusel de cada paquete: mucho más pequeño */
 .carr.mini{margin-top:12px;margin-bottom:14px}
 .carr.mini figure{width:15vw;margin-right:7px;border-radius:8px}
@@ -63,7 +63,12 @@ p{margin:0 0 10px}
 .opc>svg{width:28px;height:28px;flex:none;color:#fff}
 .opc span{flex:1}
 .opc small{display:block;font-weight:400;color:var(--muted);font-size:.88rem;margin-top:4px}
-.opc.paq .cual{font-size:.9rem;font-style:italic;font-weight:600}
+.opc.paq{font-size:clamp(.84rem,3.85vw,.98rem)}
+/* «Premium» siempre en el primer renglón: en celular ese renglón pasa por arriba de la flecha */
+@media(min-width:351px) and (max-width:719px){.opc .t1{display:block;white-space:nowrap;margin-right:-42px;letter-spacing:-.01em}.opc .b1{display:none}.opc.corto{min-height:86px}.opc.corto>.flecha{margin-top:28px}}
+@media(min-width:370px) and (max-width:719px){.opc .t2{display:block;white-space:nowrap;margin-right:-12px;letter-spacing:-.012em}}
+@media(max-width:369px){.opc .t2+.b1{display:inline}}
+.opc.paq .cual{font-size:.92em;font-style:italic;font-weight:600}
 .opc.auto>svg:not(.flecha){width:34px;height:34px;margin:0 -3px}
 .opc.real>svg:not(.flecha){width:32px;height:32px;margin:0 -2px}
 h1 .cual{font-size:.86em;font-style:italic;font-weight:600}
@@ -255,11 +260,11 @@ const R={
  inicio(v){return `<h1 class="sr-only">${v.titulo}</h1>
   ${carrusel(FOTOS_WEB,'Fotos de nuestro trabajo. Desliza para ver más.')}
   <div class="lista">
-   ${boton('Detallado y Protección Premium con Recubrimiento Cerámico:<br><i class="cual">Solo Exterior</i>','elite-solo-exterior',{icon:'paqCeramico',cls:'paq',n:1,small:'Instalado en exterior COMPLETO'})}
-   ${boton('Detallado y Protección Premium con Sellador&nbsp;Cerámico:<br><i class="cual">Interior y Exterior</i>','premium-interior-exterior',{icon:'paqCompleto',cls:'paq auto',n:2,small:'Instalado en exterior COMPLETO'})}
+   ${boton('<span class="t1">Detallado y Protección Premium</span> <span class="t2">con Recubrimiento Cerámico:</span><br class="b1"><i class="cual">Solo Exterior</i>','elite-solo-exterior',{icon:'paqCeramico',cls:'paq',n:1,small:'Instalado en exterior COMPLETO'})}
+   ${boton('<span class="t1">Detallado y Protección Premium</span> con Sellador&nbsp;Cerámico:<br><i class="cual">Interior y Exterior</i>','premium-interior-exterior',{icon:'paqCompleto',cls:'paq auto',n:2,small:'Instalado en exterior COMPLETO'})}
    ${boton('Protección Premium con&nbsp;PPF:<br>Zonas seleccionadas','ppf',{icon:'paqPpfReal',cls:'paq real',n:3})}
-   ${boton('Detallado y Protección Premium:<br><i class="cual">Solo Interior</i>','premium-solo-interior',{icon:'paqInterior',cls:'paq real',n:4})}
-   ${boton('Detallado y Protección Premium con Sellador&nbsp;Cerámico:<br><i class="cual">Solo Exterior</i>','premium-solo-exterior',{icon:'paqExterior',cls:'paq auto',n:5,small:'Instalado en exterior COMPLETO'})}
+   ${boton('<span class="t1">Detallado y Protección Premium:</span><br class="b1"><i class="cual">Solo Interior</i>','premium-solo-interior',{icon:'paqInterior',cls:'paq real corto',n:4})}
+   ${boton('<span class="t1">Detallado y Protección Premium</span> con Sellador&nbsp;Cerámico:<br><i class="cual">Solo Exterior</i>','premium-solo-exterior',{icon:'paqExterior',cls:'paq auto',n:5,small:'Instalado en exterior COMPLETO'})}
   </div>`},
  paquete(v){const precio=v.precios.length===1?`<p class="uno">${v.precios[0][1]}<span>MXN</span></p>`:`<div class="ops">${v.precios.map(([d,p])=>`<div class="op"><small>${d.replace(/^\d+ años?/,'<strong>$&</strong>')}</small><b>${p}</b><em>MXN</em></div>`).join('')}</div>`;
   return `${cab(v)}${fotosPaquete(v)}
