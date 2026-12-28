@@ -69,8 +69,8 @@ const V = {
   "id": "elite-solo-exterior",
   "tipo": "paquete",
   "etiqueta": "RECUBRIMIENTO CERÁMICO",
-  "titulo": "Detallado y Protección con Recubrimiento Cerámico:<br>Solo Exterior<br>(1, 2, 5 o 7 años de protección)",
-  "corto": "Recubrimiento Cerámico: Solo Exterior",
+  "titulo": "Detallado y Protección Premium con Recubrimiento Cerámico:<br><i class=\"cual\">Solo Exterior</i><br>(1, 2, 5 o 7 años de protección)",
+  "corto": "Detallado y Protección Premium con Recubrimiento Cerámico: Solo Exterior",
   "fotos": [
    "img/56-ceramico-aplicador.webp",
    "img/58-pulido-cofre-bmw.webp",
@@ -210,8 +210,8 @@ const V = {
   "id": "premium-interior-exterior",
   "tipo": "paquete",
   "etiqueta": "PAQUETE",
-  "titulo": "Detallado y Protección:<br>Interior y Exterior",
-  "corto": "Detallado y Protección: Interior y Exterior",
+  "titulo": "Detallado y Protección Premium con Sellador Cerámico:<br><i class=\"cual\">Interior y Exterior</i>",
+  "corto": "Detallado y Protección Premium con Sellador Cerámico: Interior y Exterior",
   "fotos": [
    "img/27-espuma-camioneta.webp",
    "img/34-interior-tesla.webp",
@@ -338,8 +338,8 @@ const V = {
   "id": "premium-solo-interior",
   "tipo": "paquete",
   "etiqueta": "PAQUETE",
-  "titulo": "Detallado y Protección:<br>Solo Interior",
-  "corto": "Detallado y Protección: Solo Interior",
+  "titulo": "Detallado y Protección Premium:<br><i class=\"cual\">Solo Interior</i>",
+  "corto": "Detallado y Protección Premium: Solo Interior",
   "fotos": [
    "img/34-interior-tesla.webp",
    "img/03-inyeccion-succion.webp",
@@ -418,8 +418,8 @@ const V = {
   "id": "premium-solo-exterior",
   "tipo": "paquete",
   "etiqueta": "PAQUETE",
-  "titulo": "Detallado y Protección:<br>Solo Exterior",
-  "corto": "Detallado y Protección: Solo Exterior",
+  "titulo": "Detallado y Protección Premium con Sellador Cerámico:<br><i class=\"cual\">Solo Exterior</i>",
+  "corto": "Detallado y Protección Premium con Sellador Cerámico: Solo Exterior",
   "fotos": [
    "img/43-bmw-m4-espuma.webp",
    "img/22-rueda-espuma.webp",
@@ -537,7 +537,7 @@ const V = {
   "id": "ppf",
   "tipo": "ppf",
   "etiqueta": "LUSTRACAR DETAILS",
-  "titulo": "Protección con PPF por zonas seleccionadas",
+  "titulo": "Protección Premium con PPF:<br>Zonas seleccionadas",
   "fotos": [
    "img/07-ppf-poste.webp",
    "img/50-ppf-faro.webp",
