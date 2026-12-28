@@ -282,6 +282,11 @@ const V = {
     "body": "Detallado, aspirado, lavado y desinfección de <b>asientos de piel o vinil</b>; alfombra, tapetes, cielo, postes y cinturones; consolas, tablero, volante, botones, rincones, rieles, puertas, cajuela, portavasos, rejillas de ventilación, marcos, entrepuertas y gomas de puertas.<br><b>Equipo:</b> jabón desinfectante/bactericida, vapor, aspiradoras, brochas, cepillos giratorios y pistola de aire conectada a compresor. Incluye limpieza y tratamiento de piel para recuperar su apariencia, <b>sin pigmentación.</b>"
    },
    {
+    "icon": "seat",
+    "title": "Lavado intensivo de asientos de tela o alfombra (en caso de aplicar).",
+    "body": "Lavado profundo de <b>asientos de tela o alfombra</b> con productos adecuados, cepillado y extracción para retirar suciedad incrustada y reducir manchas y olores. Se trabaja según el material y su estado; el resultado depende del tipo y antigüedad de las manchas. El tiempo de secado varía con la ventilación y las condiciones ambientales."
+   },
+   {
     "icon": "shield",
     "title": "Protección cerámica de 10 meses de duración en todos los plásticos y gomas del interior.",
     "body": "Protección cerámica, hidratación y acondicionado de <b>todos los plásticos, vinil y gomas interiores durante 10 meses</b>. Ayuda frente a rayos UV, agua, suciedad y contaminación. Incluye <b>acondicionado de piel</b>, acabado <b>mate</b> en plásticos, piel y vinil y <b>aromatizante de regalo.</b>"
