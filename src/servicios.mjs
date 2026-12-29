@@ -234,13 +234,13 @@ export const servicios = [
     nombre: 'Recubrimiento cerámico',
     nombreSchema: 'Recubrimiento cerámico multisuperficie Dimension Car Care',
     serviceType: 'Recubrimiento cerámico automotriz',
-    palabraClave: 'recubrimiento cerámico Monterrey',
-    titulo: 'Recubrimiento cerámico para carro a domicilio en Monterrey',
+    palabraClave: 'recubrimiento cerámico para carros en Monterrey',
+    titulo: 'Recubrimiento cerámico para carros en Monterrey a domicilio',
     descripcion:
-      'Recubrimiento cerámico para carro Dimension Car Care de 1, 2, 5 o 7 años: protección UV, repelencia al agua y brillo. A domicilio en Monterrey.',
-    h1: 'Recubrimiento cerámico para autos en Monterrey',
+      'Recubrimiento cerámico para carros y camionetas a domicilio en Monterrey: 1, 2, 5 o 7 años de protección UV, repelencia al agua y brillo espejo.',
+    h1: 'Recubrimiento cerámico para carros en Monterrey',
     eyebrow: 'Cerámicos',
-    lead: "Recubrimientos cerámicos de 1 a 7 años, instalados en todas las piezas, de Dimension Car Care.\n\nAporta repelencia intensa al agua, ayuda a reducir la adherencia de suciedad y diversos tipos de contaminación, ofrece protección frente a rayos UV y ayuda a reducir la fricción durante el mantenimiento. En superficies brillantes, realza el acabado espejo.",
+    lead: "Recubrimientos cerámicos para carros, de 1 a 7 años, instalados en todas las piezas, de Dimension Car Care.\n\nAporta repelencia intensa al agua, ayuda a reducir la adherencia de suciedad y diversos tipos de contaminación, ofrece protección frente a rayos UV y ayuda a reducir la fricción durante el mantenimiento. En superficies brillantes, realza el acabado espejo.",
     resumen: 'Aporta repelencia intensa al agua, ayuda a reducir la adherencia de suciedad y diversos tipos de contaminación, ofrece protección frente a rayos UV y ayuda a reducir la fricción durante el mantenimiento. En superficies brillantes, realza el acabado espejo.',
     imagen: 'servicio-ceramico.webp',
     imagenAlt: 'Aplicación de recubrimiento cerámico sobre la pintura roja de un carro',
@@ -248,7 +248,7 @@ export const servicios = [
     fondo: 'fondo-ceramico-7h.webp',
     fondoAlt: 'Frasco de recubrimiento cerámico Dimension Car Care 7H+ frente a una BMW X3 gris',
     // Sinónimos y frases de búsqueda (SEO): van al schema.
-    alias: ['Cerámico para carro', 'Tratamiento cerámico automotriz', 'Nano cerámico para auto', 'Protección cerámica de pintura de vehículo'],
+    alias: ['Recubrimiento cerámico para carros', 'Cerámico para carros', 'Recubrimiento cerámico para camionetas', 'Cerámico automotriz', 'Tratamiento cerámico para carros', 'Nano cerámico para autos', 'Ceramic coating', 'Protección cerámica para pintura de carro'],
     esExtra: false,
     // Se muestra después de los pasos, con los mismos iconos y textos que el catálogo
     propiedades: {
@@ -270,8 +270,24 @@ export const servicios = [
     ],
     faqs: [
       {
+        q: '¿Qué es el recubrimiento cerámico para carros?',
+        a: 'Es una capa transparente que, al curar, se une a la superficie del carro y la protege. También se le conoce como cerámico automotriz, nano cerámico, tratamiento cerámico o ceramic coating. Repele el agua, ayuda a proteger la pintura de los rayos UV y de la contaminación, y realza el brillo.',
+      },
+      {
+        q: '¿En qué partes del carro se instala el cerámico?',
+        a: 'En todo el exterior, excepto las llantas: pintura, rines, vidrios, faros, plásticos exteriores, gomas de ventana, parrilla, cromos, insignias y escapes.',
+      },
+      {
+        q: '¿Instalan el recubrimiento cerámico a domicilio?',
+        a: 'Sí. Vamos a tu domicilio en Monterrey, San Pedro Garza García, San Nicolás de los Garza, Guadalupe, Apodaca, Santa Catarina, General Escobedo, Santiago y Juárez.',
+      },
+      {
+        q: '¿Conviene poner cerámico en un carro nuevo o en una camioneta?',
+        a: 'Sí. En un carro o camioneta nueva ayuda a conservar el brillo de la pintura desde el principio. Si el vehículo ya tiene uso, primero descontaminamos y pulimos la pintura, y después instalamos el cerámico.',
+      },
+      {
         q: '¿Cuánto dura realmente un recubrimiento cerámico?',
-        a: 'Ofrecemos opciones de 1, 2, 5 o 7 años. Esa duración se alcanza con un mantenimiento adecuado: lavados con productos neutros y sin autolavados de rodillos. Un auto que se lava mal pierde la protección más rápido.',
+        a: 'Ofrecemos opciones de 1, 2, 5 o 7 años. Esa duración se alcanza con un mantenimiento adecuado: lavados con productos neutros y sin autolavados de rodillos. Un carro que se lava mal pierde la protección más rápido.',
       },
       {
         q: '¿El cerámico evita los rayones?',
@@ -279,11 +295,11 @@ export const servicios = [
       },
       {
         q: '¿Se puede aplicar cerámico sin pulir?',
-        a: 'Se puede, pero el cerámico deja sellados los defectos que tenga la pintura. Si tu auto tiene microrrayones u opacidad, lo recomendable es pulir antes.',
+        a: 'Se puede, pero el cerámico deja sellados los defectos que tenga la pintura. Si tu carro tiene microrrayones u opacidad, lo recomendable es pulir antes.',
       },
       {
-        q: '¿Cuánto cuesta un recubrimiento cerámico?',
-        a: 'Depende de la duración que elijas, del tamaño del auto y del estado de la pintura. Escríbenos por WhatsApp para cotizar.',
+        q: '¿Cuánto cuesta el recubrimiento cerámico para carros?',
+        a: 'Depende de la duración que elijas, del tamaño del carro y del estado de la pintura. Escríbenos por WhatsApp para cotizar.',
       },
     ],
     relacionados: ['pulido', 'ppf', 'exteriores'],
