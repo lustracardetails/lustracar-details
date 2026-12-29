@@ -332,8 +332,7 @@ const V = {
     "$4,650"
    ]
   ],
-  "extras": "extras",
-  "descuento": "del 5% al 15%"
+  "extras": "extras"
  },
  "premium-solo-interior": {
   "id": "premium-solo-interior",
