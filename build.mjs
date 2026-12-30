@@ -196,7 +196,9 @@ function schemaNegocio() {
     name: site.nombre,
     slogan: site.lema,
     description:
-      'Detallado y protección automotriz a domicilio en Monterrey y su área metropolitana: interiores, exteriores, pulido, recubrimientos cerámicos y PPF.',
+      'Detallado automotriz a domicilio en Monterrey y su área metropolitana: recubrimiento cerámico para carros, pulido, PPF, detallado de interiores y lavado de exteriores.',
+    // Temas del negocio (SEO): solo los lee Google, no se ven en la página.
+    knowsAbout: ['Detallado automotriz a domicilio', 'Car detailing', 'Estética automotriz', 'Recubrimiento cerámico para carros', 'Pulido y corrección de pintura', 'Película de protección de pintura (PPF)', 'Detallado de interiores de carro'],
     url: `${BASE}/`,
     areaServed: areaServed(),
     sameAs: [site.instagram, site.tiktok],
@@ -740,9 +742,9 @@ ${ctaFinal()}`;
     url: '/',
     html: layout({
       url: '/',
-      titulo: 'Detallado y Protección Premium Automotriz a Domicilio en Monterrey',
+      titulo: 'Detallado Automotriz a Domicilio en Monterrey | Lustracar Details',
       descripcion:
-        'Estética y detallado automotriz a domicilio en Monterrey: lavado de carros, interiores, pulido, cerámico y PPF para tu vehículo. Cotiza por WhatsApp.',
+        'Detallado automotriz a domicilio en Monterrey y San Pedro: cerámico para carros, pulido, PPF, interiores y lavado. Cotiza por WhatsApp.',
       cuerpo,
       ogImg: 'hero-inicio.webp',
       preloadImg: 'hero-inicio.webp',

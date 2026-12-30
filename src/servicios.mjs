@@ -162,7 +162,7 @@ export const servicios = [
     nombreSchema: 'Corrección, pulido y abrillantado de pintura',
     serviceType: 'Pulido y corrección de pintura automotriz',
     palabraClave: 'pulido de autos Monterrey',
-    titulo: 'Pulido de carro y corrección de pintura en Monterrey',
+    titulo: 'Pulido de carro a domicilio y corrección de pintura en Monterrey',
     descripcion:
       'Pulido de carro a domicilio en Monterrey: quitamos opacidad, hologramas y microrrayones de la pintura de tu vehículo. Incluye rines y negro piano.',
     h1: 'Corrección, pulido y abrillantado de pintura y negro piano en Monterrey',
@@ -237,7 +237,7 @@ export const servicios = [
     palabraClave: 'recubrimiento cerámico para carros en Monterrey',
     titulo: 'Recubrimiento cerámico para carros en Monterrey a domicilio',
     descripcion:
-      'Recubrimiento cerámico para carros y camionetas a domicilio en Monterrey: 1, 2, 5 o 7 años de protección UV, repelencia al agua y brillo espejo.',
+      'Cerámico para carros y camionetas a domicilio en Monterrey y San Pedro: protección cerámica de 1, 2, 5 o 7 años, repelencia al agua y brillo espejo.',
     h1: 'Recubrimiento cerámico para carros en Monterrey',
     eyebrow: 'Cerámicos',
     lead: "Recubrimiento cerámico para carros de 1 a 7 años, en todas las piezas (Dimension Car Care). Aporta repelencia intensa al agua, ayuda a reducir la adherencia de suciedad y diversos tipos de contaminación, ofrece protección frente a rayos UV y ayuda a reducir la fricción durante el mantenimiento. En superficies brillantes, realza el acabado espejo.",
@@ -248,7 +248,7 @@ export const servicios = [
     fondo: 'fondo-ceramico-7h.webp',
     fondoAlt: 'Frasco de recubrimiento cerámico Dimension Car Care 7H+ frente a una BMW X3 gris',
     // Sinónimos y frases de búsqueda (SEO): van al schema.
-    alias: ['Recubrimiento cerámico para carros', 'Cerámico para carros', 'Recubrimiento cerámico para camionetas', 'Cerámico automotriz', 'Tratamiento cerámico para carros', 'Nano cerámico para autos', 'Ceramic coating', 'Protección cerámica para pintura de carro'],
+    alias: ['Recubrimiento cerámico para carros', 'Cerámico para carros', 'Cerámico para carros a domicilio', 'Protección cerámica para autos', 'Recubrimiento cerámico para camionetas', 'Cerámico automotriz', 'Tratamiento cerámico para carros', 'Nano cerámico para autos', 'Ceramic coating', 'Protección cerámica para pintura de carro'],
     esExtra: false,
     // Se muestra después de los pasos, con los mismos iconos y textos que el catálogo
     propiedades: {
@@ -314,7 +314,7 @@ export const servicios = [
     nombreSchema: 'Protección de interiores con recubrimiento cerámico en piel y plásticos',
     serviceType: 'Recubrimiento cerámico para interiores de auto',
     palabraClave: 'recubrimiento cerámico para interiores Monterrey',
-    titulo: 'Recubrimiento cerámico para interiores de auto en Monterrey',
+    titulo: 'Cerámico para interiores de carro a domicilio en Monterrey',
     descripcion:
       'Protección de interiores con recubrimiento cerámico en piel, plásticos y gomas: ayuda contra manchas, rayos UV y desgaste. A domicilio en Monterrey.',
     h1: 'Protección de interiores con recubrimiento cerámico en Monterrey',
@@ -374,7 +374,7 @@ export const servicios = [
     nombreSchema: 'Instalación de PPF (película de protección de pintura) por zonas',
     serviceType: 'Instalación de película de protección de pintura (PPF)',
     palabraClave: 'PPF Monterrey',
-    titulo: 'PPF en Monterrey | Película protectora para tu carro',
+    titulo: 'PPF a domicilio en Monterrey | Película protectora para carro',
     descripcion:
       'PPF o película protectora transparente para tu carro: pantallas, negro piano, faros, retrovisores, manijas y más. Instalada a domicilio en Monterrey.',
     h1: 'PPF por zonas: película de protección de pintura en Monterrey',
@@ -444,7 +444,7 @@ export const servicios = [
     nombreSchema: 'Restauración de faros con protección cerámica',
     serviceType: 'Restauración de faros automotrices',
     palabraClave: 'restauración de faros Monterrey',
-    titulo: 'Pulido y restauración de faros de carro en Monterrey',
+    titulo: 'Pulido y restauración de faros de carro a domicilio en Monterrey',
     descripcion:
       '¿Faros de tu carro opacos o amarillos? Los pulimos, restauramos y protegemos con cerámico. Complemento de tu detallado a domicilio en Monterrey.',
     h1: 'Restauración de faros opacos o amarillentos en Monterrey',
