@@ -68,6 +68,10 @@ const V = {
  "elite-solo-exterior": {
   "id": "elite-solo-exterior",
   "tipo": "paquete",
+  "todas": [
+   "El cerámico se instala en todas las piezas del exterior",
+   "No solo en la pintura: también en rines, faros, vidrios y detalles del exterior."
+  ],
   "etiqueta": "RECUBRIMIENTO CERÁMICO",
   "titulo": "Detallado y Protección Premium con Recubrimiento Cerámico:<br><i class=\"cual\">Solo Exterior</i><br>(1, 2, 5 o 7 años de protección)",
   "corto": "Detallado y Protección Premium con Recubrimiento Cerámico: Solo Exterior",

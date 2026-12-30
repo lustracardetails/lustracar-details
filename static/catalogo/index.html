@@ -88,6 +88,11 @@ h1 .cual{font-size:.86em;font-style:italic;font-weight:600}
 .tarj .cab>svg{width:30px;height:30px;flex:none;color:var(--redtxt);margin-top:2px}
 .tarj p{color:var(--muted)}
 .tarj p:last-child{margin-bottom:0}
+.todas{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:14px 16px;border:1px solid rgba(226,105,110,.55);border-radius:14px;background:linear-gradient(120deg,rgba(165,43,49,.34),rgba(165,43,49,.1))}
+.todas svg{width:34px;height:34px;flex:none;color:#fff}
+.todas p{margin:0;line-height:1.4}
+.todas strong{display:block;font-size:1.04rem;line-height:1.3;color:#fff}
+.todas span{display:block;margin-top:3px;font-size:.95rem;color:var(--ink)}
 .proc h2 .n{color:var(--redtxt)}
 details.proc{padding:0}
 details.proc summary{list-style:none;cursor:pointer;padding:16px;display:flex;gap:12px;align-items:flex-start}
@@ -268,7 +273,7 @@ const R={
    ${boton('<span class="t1">Detallado y Protección Premium</span> con Sellador&nbsp;Cerámico:<br><i class="cual">Solo Exterior</i>','premium-solo-exterior',{icon:'paqExterior',cls:'paq auto',n:5,small:'Instalado en exterior COMPLETO'})}
   </div>`},
  paquete(v){const precio=v.precios.length===1?`<p class="uno">${v.precios[0][1]}<span>MXN</span></p>`:`<div class="ops">${v.precios.map(([d,p])=>`<div class="op"><small>${d.replace(/^\d+ años?/,'<strong>$&</strong>')}</small><b>${p}</b><em>MXN</em></div>`).join('')}</div>`;
-  return `${cab(v)}${fotosPaquete(v)}
+  return `${v.todas?`<aside class="todas">${ico('shield')}<p><strong>${v.todas[0]}</strong><span>${v.todas[1]}</span></p></aside>`:''}${cab(v)}${fotosPaquete(v)}
   ${v.procedimientos.map((p,i)=>`<details class="tarj proc"><summary>${ico(p.icon)}<div class="tit"><h2><span class="n">${String(i+1).padStart(2,'0')} /</span> ${p.title}</h2>${p.lista?`<ul class="piezas n${p.lista.length}">${p.lista.map(([i,x])=>`<li>${ico(i)}<span>${x}</span></li>`).join('')}</ul>`:''}<span class="ver"><span class="ver-a">Ver más información</span><span class="ver-c">Ocultar información</span>${ico('down','mas')}</span></div></summary><div class="cuerpo"><p>${p.body}</p></div></details>`).join('')}
   ${beneficios(v.beneficiosTitulo,v.beneficios,v.nota)}
   <section class="precio" id="precio"><p class="etq">${v.precioTitulo}</p>${precio}</section>
