@@ -832,9 +832,9 @@ body.visor-abierto .float-stack { display: none; }
 .cta-row--titulo { margin: 0 0 12px; }
 .hero--wa-arriba { padding-top: 12px; }
 .hero-carrusel--servicio { margin: 0 0 18px; }
-.hero-carrusel--servicio .carrusel { --slide: 36vw; }
-@media (min-width: 720px) { .hero-carrusel--servicio .carrusel { --slide: 190px; } }
-@media (min-width: 1100px) { .hero-carrusel--servicio .carrusel { --slide: 210px; } }
+.hero-carrusel--servicio .carrusel { --slide: 25vw; }
+@media (min-width: 720px) { .hero-carrusel--servicio .carrusel { --slide: 140px; } }
+@media (min-width: 1100px) { .hero-carrusel--servicio .carrusel { --slide: 160px; } }
 /* Video del servicio: el carrusel se hace más chico para que se vea el video */
 .servicio-video { margin: 0 0 20px; width: min(250px, 60vw, calc(52vh * 0.5625)); }
 .servicio-video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: contain; border-radius: 14px; background: #000; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }

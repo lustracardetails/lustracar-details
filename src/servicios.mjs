@@ -240,7 +240,7 @@ export const servicios = [
       'Recubrimiento cerámico para carros y camionetas a domicilio en Monterrey: 1, 2, 5 o 7 años de protección UV, repelencia al agua y brillo espejo.',
     h1: 'Recubrimiento cerámico para carros en Monterrey',
     eyebrow: 'Cerámicos',
-    lead: "Recubrimientos cerámicos para carros, de 1 a 7 años, instalados en todas las piezas, de Dimension Car Care.\n\nAporta repelencia intensa al agua, ayuda a reducir la adherencia de suciedad y diversos tipos de contaminación, ofrece protección frente a rayos UV y ayuda a reducir la fricción durante el mantenimiento. En superficies brillantes, realza el acabado espejo.",
+    lead: "Recubrimiento cerámico para carros de 1 a 7 años, en todas las piezas (Dimension Car Care). Aporta repelencia intensa al agua, ayuda a reducir la adherencia de suciedad y diversos tipos de contaminación, ofrece protección frente a rayos UV y ayuda a reducir la fricción durante el mantenimiento. En superficies brillantes, realza el acabado espejo.",
     resumen: 'Aporta repelencia intensa al agua, ayuda a reducir la adherencia de suciedad y diversos tipos de contaminación, ofrece protección frente a rayos UV y ayuda a reducir la fricción durante el mantenimiento. En superficies brillantes, realza el acabado espejo.',
     imagen: 'servicio-ceramico.webp',
     imagenAlt: 'Aplicación de recubrimiento cerámico sobre la pintura roja de un carro',
