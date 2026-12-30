@@ -63,16 +63,17 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px;colo
 <main id="m" class="w" tabindex="-1" style="outline:0"></main>
 <footer><div class="w"><a class="b" href="/">Ir a la página de Lustracar Details</a><p>Lee la etiqueta antes de usar cualquier producto: si dice algo distinto a este catálogo, sigue la etiqueta. Nunca mezcles productos químicos entre sí.</p><p>Al comprar desde estos enlaces, Lustracar Details puede recibir una comisión de Mercado Libre, sin costo extra para ti. El precio y la disponibilidad los define cada vendedor.</p></div></footer>
 <noscript><p style="padding:20px">Activa JavaScript para ver el catálogo.</p></noscript>
-<script src="data.js?v=7c27f361"></script>
+<script src="data.js?v=650a30e0"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),M=$('#m'),H=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const N=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const F={d:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',i:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'};
 const X={};PRODS.forEach(p=>{X[p.i]=p;p.q=N([p.n,p.m,p.t,p.d,CATS[p.c].n].join(' '))});
+const np=n=>n+(n===1?' producto':' productos');
 const de=c=>c==='v'?PRODS.filter(p=>p.v):PRODS.filter(p=>p.c===+c);
 const tj=p=>`<a class="pr${p.v?' v':''}" href="#p${p.i}"><span class="ph"><img src="img/${p.i}t.webp" alt="" loading="lazy" decoding="async"></span>${p.v?'<span class="rec">Recomendado</span>':''}<span class="eb">${H(p.m)}</span><b>${H(p.n)}</b><i>${H(p.t)}</i></a>`;
-const cats=g=>`<div class="cats">${CATS.map((c,k)=>c.g===g?`<a class="cat" href="#c${k}"><span class="ph"><img src="img/${de(k)[0].i}t.webp" alt="" loading="lazy" decoding="async"></span><b>${H(c.n)}</b><i>${de(k).length} productos</i></a>`:'').join('')}</div>`;
+const cats=g=>`<div class="cats">${CATS.map((c,k)=>c.g===g?`<a class="cat" href="#c${k}"><span class="ph"><img src="img/${de(k)[0].i}t.webp" alt="" loading="lazy" decoding="async"></span><b>${H(c.n)}</b><i>${np(de(k).length)}</i></a>`:'').join('')}</div>`;
 const buscador=`<form class="bus" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="q" type="search" placeholder="Busca un producto o marca" aria-label="Busca un producto o marca" autocomplete="off" enterkeyhint="search"><button type="button" id="x" aria-label="Borrar búsqueda" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>`;
 let texto='';
 function inicio(){
@@ -88,7 +89,7 @@ function inicio(){
 }
 function lista(c){
   const v=c==='v',o=v?{n:'Productos Vonixx',d:'Nuestra línea recomendada'}:CATS[c],L=de(c);
-  M.innerHTML=`<section class="sec" style="padding-top:22px"><h1 class="t" style="font-size:1.6rem;line-height:1.14;font-weight:800">${H(o.n)}</h1><p class="sb">${H(o.d)} · ${L.length} productos</p><div class="gr">${L.map(tj).join('')}</div></section>
+  M.innerHTML=`<section class="sec" style="padding-top:22px"><h1 class="t" style="font-size:1.6rem;line-height:1.14;font-weight:800">${H(o.n)}</h1><p class="sb">${H(o.d)} · ${np(L.length)}</p><div class="gr">${L.map(tj).join('')}</div></section>
 <div class="nav">${v?'':+c?`<a class="b" href="#c${+c-1}">${F.i}Anterior</a>`:''}<a class="b" href="#categorias">Categorías</a>${v?'':+c<CATS.length-1?`<a class="b" href="#c${+c+1}">Siguiente${F.d}</a>`:''}</div>`;return o.n}
 function ficha(i){
   const p=X[i],k=PRODS.indexOf(p),a=PRODS[k-1],s=PRODS[k+1],[pa,oj]=USOS[p.u];
