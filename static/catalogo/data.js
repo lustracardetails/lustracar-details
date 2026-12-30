@@ -67,6 +67,7 @@ const V = {
  },
  "elite-solo-exterior": {
   "id": "elite-solo-exterior",
+  "soloEtiqueta": true,
   "tipo": "paquete",
   "todas": [
    "El cerámico se instala en todas las piezas del exterior",
