@@ -379,7 +379,7 @@ export const servicios = [
       'PPF o película protectora transparente para tu carro: pantallas, negro piano, faros, retrovisores, manijas y más. Instalada a domicilio en Monterrey.',
     h1: 'PPF por zonas: película de protección de pintura en Monterrey',
     eyebrow: 'PPF',
-    lead: "Instalamos película PPF en zonas seleccionadas: pantallas o instrumentos, negro piano, faros, retrovisores, cavidades de manijas y quemacocos, incluido panorámico.\n\nCada zona se elige por separado como extra compatible con tu paquete.",
+    lead: "Instalamos película PPF en zonas seleccionadas: pantallas o instrumentos, negro piano, faros, retrovisores, cavidades de manijas y quemacocos, incluido panorámico.",
     resumen: 'Película transparente para pantallas, negro piano, faros, retrovisores, manijas y quemacocos.',
     imagen: 'servicio-ppf.webp',
     imagenAlt: 'Instalación de película PPF transparente en el poste de la puerta de un carro',
