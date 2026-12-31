@@ -18,9 +18,9 @@ export const servicios = [
     nombreSchema: 'Detallado y limpieza profunda de interiores a domicilio',
     serviceType: 'Detallado automotriz de interiores',
     palabraClave: 'detallado de interiores Monterrey',
-    titulo: 'Detallado de interiores de carro a domicilio en Monterrey',
+    titulo: 'Detallado de interiores a domicilio en Monterrey | Lustracar',
     descripcion:
-      'Limpieza de interiores de carro a domicilio en Monterrey: aspirado, lavado de cielo y asientos con inyección-succión, desinfección y protección cerámica.',
+      'Detallado y limpieza de interiores de carro a domicilio en Monterrey: lavado de asientos, alfombra y cielo, desinfección y protección cerámica.',
     h1: 'Detallado y limpieza profunda de interiores a domicilio en Monterrey',
     eyebrow: 'Interiores',
     lead: "Limpieza, detallado, desinfección y aspirado a profundidad de todas las piezas del interior en piel, tela o vinil con su respectiva protección con base cerámica e hidratación de TODOS los plásticos, vinil y gomas del interior de hasta 10 meses de duración.",
@@ -28,7 +28,7 @@ export const servicios = [
     imagen: 'servicio-interiores.webp',
     imagenAlt: 'Detallado de interiores de un carro: limpieza con brocha del volante y el asiento de piel',
     // Sinónimos y frases de búsqueda (SEO): van al schema y a un párrafo discreto al final de "En qué consiste".
-    alias: ['Limpieza de interiores de carro a domicilio', 'Lavado de interiores de auto', 'Estética automotriz de interiores', 'Limpieza de asientos y tapicería de vehículo'],
+    alias: ['Limpieza de interiores de carro a domicilio', 'Lavado de interiores de auto', 'Estética automotriz de interiores', 'Limpieza de asientos y tapicería de vehículo', 'Detallado de interiores a domicilio en Monterrey', 'Detallado de interiores de carro', 'Limpieza profunda de interiores de carro', 'Lavado de asientos de carro a domicilio'],
     seo: 'Si buscas <strong>limpieza de interiores de carro a domicilio</strong>, lavado de asientos y tapicería o un servicio de estética automotriz para el interior de tu vehículo en Monterrey, este es el servicio: vamos a tu casa u oficina, sin que tengas que llevar tu auto a un autolavado.',
     esExtra: false,
     queEs: `
@@ -60,6 +60,10 @@ export const servicios = [
     ],
     nota: `<p>¿Asientos de piel? Agrega un {{link:ceramicoInteriores|cerámico para piel}} y mantenlos como nuevos por más tiempo.</p>`,
     faqs: [
+      {
+        q: '¿Hacen detallado y limpieza de interiores de carro a domicilio?',
+        a: 'Sí. Limpiamos el interior de tu carro o camioneta en tu casa u oficina: asientos, alfombra, cielo, tablero, consola y cajuela. Atendemos Monterrey, San Pedro Garza García, San Nicolás de los Garza, Guadalupe, Apodaca, Santa Catarina, General Escobedo, Santiago y Juárez.',
+      },
       {
         q: '¿Cuánto dura la protección del interior?',
         a: 'La protección con base cerámica dura hasta 10 meses. El tiempo real depende del uso del auto, de cuánto sol le da y de cómo se limpie después.',
@@ -93,17 +97,17 @@ export const servicios = [
     nombreSchema: 'Detallado, lavado y descontaminación profunda de exteriores',
     serviceType: 'Detallado automotriz de exteriores',
     palabraClave: 'detallado de exteriores Monterrey',
-    titulo: 'Lavado de carro a domicilio y descontaminación en Monterrey',
+    titulo: 'Detallado exterior y lavado de carros a domicilio en Monterrey',
     descripcion:
-      'Lavado de carros a domicilio en Monterrey, más completo que un autolavado: descontaminación de pintura, manchas de agua, chapopote, insectos y más.',
-    h1: 'Lavado, detallado y descontaminación profunda de exteriores en Monterrey',
+      'Detallado de exteriores y lavado de carros a domicilio en Monterrey: descontaminación de pintura, manchas de agua, chapopote, insectos y rines.',
+    h1: 'Lavado y detallado de exteriores a domicilio en Monterrey',
     eyebrow: 'Exteriores',
     lead: "Retiramos contaminación férrica, manchas de agua, oxidación superficial, chapopote, insectos, heces de ave, residuos grasos y suciedad adherida de TODAS las piezas del exterior.",
     resumen: 'Retiro de contaminación férrica, manchas de agua, chapopote, insectos y suciedad adherida. Mucho más que un lavado.',
     imagen: 'servicio-exteriores.webp',
     imagenAlt: 'Lavado a mano de un carro a domicilio con guante de microfibra y espuma',
     // Sinónimos y frases de búsqueda (SEO): van al schema y a un párrafo discreto al final de "En qué consiste".
-    alias: ['Lavado de carros a domicilio', 'Autolavado a domicilio', 'Car wash a domicilio', 'Lavado de autos y camionetas', 'Descontaminación de pintura automotriz'],
+    alias: ['Lavado de carros a domicilio', 'Autolavado a domicilio', 'Car wash a domicilio', 'Lavado de autos y camionetas', 'Descontaminación de pintura automotriz', 'Detallado de exteriores a domicilio en Monterrey', 'Detallado exterior de carro', 'Lavado de camionetas a domicilio', 'Quitar manchas de agua del carro'],
     seo: 'Si buscas <strong>lavado de carros a domicilio</strong>, un autolavado o car wash que vaya hasta tu casa en Monterrey, aquí lo tienes, y más completo: además de lavar tu auto o camioneta, descontaminamos la pintura para que tu vehículo quede limpio de verdad.',
     esExtra: false,
     queEs: `
@@ -135,6 +139,10 @@ export const servicios = [
     nota: `<p>¿Quieres llevarlo al siguiente nivel? Combínalo con un {{link:pulido|pulido}} y sella el resultado con un {{link:ceramico|recubrimiento cerámico}}.</p>`,
     faqs: [
       {
+        q: '¿Hacen lavado y detallado de exteriores a domicilio?',
+        a: 'Sí. Lavamos, descontaminamos y detallamos el exterior de tu carro o camioneta en tu casa u oficina. Atendemos Monterrey, San Pedro Garza García, San Nicolás de los Garza, Guadalupe, Apodaca, Santa Catarina, General Escobedo, Santiago y Juárez.',
+      },
+      {
         q: '¿En qué se diferencia de un lavado normal?',
         a: 'Un lavado quita el polvo y la suciedad suelta. La descontaminación retira lo que se queda pegado a la pintura: partículas de hierro, manchas de agua, chapopote y residuos que el jabón no saca.',
       },
@@ -162,17 +170,17 @@ export const servicios = [
     nombreSchema: 'Corrección, pulido y abrillantado de pintura',
     serviceType: 'Pulido y corrección de pintura automotriz',
     palabraClave: 'pulido de autos Monterrey',
-    titulo: 'Pulido de carro a domicilio y corrección de pintura en Monterrey',
+    titulo: 'Pulido y corrección de pintura a domicilio en Monterrey',
     descripcion:
-      'Pulido de carro a domicilio en Monterrey: quitamos opacidad, hologramas y microrrayones de la pintura de tu vehículo. Incluye rines y negro piano.',
-    h1: 'Corrección, pulido y abrillantado de pintura y negro piano en Monterrey',
+      'Pulido, abrillantado y corrección de pintura para carro a domicilio en Monterrey: quitamos opacidad, hologramas, microrrayones y rayones finos.',
+    h1: 'Pulido, abrillantado y corrección de pintura a domicilio en Monterrey',
     eyebrow: 'Pulido',
     lead: "Eliminamos pintura opaca, hologramas, microrrayones y rayones con pulido a máquina para traer un brillo espejo. Buscamos corregir del 90 al 95% de los microrrayones y defectos, según el estado de la pintura.",
     resumen: 'Pulido a máquina contra pintura opaca, hologramas y microrrayones. La corrección completa busca eliminar del 90 al 95% de los defectos corregibles.',
     imagen: 'servicio-pulido.webp',
     imagenAlt: 'Pulidora trabajando sobre la pintura de un carro para quitar microrrayones',
     // Sinónimos y frases de búsqueda (SEO): van al schema y a un párrafo discreto al final de "En qué consiste".
-    alias: ['Pulido de carro', 'Pulido de autos a domicilio', 'Quitar rayones de la pintura del carro', 'Pulido y encerado de vehículo', 'Abrillantado de pintura automotriz'],
+    alias: ['Pulido de carro', 'Pulido de autos a domicilio', 'Quitar rayones de la pintura del carro', 'Pulido y encerado de vehículo', 'Abrillantado de pintura automotriz', 'Pulido de carro a domicilio en Monterrey', 'Corrección de pintura a domicilio', 'Abrillantado de carro a domicilio', 'Pulido de camionetas', 'Pulido de negro piano'],
     seo: 'Si buscas <strong>pulido de carro a domicilio</strong>, quitar rayones finos de la pintura o devolverle el brillo a tu auto o camioneta en Monterrey, este es el servicio: corregimos la pintura de tu vehículo en tu domicilio.',
     esExtra: false,
     queEs: `
@@ -203,6 +211,10 @@ export const servicios = [
     ],
     nota: `<p>Protege el resultado con un {{link:ceramico|recubrimiento cerámico}} y las zonas más expuestas con {{link:ppf|PPF}}.</p>`,
     faqs: [
+      {
+        q: '¿Hacen pulido, abrillantado y corrección de pintura a domicilio?',
+        a: 'Sí. Llevamos la máquina pulidora y todo el material a tu casa u oficina para pulir, abrillantar y corregir la pintura de tu carro o camioneta. Atendemos Monterrey, San Pedro Garza García, San Nicolás de los Garza, Guadalupe, Apodaca, Santa Catarina, General Escobedo, Santiago y Juárez.',
+      },
       {
         q: '¿El pulido quita todos los rayones?',
         a: 'No. Elimina o reduce los defectos que están en el barniz, como microrrayones, hologramas y opacidad. Una referencia práctica: si al pasar la uña sobre el rayón esta se atora, probablemente es demasiado profundo para corregirse por completo.',
@@ -235,10 +247,10 @@ export const servicios = [
     nombreSchema: 'Recubrimiento cerámico multisuperficie Dimension Car Care',
     serviceType: 'Recubrimiento cerámico automotriz',
     palabraClave: 'recubrimiento cerámico para carros en Monterrey',
-    titulo: 'Recubrimiento cerámico para carros en Monterrey a domicilio',
+    titulo: 'Recubrimiento cerámico para carros a domicilio en Monterrey',
     descripcion:
       'Cerámico para carros y camionetas a domicilio en Monterrey y San Pedro: protección cerámica de 1, 2, 5 o 7 años, repelencia al agua y brillo espejo.',
-    h1: 'Recubrimiento cerámico para carros en Monterrey',
+    h1: 'Recubrimiento cerámico para carros a domicilio en Monterrey',
     eyebrow: 'Cerámicos',
     lead: "Recubrimiento cerámico para carros de 1 a 7 años, en todas las piezas (Dimension Car Care). Aporta repelencia intensa al agua, ayuda a reducir la adherencia de suciedad y diversos tipos de contaminación, ofrece protección frente a rayos UV y ayuda a reducir la fricción durante el mantenimiento. En superficies brillantes, realza el acabado espejo.",
     resumen: 'Aporta repelencia intensa al agua, ayuda a reducir la adherencia de suciedad y diversos tipos de contaminación, ofrece protección frente a rayos UV y ayuda a reducir la fricción durante el mantenimiento. En superficies brillantes, realza el acabado espejo.',
@@ -248,7 +260,7 @@ export const servicios = [
     fondo: 'fondo-ceramico-7h.webp',
     fondoAlt: 'Frasco de recubrimiento cerámico Dimension Car Care 7H+ frente a una BMW X3 gris',
     // Sinónimos y frases de búsqueda (SEO): van al schema.
-    alias: ['Recubrimiento cerámico para carros', 'Cerámico para carros', 'Cerámico para carros a domicilio', 'Protección cerámica para autos', 'Recubrimiento cerámico para camionetas', 'Cerámico automotriz', 'Tratamiento cerámico para carros', 'Nano cerámico para autos', 'Ceramic coating', 'Protección cerámica para pintura de carro'],
+    alias: ['Recubrimiento cerámico para carros', 'Cerámico para carros', 'Cerámico para carros a domicilio', 'Protección cerámica para autos', 'Recubrimiento cerámico para camionetas', 'Cerámico automotriz', 'Tratamiento cerámico para carros', 'Nano cerámico para autos', 'Ceramic coating', 'Protección cerámica para pintura de carro', 'Recubrimiento cerámico a domicilio en Monterrey'],
     esExtra: false,
     // Se muestra después de los pasos, con los mismos iconos y textos que el catálogo
     propiedades: {
@@ -316,8 +328,8 @@ export const servicios = [
     palabraClave: 'recubrimiento cerámico para interiores Monterrey',
     titulo: 'Cerámico para interiores de carro a domicilio en Monterrey',
     descripcion:
-      'Protección de interiores con recubrimiento cerámico en piel, plásticos y gomas: ayuda contra manchas, rayos UV y desgaste. A domicilio en Monterrey.',
-    h1: 'Protección de interiores con recubrimiento cerámico en Monterrey',
+      'Cerámico para interiores de carro a domicilio en Monterrey: protección de piel, vinil, plásticos y gomas contra manchas, rayos UV y desgaste.',
+    h1: 'Protección cerámica para interiores a domicilio en Monterrey',
     eyebrow: 'Cerámicos',
     lead: "Recubrimiento cerámico de 1 a 7 años instalado en la piel, los plásticos y las gomas del interior.\n\nAyuda frente a agua, manchas, suciedad, contaminación, rayos UV y desgaste por uso diario, y facilita la limpieza y conservación de las superficies.",
     resumen: 'Recubrimiento cerámico en piel, plásticos y gomas del interior. Ayuda frente a manchas, suciedad, rayos UV y desgaste por uso diario.',
@@ -326,7 +338,7 @@ export const servicios = [
     // Fotos del carrusel de esta página (archivos de carrusel.config.mjs)
     fotos: ['47-interior-lexus', '41-interior-infiniti', '42-consola-infiniti', '34-interior-tesla', '28-pulido-negro-piano', '36-interior-tesla-2', '49-limpieza-tablero', '03-inyeccion-succion'],
     // Sinónimos y frases de búsqueda (SEO): van al schema.
-    alias: ['Cerámico para interiores de auto', 'Cerámico para piel de carro', 'Cerámico para asientos de piel', 'Protección cerámica de plásticos interiores'],
+    alias: ['Cerámico para interiores de auto', 'Cerámico para piel de carro', 'Cerámico para asientos de piel', 'Protección cerámica de plásticos interiores', 'Protección cerámica para interiores a domicilio', 'Recubrimiento cerámico para interiores de carro', 'Cerámico para vinil y plásticos de carro', 'Protección para asientos de piel'],
     esExtra: false,
     propiedades: {
       titulo: 'Propiedades del recubrimiento cerámico en interiores',
@@ -346,6 +358,10 @@ export const servicios = [
       { t: "Recubrimiento cerámico en plásticos y gomas interiores", d: "Recubrimiento <b>Dimension Carcare en todos los plásticos y gomas interiores</b>. Opciones de <b>1, 2, 5 o 7 años de duración</b>. Ayuda frente a manchas y suciedad y facilita la limpieza y conservación de las superficies." },
     ],
     faqs: [
+      {
+        q: '¿Instalan el cerámico para interiores a domicilio?',
+        a: 'Sí. Instalamos la protección cerámica en la piel, el vinil, los plásticos y las gomas de tu carro o camioneta en tu casa u oficina. Atendemos Monterrey, San Pedro Garza García, San Nicolás de los Garza, Guadalupe, Apodaca, Santa Catarina, General Escobedo, Santiago y Juárez.',
+      },
       {
         q: '¿En qué partes del interior se instala el recubrimiento cerámico?',
         a: 'En toda la piel, los plásticos y las gomas del interior.',
@@ -374,17 +390,17 @@ export const servicios = [
     nombreSchema: 'Instalación de PPF (película de protección de pintura) por zonas',
     serviceType: 'Instalación de película de protección de pintura (PPF)',
     palabraClave: 'PPF Monterrey',
-    titulo: 'PPF a domicilio en Monterrey | Película protectora para carro',
+    titulo: 'PPF por zonas a domicilio en Monterrey | Película para carro',
     descripcion:
-      'PPF o película protectora transparente para tu carro: pantallas, negro piano, faros, retrovisores, manijas y más. Instalada a domicilio en Monterrey.',
-    h1: 'PPF por zonas: película de protección de pintura en Monterrey',
+      'PPF por zonas a domicilio en Monterrey: película protectora para carro en pantallas, negro piano, faros, retrovisores, manijas y quemacocos.',
+    h1: 'PPF por zonas: película de protección a domicilio en Monterrey',
     eyebrow: 'PPF',
     lead: "Instalamos película PPF en zonas seleccionadas: pantallas o instrumentos, negro piano, faros, retrovisores, cavidades de manijas y quemacocos, incluido panorámico.",
     resumen: 'Película transparente para pantallas, negro piano, faros, retrovisores, manijas y quemacocos.',
     imagen: 'servicio-ppf.webp',
     imagenAlt: 'Instalación de película PPF transparente en el poste de la puerta de un carro',
     // Sinónimos y frases de búsqueda (SEO): van al schema y a un párrafo discreto al final de "En qué consiste".
-    alias: ['Película protectora de pintura para carro', 'Mica protectora transparente para auto', 'Paint protection film', 'PPF para vehículo'],
+    alias: ['Película protectora de pintura para carro', 'Mica protectora transparente para auto', 'Paint protection film', 'PPF para vehículo', 'PPF a domicilio en Monterrey', 'PPF por zonas para carro', 'PPF para faros', 'PPF para pantalla de carro', 'PPF para negro piano'],
     seo: 'Si buscas <strong>película protectora para carro</strong>, PPF o una mica transparente que proteja las zonas más delicadas de tu auto o camioneta en Monterrey, este es el servicio, instalado en tu domicilio.',
     esExtra: true,
     queEs: `
@@ -417,6 +433,10 @@ export const servicios = [
     nota: `<p>Combínalo con un {{link:ceramico|recubrimiento cerámico}} y, si tus faros están opacos, primero con una {{link:faros|restauración de faros}}.</p>`,
     faqs: [
       {
+        q: '¿Instalan PPF por zonas a domicilio?',
+        a: 'Sí. Instalamos la película de protección (PPF) en tu casa u oficina, en las zonas de tu carro o camioneta que elijas. Atendemos Monterrey, San Pedro Garza García, San Nicolás de los Garza, Guadalupe, Apodaca, Santa Catarina, General Escobedo, Santiago y Juárez.',
+      },
+      {
         q: '¿Qué diferencia hay entre el PPF y el cerámico?',
         a: 'El cerámico es una capa muy delgada que da repelencia al agua, brillo y protección UV, pero no detiene rayones. El PPF es una película física más gruesa que sí absorbe rayones y rozones en las zonas donde se instala.',
       },
@@ -444,17 +464,17 @@ export const servicios = [
     nombreSchema: 'Restauración de faros con protección cerámica',
     serviceType: 'Restauración de faros automotrices',
     palabraClave: 'restauración de faros Monterrey',
-    titulo: 'Pulido y restauración de faros de carro a domicilio en Monterrey',
+    titulo: 'Pulido y restauración de faros a domicilio en Monterrey',
     descripcion:
-      '¿Faros de tu carro opacos o amarillos? Los pulimos, restauramos y protegemos con cerámico. Complemento de tu detallado a domicilio en Monterrey.',
-    h1: 'Restauración de faros opacos o amarillentos en Monterrey',
+      'Pulido y restauración de faros de carro a domicilio en Monterrey: faros opacos o amarillos, con protección cerámica. Complemento de tu detallado.',
+    h1: 'Pulido y restauración de faros a domicilio en Monterrey',
     eyebrow: 'Tratamiento adicional',
     lead: 'Faros opacos y amarillos fuera: los dejamos cristalinos como nuevos, con más luz en el camino, y los sellamos con protección cerámica para que el resultado dure muchísimo más.',
     resumen: 'Descontaminación, lijado, pulido y protección cerámica para faros opacos o amarillentos.',
     imagen: 'servicio-faros.webp',
     imagenAlt: 'Pulido a máquina del faro de un carro blanco',
     // Sinónimos y frases de búsqueda (SEO): van al schema y a un párrafo discreto al final de "En qué consiste".
-    alias: ['Pulido de faros', 'Limpieza de faros opacos', 'Restauración de faros amarillentos', 'Pulido de faros de carro a domicilio'],
+    alias: ['Pulido de faros', 'Limpieza de faros opacos', 'Restauración de faros amarillentos', 'Pulido de faros de carro a domicilio', 'Restauración de faros a domicilio en Monterrey', 'Pulido de faros de camioneta', 'Limpieza de faros amarillos'],
     seo: 'Si buscas <strong>pulido de faros</strong> o limpiar los faros opacos o amarillos de tu carro en Monterrey, este es el servicio: los restauramos en tu domicilio como complemento de un detallado.',
     esExtra: true,
     queEs: `
@@ -481,6 +501,10 @@ export const servicios = [
     ],
     nota: `<p>Para máxima protección contra piedras y rayones, agrega {{link:ppf|PPF en faros}}.</p>`,
     faqs: [
+      {
+        q: '¿Hacen pulido y restauración de faros a domicilio?',
+        a: 'Sí. Pulimos y restauramos los faros en tu casa u oficina, como complemento de un servicio de detallado. Atendemos Monterrey, San Pedro Garza García, San Nicolás de los Garza, Guadalupe, Apodaca, Santa Catarina, General Escobedo, Santiago y Juárez.',
+      },
       {
         q: '¿Puedo contratar solo la restauración de faros?',
         a: 'La restauración de faros es un tratamiento adicional y se contrata como complemento de un servicio de detallado.',
@@ -511,15 +535,15 @@ export const servicios = [
     palabraClave: 'lavado de motor Monterrey',
     titulo: 'Lavado de motor de carro a domicilio en Monterrey',
     descripcion:
-      'Lavado y protección del motor de tu carro a domicilio en Monterrey, con cuidado de los componentes eléctricos. Complemento de tu detallado.',
-    h1: 'Lavado y protección de motor en Monterrey',
+      'Lavado y detallado de motor de carro a domicilio en Monterrey, con cuidado de los componentes eléctricos. Complemento de tu detallado.',
+    h1: 'Lavado y protección de motor a domicilio en Monterrey',
     eyebrow: 'Tratamiento adicional',
     lead: 'Dejamos el motor de tu auto limpio, con plásticos y gomas renovados, para que se vea impecable cada vez que abras el cofre.',
     resumen: 'Limpieza cuidadosa del compartimiento del motor y protección de plásticos y gomas.',
     imagen: 'servicio-motor.webp',
     imagenAlt: 'Motor híbrido de una camioneta, limpio y con plásticos protegidos después del lavado de motor',
     // Sinónimos y frases de búsqueda (SEO): van al schema y a un párrafo discreto al final de "En qué consiste".
-    alias: ['Lavado de motor de carro', 'Limpieza de motor de auto', 'Lavado de motor a domicilio'],
+    alias: ['Lavado de motor de carro', 'Limpieza de motor de auto', 'Lavado de motor a domicilio', 'Lavado de motor a domicilio en Monterrey', 'Detallado de motor de carro', 'Lavado de motor de camioneta'],
     seo: 'Si buscas <strong>lavado de motor de carro</strong> o limpieza del motor de tu auto o camioneta en Monterrey, este es el servicio, hecho en tu domicilio como complemento de un detallado.',
     esExtra: true,
     queEs: `
@@ -547,6 +571,10 @@ export const servicios = [
     nota: `<p>Combínalo con el {{link:exteriores|detallado de exteriores}} y el {{link:interiores|detallado de interiores}} para dejar tu auto completo.</p>`,
     faqs: [
       {
+        q: '¿Hacen lavado de motor a domicilio?',
+        a: 'Sí. Lavamos y protegemos el motor en tu casa u oficina, como complemento de un servicio de detallado. Atendemos Monterrey, San Pedro Garza García, San Nicolás de los Garza, Guadalupe, Apodaca, Santa Catarina, General Escobedo, Santiago y Juárez.',
+      },
+      {
         q: '¿Es seguro lavar el motor?',
         a: 'Sí, cuando se hace con la técnica correcta: motor frío, componentes eléctricos protegidos, productos adecuados y sin agua a presión directa sobre las partes sensibles.',
       },
@@ -572,7 +600,7 @@ export const servicios = [
     palabraClave: 'lavado de vestiduras a domicilio',
     titulo: 'Lavado de vestiduras de carro a domicilio en Monterrey',
     descripcion:
-      'Lavado de vestiduras, asientos de tela y alfombras de tu carro a domicilio en Monterrey, con máquina de extracción. Quitamos suciedad y manchas.',
+      'Lavado de vestiduras, asientos de tela y alfombra de carro a domicilio en Monterrey, con máquina de extracción para quitar suciedad y manchas.',
     h1: 'Lavado de vestiduras con extracción a domicilio en Monterrey',
     eyebrow: 'Tratamiento adicional',
     lead: 'Asientos y alfombras como nuevos: sacamos la suciedad, las manchas y los malos olores desde el fondo de la fibra, sin que tengas que mover tu auto.',
@@ -580,7 +608,7 @@ export const servicios = [
     imagen: 'servicio-vestiduras.webp',
     imagenAlt: 'Máquina de extracción lavando el asiento de tela de un carro',
     // Sinónimos y frases de búsqueda (SEO): van al schema y a un párrafo discreto al final de "En qué consiste".
-    alias: ['Lavado de asientos de carro', 'Lavado de tapicería de auto', 'Limpieza de vestiduras a domicilio', 'Lavado de alfombras de vehículo'],
+    alias: ['Lavado de asientos de carro', 'Lavado de tapicería de auto', 'Limpieza de vestiduras a domicilio', 'Lavado de alfombras de vehículo', 'Lavado de vestiduras a domicilio en Monterrey', 'Lavado de asientos de tela a domicilio', 'Lavado de tapicería a domicilio'],
     seo: 'Si buscas <strong>lavado de asientos de carro</strong>, lavado de tapicería o de vestiduras a domicilio en Monterrey, este es el servicio: lavamos los asientos y alfombras de tu vehículo sin que lo saques de tu cochera.',
     esExtra: true,
     queEs: `
@@ -610,6 +638,10 @@ export const servicios = [
     ],
     nota: `<p>¿Asientos de piel? Se limpian e hidratan en el {{link:interiores|detallado de interiores}} y se protegen con un {{link:ceramicoInteriores|cerámico para piel}}.</p>`,
     faqs: [
+      {
+        q: '¿Hacen lavado de vestiduras y asientos a domicilio?',
+        a: 'Sí. Llevamos la máquina de extracción a tu casa u oficina para lavar los asientos de tela y la alfombra de tu carro o camioneta. Atendemos Monterrey, San Pedro Garza García, San Nicolás de los Garza, Guadalupe, Apodaca, Santa Catarina, General Escobedo, Santiago y Juárez.',
+      },
       {
         q: '¿Cuánto tardan en secar los asientos?',
         a: 'Depende del clima, del tipo de tela y de la ventilación. Retiramos la mayor cantidad de humedad posible con la extracción y te recomendamos dejar el auto ventilado unas horas.',
