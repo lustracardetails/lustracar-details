@@ -471,7 +471,7 @@ const V = {
    ],
    [
     "5 años de protección",
-    "$5,650"
+    "$6,100"
    ],
    [
     "7 años de protección",
