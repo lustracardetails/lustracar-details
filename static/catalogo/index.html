@@ -90,9 +90,8 @@ h1 .cual{font-size:.86em;font-style:italic;font-weight:600}
 .tarj p:last-child{margin-bottom:0}
 .todas{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:14px 16px;border:1px solid rgba(226,105,110,.55);border-radius:14px;background:linear-gradient(120deg,rgba(165,43,49,.34),rgba(165,43,49,.1))}
 .todas svg{width:34px;height:34px;flex:none;color:#fff}
-.todas p{margin:0;line-height:1.4}
-.todas strong{display:block;font-size:1.04rem;line-height:1.3;color:#fff}
-.todas span{display:block;margin-top:3px;font-size:.95rem;color:var(--ink)}
+.todas p{margin:0;font-size:1.04rem;line-height:1.4}
+.todas strong{color:#fff}
 .proc h2 .n{color:var(--redtxt)}
 details.proc{padding:0}
 details.proc summary{list-style:none;cursor:pointer;padding:16px;display:flex;gap:12px;align-items:flex-start}
@@ -205,7 +204,7 @@ main:focus{outline:none}
 <footer><b>LUSTRACAR DETAILS</b><span id="aviso-pie"></span></footer>
 <button class="aviso-precio" id="aviso-precio" type="button" hidden><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M6.5 1.5h7v12h5L10 24.5 1.5 13.5h5z"/></svg><span>Desliza para ver precio</span><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M6.5 1.5h7v12h5L10 24.5 1.5 13.5h5z"/></svg></button>
 <div class="sr" aria-live="polite" id="anuncio"></div>
-<script src="data.js?v=2aa05659"></script>
+<script src="data.js?v=51aed6da"></script>
 <script>
 {
 const I={
@@ -286,7 +285,7 @@ const R={
    ${boton('<span class="t1">Detallado y Protección Premium</span> con Sellador&nbsp;Cerámico:<br><i class="cual">Solo Exterior</i>','premium-solo-exterior',{icon:'paqExterior',cls:'paq auto',n:6,small:'Instalado en exterior COMPLETO'})}
   </div>`},
  paquete(v){const precio=v.precios.length===1?`<p class="uno">${v.precios[0][1]}<span>MXN</span></p>`:`<div class="ops">${v.precios.map(([d,p])=>`<div class="op"><small>${d.replace(/^\d+ años?/,'<strong>$&</strong>')}</small>${p?`<b>${p}</b><em>MXN</em>`:'<em class="cotiza">Cotiza por WhatsApp</em>'}</div>`).join('')}</div>`;
-  return `${v.todas?`<aside class="todas">${ico('shield')}<p><strong>${v.todas[0]}</strong><span>${v.todas[1]}</span></p></aside>`:''}${cab(v)}${fotosPaquete(v)}
+  return `${v.todas?`<aside class="todas">${ico('shield')}<p>${v.todas[0]} <strong>${v.todas[1]}</strong></p></aside>`:''}${cab(v)}${fotosPaquete(v)}
   ${v.procedimientos.map((p,i)=>`<details class="tarj proc"><summary>${ico(p.icon)}<div class="tit"><h2><span class="n">${String(i+1).padStart(2,'0')} /</span> ${p.title}</h2>${p.lista?`<ul class="piezas n${p.lista.length}">${p.lista.map(([i,x])=>`<li>${ico(i)}<span>${x}</span></li>`).join('')}</ul>`:''}<span class="ver"><span class="ver-a">Ver más información</span><span class="ver-c">Ocultar información</span>${ico('down','mas')}</span></div></summary><div class="cuerpo"><p>${p.body}</p></div></details>`).join('')}
   ${beneficios(v.beneficiosTitulo,v.beneficios,v.nota)}
   <section class="precio"${v.precios[0][1]?' id="precio"':''}><p class="etq">${v.precioTitulo}</p>${precio}</section>
