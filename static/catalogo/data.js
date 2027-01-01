@@ -471,11 +471,11 @@ const V = {
    ],
    [
     "5 años de protección",
-    "$7,650"
+    "$6,650"
    ],
    [
     "7 años de protección",
-    "$9,150"
+    "$8,150"
    ]
   ],
   "extras": "extras-interior-ceramico"
