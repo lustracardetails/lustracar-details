@@ -214,6 +214,10 @@ const V = {
  "premium-interior-exterior": {
   "id": "premium-interior-exterior",
   "tipo": "paquete",
+  "todas": [
+   "Instalado en",
+   "pintura, rines, faros, vidrios, plásticos, gomas y detalles exteriores."
+  ],
   "etiqueta": "PAQUETE",
   "titulo": "Detallado y Protección Premium con Sellador Cerámico:<br><i class=\"cual\">Interior y Exterior</i>",
   "corto": "Detallado y Protección Premium con Sellador Cerámico: Interior y Exterior",
@@ -559,6 +563,10 @@ const V = {
  "premium-solo-exterior": {
   "id": "premium-solo-exterior",
   "tipo": "paquete",
+  "todas": [
+   "Instalado en",
+   "pintura, rines, faros, vidrios, plásticos, gomas y detalles exteriores."
+  ],
   "etiqueta": "PAQUETE",
   "titulo": "Detallado y Protección Premium con Sellador Cerámico:<br><i class=\"cual\">Solo Exterior</i>",
   "corto": "Detallado y Protección Premium con Sellador Cerámico: Solo Exterior",
