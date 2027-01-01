@@ -463,11 +463,11 @@ const V = {
   "precios": [
    [
     "1 año de protección",
-    "$3,650"
+    "$4,100"
    ],
    [
     "2 años de protección",
-    "$5,150"
+    "$5,600"
    ],
    [
     "5 años de protección",
