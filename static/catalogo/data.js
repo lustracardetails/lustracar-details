@@ -459,23 +459,23 @@ const V = {
    ]
   ],
   "nota": "Beneficios según superficie y producto. El mantenimiento correcto conserva la protección.",
-  "precioTitulo": "ELIGE LA DURACIÓN EN PLÁSTICOS, VINIL Y GOMAS",
+  "precioTitulo": "PRECIO DEL PAQUETE SEGÚN DURACIÓN EN PLÁSTICOS, VINIL Y GOMAS",
   "precios": [
    [
     "1 año de protección",
-    null
+    "$4,650"
    ],
    [
     "2 años de protección",
-    null
+    "$6,150"
    ],
    [
     "5 años de protección",
-    null
+    "$7,650"
    ],
    [
     "7 años de protección",
-    null
+    "$9,150"
    ]
   ],
   "extras": "extras-interior-ceramico"
