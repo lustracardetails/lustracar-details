@@ -70,7 +70,7 @@ const V = {
   "soloEtiqueta": true,
   "tipo": "paquete",
   "todas": [
-   "Instalado en",
+   "Recubrimiento instalado en",
    "pintura, rines, faros, vidrios, plásticos, gomas y detalles exteriores."
   ],
   "etiqueta": "RECUBRIMIENTO CERÁMICO",
@@ -215,7 +215,7 @@ const V = {
   "id": "premium-interior-exterior",
   "tipo": "paquete",
   "todas": [
-   "Instalado en",
+   "Sellador instalado en",
    "pintura, rines, faros, vidrios, plásticos, gomas y detalles exteriores."
   ],
   "etiqueta": "PAQUETE",
@@ -564,7 +564,7 @@ const V = {
   "id": "premium-solo-exterior",
   "tipo": "paquete",
   "todas": [
-   "Instalado en",
+   "Sellador instalado en",
    "pintura, rines, faros, vidrios, plásticos, gomas y detalles exteriores."
   ],
   "etiqueta": "PAQUETE",
