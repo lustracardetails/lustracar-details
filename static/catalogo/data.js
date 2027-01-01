@@ -339,6 +339,143 @@ const V = {
   ],
   "extras": "extras"
  },
+ "premium-interior-ceramico": {
+  "id": "premium-interior-ceramico",
+  "tipo": "paquete",
+  "etiqueta": "RECUBRIMIENTO CERÁMICO",
+  "titulo": "Detallado y Protección Premium con Recubrimiento Cerámico:<br><i class=\"cual\">Solo Interior</i>",
+  "corto": "Detallado y Protección Premium con Recubrimiento Cerámico: Solo Interior",
+  "fotos": [
+   "img/34-interior-tesla.webp",
+   "img/03-inyeccion-succion.webp",
+   "img/41-interior-infiniti.webp",
+   "img/49-limpieza-tablero.webp",
+   "img/47-interior-lexus.webp",
+   "img/28-pulido-negro-piano.webp",
+   "img/42-consola-infiniti.webp",
+   "img/36-interior-tesla-2.webp"
+  ],
+  "procedimientos": [
+   {
+    "icon": "seat",
+    "title": "Detallado, desinfección y limpieza profunda de hasta el último rincón del interior completo.",
+    "body": "Detallado, aspirado, lavado y desinfección de <b>asientos de piel o vinil</b>; alfombra, tapetes, cielo, postes y cinturones; consolas, tablero, volante, botones, rincones, rieles, puertas, cajuela, portavasos, rejillas de ventilación, marcos, entrepuertas y gomas de puertas.<br><b>Equipo:</b> jabón desinfectante/bactericida, vapor, aspiradoras, brochas, cepillos giratorios y pistola de aire conectada a compresor. Incluye limpieza y tratamiento de piel para recuperar su apariencia, <b>sin pigmentación.</b>"
+   },
+   {
+    "icon": "seat",
+    "title": "Lavado intensivo de asientos de tela o alfombra (en caso de aplicar).",
+    "body": "Lavado profundo de <b>asientos de tela o alfombra</b> con productos adecuados, cepillado y extracción para retirar suciedad incrustada y reducir manchas y olores. Se trabaja según el material y su estado; el resultado depende del tipo y antigüedad de las manchas. El tiempo de secado varía con la ventilación y las condiciones ambientales."
+   },
+   {
+    "icon": "bottle",
+    "title": "Piel limpia, acondicionada y mate.",
+    "body": "Limpieza y tratamiento para recuperar la apariencia y el color visible de la piel. Incluye acondicionado de piel. <b>No incluye pigmentación ni reteñido.</b>"
+   },
+   {
+    "icon": "shield",
+    "title": "Recubrimiento cerámico de 1, 2, 5 o 7 años de duración en todos los plásticos, vinil y gomas del interior.",
+    "body": "Recubrimiento cerámico en <b>todos los plásticos, vinil y gomas interiores</b>, con la duración que elijas: <b>1, 2, 5 o 7 años</b>. Ayuda frente a agua, manchas, suciedad, contaminación, rayos UV y desgaste por uso diario, y facilita la limpieza y conservación de las superficies. Incluye <b>aromatizante de regalo.</b>",
+    "lista": [
+     [
+      "tablero",
+      "Tablero"
+     ],
+     [
+      "consola",
+      "Consola"
+     ],
+     [
+      "puerta",
+      "Puertas"
+     ],
+     [
+      "cajuela",
+      "Plásticos de cajuela"
+     ],
+     [
+      "asientoVinil",
+      "Vinil"
+     ],
+     [
+      "goma",
+      "Gomas"
+     ]
+    ]
+   },
+   {
+    "icon": "seat",
+    "title": "Recubrimiento cerámico de 1 año de duración en toda la piel del interior.",
+    "body": "Recubrimiento cerámico en <b>toda la piel del interior</b>, con <b>1 año de duración</b>. Ayuda frente a agua, manchas, suciedad, contaminación, rayos UV y desgaste por uso diario. <b>No incluye pigmentación.</b>",
+    "lista": [
+     [
+      "seat",
+      "Asientos de piel"
+     ],
+     [
+      "volante",
+      "Volante de piel"
+     ],
+     [
+      "puerta",
+      "Piel de las puertas"
+     ]
+    ]
+   },
+   {
+    "icon": "polish",
+    "title": "Pulido, corrección y abrillantado de molduras de negro piano o cromos.",
+    "body": "Se corrigen del <b>90 al 95% de microrayones e imperfecciones corregibles</b>, dejando un <b>acabado espejo</b>. El resultado depende del estado y del acabado de la pieza; solo se pulen superficies compatibles. Las molduras de negro piano conservan la protección con sellador cerámico de hasta <b>7 meses de duración</b>."
+   }
+  ],
+  "beneficiosTitulo": "BENEFICIOS DEL RECUBRIMIENTO CERÁMICO EN EL INTERIOR",
+  "beneficios": [
+   [
+    "drop",
+    "Repelencia al agua"
+   ],
+   [
+    "sun",
+    "Protección INTENSA contra rayos UV"
+   ],
+   [
+    "shield",
+    "Repelencia INTENSA a contaminación ambiental de todo tipo"
+   ],
+   [
+    "seat",
+    "Ayuda frente a manchas y desgaste por uso diario"
+   ],
+   [
+    "car",
+    "Limpieza más fácil"
+   ],
+   [
+    "polish",
+    "Ayuda a reducir fricción y microrayones"
+   ]
+  ],
+  "nota": "Beneficios según superficie y producto. El mantenimiento correcto conserva la protección.",
+  "precioTitulo": "ELIGE LA DURACIÓN EN PLÁSTICOS, VINIL Y GOMAS",
+  "precios": [
+   [
+    "1 año de protección",
+    null
+   ],
+   [
+    "2 años de protección",
+    null
+   ],
+   [
+    "5 años de protección",
+    null
+   ],
+   [
+    "7 años de protección",
+    null
+   ]
+  ],
+  "extras": "extras-interior-ceramico"
+ },
  "premium-solo-interior": {
   "id": "premium-solo-interior",
   "tipo": "paquete",
@@ -733,6 +870,43 @@ const V = {
    [
     "Volver a: Solo Interior",
     "premium-solo-interior"
+   ]
+  ]
+ },
+ "extras-interior-ceramico": {
+  "id": "extras-interior-ceramico",
+  "tipo": "indiceExtras",
+  "etiqueta": "ÍNDICE DE EXTRAS",
+  "titulo": "Extras opcionales para Recubrimiento Cerámico: Solo Interior",
+  "tarjetas": [
+   {
+    "icon": "check",
+    "titulo": "Elige un extra opcional",
+    "texto": "Solo se contrata junto con un paquete. El importe se <b>suma al precio del paquete</b>; no se vende por separado. El trabajo adicional se contempla dentro del rango de tiempo indicado en tu paquete."
+   },
+   {
+    "icon": "seat",
+    "titulo": null,
+    "texto": "Extras interiores y PPF por zonas. Consulta con tu asesor las zonas interiores o exteriores que deseas proteger."
+   }
+  ],
+  "opciones": [
+   [
+    "pigment",
+    "Restauración de color de plásticos o gomas interiores con hidratador pigmentado (en caso de aplicar)",
+    "extra-restauracion-plasticos-interior",
+    "GRATIS"
+   ],
+   [
+    "film",
+    "Protección con PPF por zonas",
+    "extra-ppf"
+   ]
+  ],
+  "volver": [
+   [
+    "Volver a: Recubrimiento Cerámico, Solo Interior",
+    "premium-interior-ceramico"
    ]
   ]
  },
