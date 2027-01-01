@@ -71,7 +71,7 @@ const V = {
   "tipo": "paquete",
   "todas": [
    "El cerámico se instala en todas las piezas del exterior",
-   "No solo en la pintura: también en rines, faros, vidrios y detalles del exterior."
+   "Pintura, rines, faros, vidrios, plásticos, gomas y detalles exteriores."
   ],
   "etiqueta": "RECUBRIMIENTO CERÁMICO",
   "titulo": "Detallado y Protección Premium con Recubrimiento Cerámico:<br><i class=\"cual\">Solo Exterior</i><br>(1, 2, 5 o 7 años de protección)",
