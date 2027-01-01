@@ -646,7 +646,7 @@ ${hero({
   imagen: 'hero-inicio.webp',
   alt: 'Pulido a máquina sobre la pintura negra de un carro',
   h1: 'Detallado y Protección Automotriz Premium a Domicilio en MTY',
-  ctas: `${botonMercadoLibre()}${waBtn('Cotizar y agendar servicio a domicilio en MTY', 'btn btn-wa')}<a class="btn btn-primary btn-servicios" href="#servicios"><img src="/assets/logo.png" alt="" width="194" height="160" class="btn-logo">Conocer nuestros servicios a domicilio en MTY</a>`,
+  ctas: `<a class="btn btn-primary btn-servicios" href="#servicios"><img src="/assets/logo.png" alt="" width="194" height="160" class="btn-logo">Conocer nuestros servicios a domicilio en MTY</a>${waBtn('Cotizar y agendar servicio a domicilio en MTY', 'btn btn-wa')}${botonMercadoLibre()}`,
   lateral: `<div class="hero-carrusel">${carruselTrabajo()}${cintaServicios()}</div>`,
   cls: 'hero--inicio',
 })}
