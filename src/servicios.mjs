@@ -390,13 +390,13 @@ export const servicios = [
     nombreSchema: 'Instalación de PPF (película de protección de pintura) por zonas',
     serviceType: 'Instalación de película de protección de pintura (PPF)',
     palabraClave: 'PPF Monterrey',
-    titulo: 'PPF por zonas a domicilio en Monterrey',
+    titulo: 'PPF en interiores y exteriores a domicilio en Monterrey',
     descripcion:
-      'PPF y detailing a domicilio en Monterrey: película protectora para carro en pantallas, negro piano, faros, retrovisores, manijas y quemacocos.',
-    h1: 'PPF por zonas: película de protección a domicilio en Monterrey',
+      'PPF en interiores y exteriores a domicilio en Monterrey: película protectora para carro en pantallas, negro piano, faros, retrovisores, manijas y quemacocos.',
+    h1: 'PPF por zonas en interiores y exteriores a domicilio en Monterrey',
     eyebrow: 'PPF',
-    lead: "Instalamos película PPF en zonas seleccionadas: pantallas o instrumentos, negro piano, faros, retrovisores, cavidades de manijas y quemacocos, incluido panorámico.",
-    resumen: 'Película transparente para pantallas, negro piano, faros, retrovisores, manijas y quemacocos.',
+    lead: "Instalamos película PPF en zonas seleccionadas de interiores y exteriores: pantallas o instrumentos, negro piano, faros, retrovisores, cavidades de manijas y quemacocos, incluido panorámico.",
+    resumen: 'Película transparente para interiores y exteriores: pantallas, negro piano, faros, retrovisores, manijas y quemacocos.',
     imagen: 'servicio-ppf.webp',
     imagenAlt: 'Instalación de película PPF transparente en el poste de la puerta de un carro',
     // Sinónimos y frases de búsqueda (SEO): van al schema y a un párrafo discreto al final de "En qué consiste".
@@ -404,7 +404,7 @@ export const servicios = [
     seo: 'Si buscas <strong>película protectora para carro</strong>, PPF o una mica transparente que proteja las zonas más delicadas de tu auto o camioneta en Monterrey, este es el servicio, instalado en tu domicilio.',
     esExtra: true,
     queEs: `
-      <p>El PPF (<em>Paint Protection Film</em>) es una película de poliuretano transparente que recibe los golpes del uso diario en lugar de tu auto. La instalamos <strong>por zonas</strong>: <strong>pantallas, negro piano, faros, retrovisores, cavidades de manijas y quemacocos</strong>, incluido el panorámico. Se agrega como complemento de un servicio de detallado.</p>`,
+      <p>El PPF (<em>Paint Protection Film</em>) es una película de poliuretano transparente que recibe los golpes del uso diario en lugar de tu auto. La instalamos <strong>por zonas, en interiores y exteriores</strong>: <strong>pantallas, negro piano, faros, retrovisores, cavidades de manijas y quemacocos</strong>, incluido el panorámico. Se agrega como complemento de un servicio de detallado.</p>`,
     paraQuien: `
       <ul class="lista-check">
         <li>Autos nuevos que quieres mantener como de agencia.</li>
@@ -423,7 +423,7 @@ export const servicios = [
       'Combinado con cerámico, la protección más completa.',
     ],
     proceso: [
-      { t: "Zonas donde instalamos PPF", d: "Molduras de cualquier tamaño en negro piano interior y exterior. Insignias y cavidades de manijas. Faros delanteros y traseros. Quemacocos. Pantallas interiores. Espejos y retrovisores." },
+      { t: "Zonas de interiores y exteriores donde instalamos PPF", d: "Molduras de cualquier tamaño en negro piano interior y exterior. Insignias y cavidades de manijas. Faros delanteros y traseros. Quemacocos. Pantallas interiores. Espejos y retrovisores." },
       { t: "Corte a la medida", d: "Cortamos la película a la medida de cada pieza con un plotter de corte de precisión." },
       { t: "Limpieza y descontaminación", d: "Lavamos, descontaminamos y desengrasamos cada zona para que no quede ni una partícula debajo de la película." },
       { t: "Instalación", d: "Colocamos la película con solución de montaje, la ajustamos y sacamos el agua y el aire con espátulas especiales." },
@@ -450,7 +450,7 @@ export const servicios = [
       },
       {
         q: '¿Instalan PPF en todo el auto?',
-        a: 'Por ahora instalamos PPF por zonas: pantallas, negro piano, faros, retrovisores, cavidades de manijas y quemacocos.',
+        a: 'Por ahora instalamos PPF por zonas, en interiores y exteriores: pantallas, negro piano, faros, retrovisores, cavidades de manijas y quemacocos.',
       },
     ],
     relacionados: ['ceramico', 'faros', 'pulido'],

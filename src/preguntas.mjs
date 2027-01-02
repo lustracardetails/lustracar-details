@@ -118,11 +118,11 @@ export const preguntas = {
     boton: 'PPF por zonas',
     titulo: 'PPF o cerámico: ¿cuál conviene? Preguntas frecuentes',
     descripcion: 'Qué es el PPF, en qué zonas del carro conviene ponerlo, si se nota, si se puede quitar y en qué se diferencia del cerámico y de una mica.',
-    h1: 'Preguntas frecuentes sobre PPF por zonas',
+    h1: 'Preguntas frecuentes sobre PPF en interiores y exteriores',
     lista: [
       ['¿Qué es el PPF?', 'Es una película transparente de poliuretano que se pega sobre la pieza y recibe los rayones y rozones en su lugar. Las siglas vienen de «Paint Protection Film», película de protección de pintura.'],
       ['¿PPF o cerámico: cuál me conviene?', 'Si te preocupan los rayones y golpes en piezas delicadas, PPF. Si buscas brillo, repelencia al agua y un lavado más fácil en todo el carro, {{link:ceramico|cerámico}}. Lo más completo es cerámico en todo el exterior y PPF en las zonas más expuestas.'],
-      ['¿En qué zonas del carro conviene poner PPF?', 'En las que más se rayan con el uso diario: pantallas, molduras de negro piano, cavidades de las manijas, faros, retrovisores, insignias y quemacocos.'],
+      ['¿En qué zonas del carro conviene poner PPF?', 'En las que más se rayan con el uso diario, en interiores y exteriores. Por dentro: pantallas y molduras de negro piano. Por fuera: molduras de negro piano, cavidades de las manijas, faros, retrovisores, insignias y quemacocos.'],
       ['¿Por qué poner PPF en la pantalla del carro?', 'Porque se toca todo el día y se raya con anillos, uñas y trapos. La película recibe esas marcas y la pantalla queda intacta. Sigue funcionando al tacto.'],
       ['¿Sirve para el negro piano?', 'Sí, es de las zonas donde más se aprovecha, porque el negro piano se raya casi con cualquier trapo. Si ya tiene marcas, primero se pule y luego se coloca la película.'],
       ['¿Qué son las cavidades de las manijas?', 'Es el hueco detrás de cada manija, donde las uñas y las llaves rayan la pintura al abrir la puerta. Una pieza pequeña de PPF lo evita.'],
@@ -131,7 +131,7 @@ export const preguntas = {
       ['¿Protege los faros?', 'Sí. Recibe las piedritas y ayuda contra los rayos UV que los ponen amarillos. Si el faro ya está opaco, primero se hace una {{link:faros|restauración de faros}}.'],
       ['¿Cómo se corta la película?', 'A la medida de cada pieza, con un plotter de corte de precisión. Así queda ajustada y no se corta con navaja sobre tu carro.'],
       ['¿Puede quedar con burbujas?', 'Durante la instalación se saca el agua y el aire con espátulas especiales, se sellan las orillas y al final se revisa cada pieza con luz.'],
-      ['¿Instalan PPF a domicilio?', `Sí, por zonas y como complemento de un servicio de detallado. Atendemos ${ZONAS}.`],
+      ['¿Instalan PPF a domicilio?', `Sí, por zonas, en interiores y exteriores, y como complemento de un servicio de detallado. Atendemos ${ZONAS}.`],
     ],
   },
   faros: {
