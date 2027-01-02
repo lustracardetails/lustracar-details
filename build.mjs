@@ -14,6 +14,7 @@ import { carrusel } from './carrusel.config.mjs';
 import { videos } from './videos.config.mjs';
 import { servicios, serviciosPrincipales, serviciosAdicionales } from './src/servicios.mjs';
 import { productos } from './src/productos.mjs';
+import { preguntas } from './src/preguntas.mjs';
 import crypto from 'node:crypto';
 // Versión por contenido: obliga al navegador a descargar CSS/JS nuevos tras cada cambio.
 const verA = (f) => crypto.createHash('md5').update(fs.readFileSync(new URL('./assets/' + f, import.meta.url))).digest('hex').slice(0, 8);
@@ -349,6 +350,7 @@ function footer() {
     </div>
   </div>
   <div class="wrap footer-bottom">
+    <p><a href="${URL_PREGUNTAS}">Preguntas frecuentes</a></p>
     <p>© ${ANIO} ${esc(site.nombre)}. Monterrey, Nuevo León.</p>
   </div>
   <div class="float-stack">
@@ -385,7 +387,11 @@ function preloadTags(f) {
 <link rel="preload" as="image" href="/assets/${f}" media="(min-width: 720px)" fetchpriority="high">`;
 }
 
-function layout({ url, titulo, descripcion, cuerpo, graph = [], noindex = false, ogImg = null, preloadImg = null }) {
+// Final de todos los títulos que salen en Google
+const FIN_TITULO = ' | Detailing en MTY';
+
+function layout({ url, titulo: tituloBase, descripcion, cuerpo, graph = [], noindex = false, ogImg = null, preloadImg = null }) {
+  const titulo = noindex ? tituloBase : tituloBase + FIN_TITULO;
   const canonical = `${BASE}${url}`;
   const og = ogImage();
   const ld = { '@context': 'https://schema.org', '@graph': [schemaNegocio(), ...graph.filter(Boolean)] };
@@ -579,6 +585,7 @@ ${breadcrumbNav(crumbs)}
 <div class="wrap layout-servicio">
   <article class="prose">
     ${faqBlock(s.faqs)}
+    <p class="mas-preguntas"><a href="${urlPreguntas(s.key)}">Ver más preguntas frecuentes sobre ${esc(preguntas[s.key].boton.replace(/^(?!PPF)./, (c) => c.toLowerCase()))}</a></p>
   </article>
   <aside class="sidebar" aria-label="Cotización">
     <div class="side-card">
@@ -742,7 +749,7 @@ ${ctaFinal()}`;
     url: '/',
     html: layout({
       url: '/',
-      titulo: 'Detallado Automotriz y Detailing a Domicilio en Monterrey | Lustracar',
+      titulo: 'Detallado y Protección Automotriz a Domicilio en Monterrey',
       descripcion:
         'Detallado automotriz y detailing a domicilio en Monterrey y San Pedro: detallado de interiores de carro, cerámico, pulido, PPF y lavado. Cotiza por WhatsApp.',
       cuerpo,
@@ -807,7 +814,7 @@ ${ctaFinal('¿Estás en Monterrey o su área metropolitana?', 'Escríbenos por W
     url,
     html: layout({
       url,
-      titulo: 'Zonas | Detailing y lavado de carros a domicilio en Monterrey',
+      titulo: 'Zonas: lavado y detallado de carros a domicilio en Monterrey',
       descripcion:
         'Lavado y detallado de carros a domicilio en Monterrey, San Pedro, San Nicolás, Guadalupe, Apodaca, Santa Catarina, Escobedo, Santiago y Juárez.',
       cuerpo,
@@ -1059,7 +1066,7 @@ ${ctaFinal('¿Quieres este resultado en tu auto?')}`;
     url,
     html: layout({
       url,
-      titulo: 'Fotos de Antes y Después | Detailing en Monterrey',
+      titulo: 'Fotos de Antes y Después de detallado automotriz',
       descripcion:
         'Compara el antes y el después de autos que hemos detallado a domicilio en Monterrey: exteriores, interiores de piel, rines, motores y pulido de pintura.',
       cuerpo,
@@ -1121,7 +1128,7 @@ ${breadcrumbNav(crumbs)}
     url,
     html: layout({
       url,
-      titulo: 'Contacto | Lustracar Details, detailing a domicilio',
+      titulo: 'Contacto: Lustracar Details, detallado a domicilio',
       descripcion:
         'Cotiza tu detallado automotriz a domicilio por WhatsApp. Atendemos Monterrey y su área metropolitana. Síguenos en Instagram y TikTok.',
       cuerpo,
@@ -1131,6 +1138,80 @@ ${breadcrumbNav(crumbs)}
 }
 
 // ---------------------------------------------------------------- reseñas
+// ---------------------------------------------------------------- preguntas frecuentes (sección aparte)
+const URL_PREGUNTAS = '/preguntas-frecuentes/';
+const urlPreguntas = (k) => `${URL_PREGUNTAS}${preguntas[k].slug}/`;
+const ICONO_PREGUNTAS = { interiores: 'seat', exteriores: 'car', pulido: 'polish', ceramico: 'shield', ceramicoInteriores: 'consola', ppf: 'film', faros: 'headlight', motor: 'engine', vestiduras: 'brush' };
+
+// Índice: un botón por servicio que despliega sus preguntas; cada una abre su respuesta.
+function paginaPreguntas() {
+  const url = URL_PREGUNTAS;
+  const crumbs = [
+    { name: 'Inicio', url: '/' },
+    { name: 'Preguntas frecuentes', url },
+  ];
+  const cuerpo = `
+${breadcrumbNav(crumbs)}
+<section class="section section--top">
+  <div class="wrap preguntas">
+    <h1>Preguntas frecuentes sobre detallado y detailing a domicilio</h1>
+    <p class="muted">Elige un servicio para ver sus preguntas.</p>
+    ${servicios.map((s) => {
+      const p = preguntas[s.key];
+      return `<details class="paso"><summary>${iconoCatalogo(ICONO_PREGUNTAS[s.key])}<div class="tit"><h2 class="paso-titulo">${esc(p.boton)}</h2><span class="ver"><span class="ver-a">Ver preguntas</span><span class="ver-c">Ocultar preguntas</span>${iconoCatalogo('down', 'mas')}</span></div></summary><div class="cuerpo"><ul>${p.lista.map(([q], i) => `<li><a href="${urlPreguntas(s.key)}#p${i + 1}">${esc(q)}</a></li>`).join('')}</ul></div></details>`;
+    }).join('\n    ')}
+  </div>
+</section>
+${ctaFinal()}`;
+  return {
+    url,
+    html: layout({
+      url,
+      titulo: 'Preguntas frecuentes de detallado automotriz a domicilio',
+      descripcion: 'Respuestas claras sobre detallado de interiores y exteriores, pulido, cerámico, PPF, faros, motor y vestiduras de carro a domicilio en Monterrey.',
+      cuerpo,
+      graph: [schemaBreadcrumb(crumbs)],
+    }),
+  };
+}
+
+function paginaPreguntasServicio(s) {
+  const p = preguntas[s.key];
+  if (!p || p.lista.length < 10) throw new Error(`Faltan preguntas de "${s.key}" en src/preguntas.mjs`);
+  const url = urlPreguntas(s.key);
+  const crumbs = [
+    { name: 'Inicio', url: '/' },
+    { name: 'Preguntas frecuentes', url: URL_PREGUNTAS },
+    { name: p.boton, url },
+  ];
+  const cuerpo = `
+${breadcrumbNav(crumbs)}
+<section class="section section--top">
+  <div class="wrap preguntas">
+    <h1>${esc(p.h1)}</h1>
+    <div class="faq">
+      ${p.lista.map(([q, a], i) => `<details class="faq-item" id="p${i + 1}"><summary><h2>${esc(q)}</h2></summary><div class="faq-a"><p>${tpl(a)}</p></div></details>`).join('\n      ')}
+    </div>
+    <div class="cta-row">
+      ${waBtn('Cotizar a domicilio vía WhatsApp', 'btn btn-wa')}
+      <a class="btn btn-ghost" href="${urlServicio(s.key)}">Ver el servicio</a>
+    </div>
+    <p class="mas-preguntas"><a href="${URL_PREGUNTAS}">Ver preguntas de otros servicios</a></p>
+  </div>
+</section>`;
+  return {
+    url,
+    html: layout({
+      url,
+      titulo: p.titulo,
+      descripcion: p.descripcion,
+      cuerpo,
+      graph: [schemaFAQ(p.lista.map(([q, a]) => ({ q, a }))), schemaBreadcrumb(crumbs)],
+    }),
+  };
+}
+
+// ---------------------------------------------------------------- página de reseñas
 function paginaResenas() {
   const url = '/resenas/';
   const crumbs = [
@@ -1155,7 +1236,7 @@ ${ctaFinal()}`;
     url,
     html: layout({
       url,
-      titulo: 'Reseñas de Lustracar Details | Detailing en Monterrey',
+      titulo: 'Reseñas de clientes de Lustracar Details',
       descripcion:
         'Opiniones reales en Google de nuestros clientes de detallado automotriz a domicilio en Monterrey: interiores, lavado, pulido y protección para tu vehículo.',
       cuerpo,
@@ -1263,7 +1344,7 @@ ${productos.map((p) => `<p><strong>${esc(p.titulo)}.</strong> ${esc(p.descripcio
     url,
     html: layout({
       url,
-      titulo: 'Productos de detailing y lavado de autos | Lustracar',
+      titulo: 'Productos para detallado y lavado de autos',
       descripcion:
         'Productos de detailing que usamos: shampoo y jabón para carro, ceras, cerámicos, pulimentos, microfibras, pulidoras, hidrolavadoras y más en Mercado Libre.',
       cuerpo,
@@ -1333,6 +1414,8 @@ function build() {
     paginaBitacora(),
     ...(ANTES_DESPUES.length ? [paginaAntesDespues()] : []),
     paginaContacto(),
+    paginaPreguntas(),
+    ...servicios.map(paginaPreguntasServicio),
     pagina404(),
   ];
 

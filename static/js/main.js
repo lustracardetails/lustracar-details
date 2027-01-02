@@ -233,3 +233,13 @@ document.querySelectorAll('[data-resenas]').forEach((sec) => {
     if (sig) sig.querySelectorAll('img[loading="lazy"]').forEach((im) => { im.loading = 'eager'; });
   }));
 })();
+
+// Preguntas frecuentes: abre la respuesta que viene en el enlace (#p3)
+(() => {
+  const abrir = () => {
+    const d = /^#p\d+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); }
+  };
+  abrir();
+  addEventListener('hashchange', abrir);
+})();

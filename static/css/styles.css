@@ -935,3 +935,15 @@ body.visor-abierto .float-stack { display: none; }
   .hero--foto .hero-img { -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent); mask-image: linear-gradient(180deg, #000 78%, transparent); }
   .hero--foto::after { background: rgba(18, 19, 20, 0.82); }
 }
+
+/* Preguntas frecuentes (sección aparte) */
+.preguntas { max-width: 860px; }
+.preguntas .paso { margin-top: 12px; }
+.preguntas .cuerpo ul { list-style: none; margin: 0; padding: 0; }
+.preguntas .cuerpo li { border-top: 1px solid var(--line); }
+.preguntas .cuerpo li a { display: block; padding: 12px 0; color: var(--text); text-decoration: none; }
+.preguntas .cuerpo li a:hover { color: var(--accent-text); }
+.preguntas .faq-item { scroll-margin-top: 150px; }
+.preguntas .faq-item h2 { display: inline; margin: 0; font-size: 1rem; font-weight: 650; line-height: 1.4; letter-spacing: 0; }
+.preguntas .cta-row { margin-top: 28px; }
+.mas-preguntas { margin: 20px 0 0; font-size: .92rem; }

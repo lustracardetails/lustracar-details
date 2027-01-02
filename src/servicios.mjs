@@ -18,7 +18,7 @@ export const servicios = [
     nombreSchema: 'Detallado y limpieza profunda de interiores a domicilio',
     serviceType: 'Detallado automotriz de interiores',
     palabraClave: 'detallado de interiores Monterrey',
-    titulo: 'Detallado de interiores a domicilio en Monterrey | Detailing',
+    titulo: 'Detallado de interiores a domicilio en Monterrey',
     descripcion:
       'Detallado de interior de carro a domicilio en Monterrey: limpieza profunda de asientos, alfombra y cielo, desinfección y protección cerámica.',
     h1: 'Detallado y limpieza profunda de interiores a domicilio en Monterrey',
@@ -97,7 +97,7 @@ export const servicios = [
     nombreSchema: 'Detallado, lavado y descontaminación profunda de exteriores',
     serviceType: 'Detallado automotriz de exteriores',
     palabraClave: 'detallado de exteriores Monterrey',
-    titulo: 'Detailing exterior y lavado de carros a domicilio en Monterrey',
+    titulo: 'Detallado exterior y lavado de carros a domicilio en Monterrey',
     descripcion:
       'Detallado de exteriores y lavado de carros a domicilio en Monterrey: descontaminación de pintura, manchas de agua, chapopote, insectos y rines.',
     h1: 'Lavado y detallado de exteriores a domicilio en Monterrey',
@@ -390,7 +390,7 @@ export const servicios = [
     nombreSchema: 'Instalación de PPF (película de protección de pintura) por zonas',
     serviceType: 'Instalación de película de protección de pintura (PPF)',
     palabraClave: 'PPF Monterrey',
-    titulo: 'PPF por zonas a domicilio en Monterrey | Película para carro',
+    titulo: 'PPF por zonas a domicilio en Monterrey',
     descripcion:
       'PPF y detailing a domicilio en Monterrey: película protectora para carro en pantallas, negro piano, faros, retrovisores, manijas y quemacocos.',
     h1: 'PPF por zonas: película de protección a domicilio en Monterrey',
@@ -533,7 +533,7 @@ export const servicios = [
     nombreSchema: 'Lavado y protección de motor',
     serviceType: 'Lavado de motor automotriz',
     palabraClave: 'lavado de motor Monterrey',
-    titulo: 'Lavado de motor de carro a domicilio en Monterrey | Detailing',
+    titulo: 'Lavado de motor de carro a domicilio en Monterrey',
     descripcion:
       'Lavado y detallado de motor de carro a domicilio en Monterrey, con cuidado de los componentes eléctricos. Complemento de tu detallado.',
     h1: 'Lavado y protección de motor a domicilio en Monterrey',
