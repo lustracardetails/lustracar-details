@@ -744,7 +744,7 @@ ${ctaFinal()}`;
       url: '/',
       titulo: 'Detallado Automotriz a Domicilio en Monterrey | Lustracar Details',
       descripcion:
-        'Detallado automotriz a domicilio en Monterrey y San Pedro: cerámico para carros, pulido, PPF, interiores y lavado. Cotiza por WhatsApp.',
+        'Detallado automotriz y detailing a domicilio en Monterrey y San Pedro: detallado de interiores de carro, cerámico, pulido, PPF y lavado. Cotiza por WhatsApp.',
       cuerpo,
       ogImg: 'hero-inicio.webp',
       preloadImg: 'hero-inicio.webp',

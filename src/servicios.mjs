@@ -20,7 +20,7 @@ export const servicios = [
     palabraClave: 'detallado de interiores Monterrey',
     titulo: 'Detallado de interiores a domicilio en Monterrey | Lustracar',
     descripcion:
-      'Detallado y limpieza de interiores de carro a domicilio en Monterrey: lavado de asientos, alfombra y cielo, desinfección y protección cerámica.',
+      'Detallado de interior de carro a domicilio en Monterrey: limpieza profunda de asientos, alfombra y cielo, desinfección y protección cerámica.',
     h1: 'Detallado y limpieza profunda de interiores a domicilio en Monterrey',
     eyebrow: 'Interiores',
     lead: "Limpieza, detallado, desinfección y aspirado a profundidad de todas las piezas del interior en piel, tela o vinil con su respectiva protección con base cerámica e hidratación de TODOS los plásticos, vinil y gomas del interior de hasta 10 meses de duración.",
@@ -28,8 +28,8 @@ export const servicios = [
     imagen: 'servicio-interiores.webp',
     imagenAlt: 'Detallado de interiores de un carro: limpieza con brocha del volante y el asiento de piel',
     // Sinónimos y frases de búsqueda (SEO): van al schema y a un párrafo discreto al final de "En qué consiste".
-    alias: ['Limpieza de interiores de carro a domicilio', 'Lavado de interiores de auto', 'Estética automotriz de interiores', 'Limpieza de asientos y tapicería de vehículo', 'Detallado de interiores a domicilio en Monterrey', 'Detallado de interiores de carro', 'Limpieza profunda de interiores de carro', 'Lavado de asientos de carro a domicilio'],
-    seo: 'Si buscas <strong>limpieza de interiores de carro a domicilio</strong>, lavado de asientos y tapicería o un servicio de estética automotriz para el interior de tu vehículo en Monterrey, este es el servicio: vamos a tu casa u oficina, sin que tengas que llevar tu auto a un autolavado.',
+    alias: ['Limpieza de interiores de carro a domicilio', 'Lavado de interiores de auto', 'Estética automotriz de interiores', 'Limpieza de asientos y tapicería de vehículo', 'Detallado de interiores a domicilio en Monterrey', 'Detallado de interiores de carro', 'Detallado de interior de auto', 'Detailing de interiores', 'Limpieza profunda de interiores de carro', 'Lavado de asientos de carro a domicilio'],
+    seo: 'Si buscas <strong>detallado de interior de carro a domicilio</strong>, limpieza de interiores, lavado de asientos y tapicería o detailing para el interior de tu vehículo en Monterrey, este es el servicio: vamos a tu casa u oficina, sin que tengas que llevar tu auto a un autolavado.',
     esExtra: false,
     queEs: `
       <p>Una limpieza profunda de <strong>toda la cabina, hasta el último rincón</strong>: tablero, consola, paneles, volante, asientos, alfombras y cielo. Desinfectamos cada superficie y la sellamos con una <strong>protección con base cerámica de hasta 10 meses</strong>. El resultado: un interior que se ve, se siente y huele como recién salido de agencia.</p>`,
@@ -61,7 +61,7 @@ export const servicios = [
     nota: `<p>¿Asientos de piel? Agrega un {{link:ceramicoInteriores|cerámico para piel}} y mantenlos como nuevos por más tiempo.</p>`,
     faqs: [
       {
-        q: '¿Hacen detallado y limpieza de interiores de carro a domicilio?',
+        q: '¿Hacen detallado de interior de carro a domicilio en Monterrey?',
         a: 'Sí. Limpiamos el interior de tu carro o camioneta en tu casa u oficina: asientos, alfombra, cielo, tablero, consola y cajuela. Atendemos Monterrey, San Pedro Garza García, San Nicolás de los Garza, Guadalupe, Apodaca, Santa Catarina, General Escobedo, Santiago y Juárez.',
       },
       {
@@ -108,7 +108,7 @@ export const servicios = [
     imagenAlt: 'Lavado a mano de un carro a domicilio con guante de microfibra y espuma',
     // Sinónimos y frases de búsqueda (SEO): van al schema y a un párrafo discreto al final de "En qué consiste".
     alias: ['Lavado de carros a domicilio', 'Autolavado a domicilio', 'Car wash a domicilio', 'Lavado de autos y camionetas', 'Descontaminación de pintura automotriz', 'Detallado de exteriores a domicilio en Monterrey', 'Detallado exterior de carro', 'Lavado de camionetas a domicilio', 'Quitar manchas de agua del carro'],
-    seo: 'Si buscas <strong>lavado de carros a domicilio</strong>, un autolavado o car wash que vaya hasta tu casa en Monterrey, aquí lo tienes, y más completo: además de lavar tu auto o camioneta, descontaminamos la pintura para que tu vehículo quede limpio de verdad.',
+    seo: 'Si buscas <strong>lavado de carros a domicilio</strong>, un autolavado, car wash o detailing que vaya hasta tu casa en Monterrey, aquí lo tienes, y más completo: además de lavar tu auto o camioneta, descontaminamos la pintura para que tu vehículo quede limpio de verdad.',
     esExtra: false,
     queEs: `
       <p>Lavado a mano con <strong>descontaminación profunda de todo el exterior</strong>: retiramos partículas de hierro incrustadas, manchas de agua, chapopote, insectos, savia y excremento de ave. Tu pintura queda <strong>suave al tacto, limpia de verdad y lista</strong> para un {{link:pulido|pulido}} o un {{link:ceramico|recubrimiento cerámico}}.</p>`,
