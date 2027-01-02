@@ -742,7 +742,7 @@ ${ctaFinal()}`;
     url: '/',
     html: layout({
       url: '/',
-      titulo: 'Detallado Automotriz a Domicilio en Monterrey | Lustracar Details',
+      titulo: 'Detallado Automotriz y Detailing a Domicilio en Monterrey | Lustracar',
       descripcion:
         'Detallado automotriz y detailing a domicilio en Monterrey y San Pedro: detallado de interiores de carro, cerámico, pulido, PPF y lavado. Cotiza por WhatsApp.',
       cuerpo,
@@ -807,7 +807,7 @@ ${ctaFinal('¿Estás en Monterrey o su área metropolitana?', 'Escríbenos por W
     url,
     html: layout({
       url,
-      titulo: 'Zonas | Lavado y detallado de carros a domicilio en Monterrey',
+      titulo: 'Zonas | Detailing y lavado de carros a domicilio en Monterrey',
       descripcion:
         'Lavado y detallado de carros a domicilio en Monterrey, San Pedro, San Nicolás, Guadalupe, Apodaca, Santa Catarina, Escobedo, Santiago y Juárez.',
       cuerpo,
@@ -1059,7 +1059,7 @@ ${ctaFinal('¿Quieres este resultado en tu auto?')}`;
     url,
     html: layout({
       url,
-      titulo: 'Fotos de Antes y Después | Detallado automotriz en Monterrey',
+      titulo: 'Fotos de Antes y Después | Detailing en Monterrey',
       descripcion:
         'Compara el antes y el después de autos que hemos detallado a domicilio en Monterrey: exteriores, interiores de piel, rines, motores y pulido de pintura.',
       cuerpo,
@@ -1121,7 +1121,7 @@ ${breadcrumbNav(crumbs)}
     url,
     html: layout({
       url,
-      titulo: 'Contacto | Lustracar Details, detallado a domicilio',
+      titulo: 'Contacto | Lustracar Details, detailing a domicilio',
       descripcion:
         'Cotiza tu detallado automotriz a domicilio por WhatsApp. Atendemos Monterrey y su área metropolitana. Síguenos en Instagram y TikTok.',
       cuerpo,
@@ -1155,7 +1155,7 @@ ${ctaFinal()}`;
     url,
     html: layout({
       url,
-      titulo: 'Reseñas de clientes | Lustracar Details Monterrey',
+      titulo: 'Reseñas de Lustracar Details | Detailing en Monterrey',
       descripcion:
         'Opiniones reales en Google de nuestros clientes de detallado automotriz a domicilio en Monterrey: interiores, lavado, pulido y protección para tu vehículo.',
       cuerpo,
@@ -1263,7 +1263,7 @@ ${productos.map((p) => `<p><strong>${esc(p.titulo)}.</strong> ${esc(p.descripcio
     url,
     html: layout({
       url,
-      titulo: 'Productos para detallado y lavado de autos | Lustracar',
+      titulo: 'Productos de detailing y lavado de autos | Lustracar',
       descripcion:
         'Productos de detailing que usamos: shampoo y jabón para carro, ceras, cerámicos, pulimentos, microfibras, pulidoras, hidrolavadoras y más en Mercado Libre.',
       cuerpo,

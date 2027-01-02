@@ -18,7 +18,7 @@ export const servicios = [
     nombreSchema: 'Detallado y limpieza profunda de interiores a domicilio',
     serviceType: 'Detallado automotriz de interiores',
     palabraClave: 'detallado de interiores Monterrey',
-    titulo: 'Detallado de interiores a domicilio en Monterrey | Lustracar',
+    titulo: 'Detallado de interiores a domicilio en Monterrey | Detailing',
     descripcion:
       'Detallado de interior de carro a domicilio en Monterrey: limpieza profunda de asientos, alfombra y cielo, desinfección y protección cerámica.',
     h1: 'Detallado y limpieza profunda de interiores a domicilio en Monterrey',
@@ -97,7 +97,7 @@ export const servicios = [
     nombreSchema: 'Detallado, lavado y descontaminación profunda de exteriores',
     serviceType: 'Detallado automotriz de exteriores',
     palabraClave: 'detallado de exteriores Monterrey',
-    titulo: 'Detallado exterior y lavado de carros a domicilio en Monterrey',
+    titulo: 'Detailing exterior y lavado de carros a domicilio en Monterrey',
     descripcion:
       'Detallado de exteriores y lavado de carros a domicilio en Monterrey: descontaminación de pintura, manchas de agua, chapopote, insectos y rines.',
     h1: 'Lavado y detallado de exteriores a domicilio en Monterrey',
@@ -172,7 +172,7 @@ export const servicios = [
     palabraClave: 'pulido de autos Monterrey',
     titulo: 'Pulido y corrección de pintura a domicilio en Monterrey',
     descripcion:
-      'Pulido, abrillantado y corrección de pintura para carro a domicilio en Monterrey: quitamos opacidad, hologramas, microrrayones y rayones finos.',
+      'Pulido, abrillantado y corrección de pintura de carro a domicilio en Monterrey: detailing para quitar opacidad, hologramas y rayones finos.',
     h1: 'Pulido, abrillantado y corrección de pintura a domicilio en Monterrey',
     eyebrow: 'Pulido',
     lead: "Eliminamos pintura opaca, hologramas, microrrayones y rayones con pulido a máquina para traer un brillo espejo. Buscamos corregir del 90 al 95% de los microrrayones y defectos, según el estado de la pintura.",
@@ -249,7 +249,7 @@ export const servicios = [
     palabraClave: 'recubrimiento cerámico para carros en Monterrey',
     titulo: 'Recubrimiento cerámico para carros a domicilio en Monterrey',
     descripcion:
-      'Cerámico para carros y camionetas a domicilio en Monterrey y San Pedro: protección cerámica de 1, 2, 5 o 7 años, repelencia al agua y brillo espejo.',
+      'Cerámico para carros y camionetas a domicilio en Monterrey y San Pedro: detailing con protección cerámica de 1, 2, 5 o 7 años y brillo espejo.',
     h1: 'Recubrimiento cerámico para carros a domicilio en Monterrey',
     eyebrow: 'Cerámicos',
     lead: "Recubrimiento cerámico para carros de 1 a 7 años, en todas las piezas (Dimension Car Care). Aporta repelencia intensa al agua, ayuda a reducir la adherencia de suciedad y diversos tipos de contaminación, ofrece protección frente a rayos UV y ayuda a reducir la fricción durante el mantenimiento. En superficies brillantes, realza el acabado espejo.",
@@ -328,7 +328,7 @@ export const servicios = [
     palabraClave: 'recubrimiento cerámico para interiores Monterrey',
     titulo: 'Cerámico para interiores de carro a domicilio en Monterrey',
     descripcion:
-      'Cerámico para interiores de carro a domicilio en Monterrey: protección de piel, vinil, plásticos y gomas contra manchas, rayos UV y desgaste.',
+      'Cerámico para interiores de carro a domicilio en Monterrey: detailing y protección de piel, vinil, plásticos y gomas contra manchas y rayos UV.',
     h1: 'Protección cerámica para interiores a domicilio en Monterrey',
     eyebrow: 'Cerámicos',
     lead: "Recubrimiento cerámico de 1 a 7 años instalado en la piel, los plásticos y las gomas del interior.\n\nAyuda frente a agua, manchas, suciedad, contaminación, rayos UV y desgaste por uso diario, y facilita la limpieza y conservación de las superficies.",
@@ -392,7 +392,7 @@ export const servicios = [
     palabraClave: 'PPF Monterrey',
     titulo: 'PPF por zonas a domicilio en Monterrey | Película para carro',
     descripcion:
-      'PPF por zonas a domicilio en Monterrey: película protectora para carro en pantallas, negro piano, faros, retrovisores, manijas y quemacocos.',
+      'PPF y detailing a domicilio en Monterrey: película protectora para carro en pantallas, negro piano, faros, retrovisores, manijas y quemacocos.',
     h1: 'PPF por zonas: película de protección a domicilio en Monterrey',
     eyebrow: 'PPF',
     lead: "Instalamos película PPF en zonas seleccionadas: pantallas o instrumentos, negro piano, faros, retrovisores, cavidades de manijas y quemacocos, incluido panorámico.",
@@ -466,7 +466,7 @@ export const servicios = [
     palabraClave: 'restauración de faros Monterrey',
     titulo: 'Pulido y restauración de faros a domicilio en Monterrey',
     descripcion:
-      'Pulido y restauración de faros de carro a domicilio en Monterrey: faros opacos o amarillos, con protección cerámica. Complemento de tu detallado.',
+      'Pulido y restauración de faros de carro a domicilio en Monterrey: faros opacos o amarillos, con protección cerámica. Complemento de tu detailing.',
     h1: 'Pulido y restauración de faros a domicilio en Monterrey',
     eyebrow: 'Tratamiento adicional',
     lead: 'Faros opacos y amarillos fuera: los dejamos cristalinos como nuevos, con más luz en el camino, y los sellamos con protección cerámica para que el resultado dure muchísimo más.',
@@ -533,7 +533,7 @@ export const servicios = [
     nombreSchema: 'Lavado y protección de motor',
     serviceType: 'Lavado de motor automotriz',
     palabraClave: 'lavado de motor Monterrey',
-    titulo: 'Lavado de motor de carro a domicilio en Monterrey',
+    titulo: 'Lavado de motor de carro a domicilio en Monterrey | Detailing',
     descripcion:
       'Lavado y detallado de motor de carro a domicilio en Monterrey, con cuidado de los componentes eléctricos. Complemento de tu detallado.',
     h1: 'Lavado y protección de motor a domicilio en Monterrey',
@@ -600,7 +600,7 @@ export const servicios = [
     palabraClave: 'lavado de vestiduras a domicilio',
     titulo: 'Lavado de vestiduras de carro a domicilio en Monterrey',
     descripcion:
-      'Lavado de vestiduras, asientos de tela y alfombra de carro a domicilio en Monterrey, con máquina de extracción para quitar suciedad y manchas.',
+      'Lavado de vestiduras, asientos de tela y alfombra de carro a domicilio en Monterrey: detailing con máquina de extracción para quitar manchas.',
     h1: 'Lavado de vestiduras con extracción a domicilio en Monterrey',
     eyebrow: 'Tratamiento adicional',
     lead: 'Asientos y alfombras como nuevos: sacamos la suciedad, las manchas y los malos olores desde el fondo de la fibra, sin que tengas que mover tu auto.',
